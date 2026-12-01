@@ -1773,178 +1773,266 @@
   if (window.MODE_DAFTAR) document.documentElement.classList.add('mode-daftar');
 </script>
 <style>
-  html.mode-daftar body { background: #f3f6fb; }
+  /* ===== Formulir pendaftaran (?daftar): tampilan modern, hanya berlaku di #daftarRoot ===== */
+  html.mode-daftar body { background: radial-gradient(1200px 600px at 10% -10%, #dbeafe 0%, transparent 60%), #f1f5fb; min-height: 100vh; }
   #daftarRoot { display: none; }
   html.mode-daftar #daftarRoot { display: block; }
   html.mode-daftar body > *:not(#daftarRoot):not(script) { display: none !important; }
-  #daftarRoot .df-wrap { max-width: 860px; }
-  #daftarRoot .df-hero { background: linear-gradient(135deg, #0a1e3c 0%, #1a4a7a 100%); color: #fff; border-radius: 16px; padding: 1.5rem; }
-  #daftarRoot .card { border: 0; border-radius: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
-  #daftarRoot .card-header { background: #fff; font-weight: 700; border-bottom: 1px solid #e8edf5; border-radius: 14px 14px 0 0 !important; }
+
+  #daftarRoot .df-page { padding: 2.25rem 1rem 3rem; }
+  #daftarRoot .df-wrap { max-width: 820px; margin: 0 auto; }
+
+  #daftarRoot .df-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.1rem; animation: dfRise .45s ease both; }
+  #daftarRoot .df-brand-ikon { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: 0 8px 18px rgba(29, 78, 216, .28); }
+  #daftarRoot .df-brand-nama { font-weight: 800; color: #0f172a; line-height: 1.1; }
+  #daftarRoot .df-brand-sub { font-size: .8rem; color: #64748b; }
+
+  #daftarRoot .df-hero { position: relative; overflow: hidden; color: #fff; border-radius: 22px; padding: 1.85rem 1.85rem 1.6rem; background: linear-gradient(135deg, #0b1f44 0%, #1e4fa3 55%, #2563eb 100%); box-shadow: 0 16px 36px rgba(11, 31, 68, .28); animation: dfRise .5s ease both; }
+  #daftarRoot .df-hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+  #daftarRoot .df-hero h1 { font-size: 1.55rem; font-weight: 800; margin: 0 0 .4rem; letter-spacing: -.01em; }
+  #daftarRoot .df-hero p { font-size: .93rem; opacity: .88; margin: 0 0 1.25rem; max-width: 560px; }
+  #daftarRoot .df-progress-info { display: flex; justify-content: space-between; font-size: .8rem; opacity: .9; margin-bottom: .45rem; }
+  #daftarRoot .df-progress-bar { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+  #daftarRoot #df-progressFill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #7dd3fc, #ffffff); transition: width .5s cubic-bezier(.22, .61, .36, 1); }
+
+  #daftarRoot #df-alert { border-radius: 14px; }
+
+  #daftarRoot .df-card { border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, .05); margin-bottom: 1.1rem; animation: dfRise .5s ease both; }
+  #daftarRoot .df-section-head { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.1rem; }
+  #daftarRoot .df-num { width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #1d4ed8; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  #daftarRoot .df-section-head h2 { font-size: 1.05rem; font-weight: 700; margin: 0; color: #0f172a; }
+  #daftarRoot .df-section-head p { font-size: .8rem; color: #64748b; margin: 0; }
+
+  #daftarRoot .form-label { font-size: .82rem; font-weight: 600; color: #334155; margin-bottom: .35rem; }
   #daftarRoot .df-wajib::after { content: ' *'; color: #dc2626; }
-  #daftarRoot .df-berkas { border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 0.9rem; height: 100%; background: #fff; transition: border-color .2s, background-color .2s; }
+  #daftarRoot .form-control, #daftarRoot .form-select { border-radius: 12px; border: 1px solid #dbe3ef; padding: .6rem .85rem; background-color: #fbfdff; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  #daftarRoot .form-control:focus, #daftarRoot .form-select:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(59, 130, 246, .15); background-color: #fff; }
+  #daftarRoot .form-control.is-invalid, #daftarRoot .form-select.is-invalid { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .12); }
+  #daftarRoot .form-check-input { width: 1.15em; height: 1.15em; margin-top: .15em; cursor: pointer; }
+  #daftarRoot .form-check-input.is-invalid { border-color: #f87171; }
+  #daftarRoot .df-note { font-size: .82rem; color: #64748b; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: .7rem .9rem; margin-bottom: 1rem; }
+
+  #daftarRoot .df-berkas { position: relative; height: 100%; border: 1.5px dashed #cbd5e1; border-radius: 16px; padding: 1rem; background: #f8fafc; transition: border-color .25s, background-color .25s, transform .2s; }
+  #daftarRoot .df-berkas:hover { border-color: #60a5fa; background: #f5f9ff; }
+  #daftarRoot .df-berkas:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, .12); }
   #daftarRoot .df-berkas.ada { border-style: solid; border-color: #22c55e; background: #f0fdf4; }
-  #daftarRoot .df-thumb { max-height: 90px; max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
-  @media (prefers-reduced-motion: reduce) { #daftarRoot .df-berkas { transition: none; } }
+  #daftarRoot .df-berkas .form-label { font-weight: 700; color: #0f172a; }
+  #daftarRoot .df-pilih { display: flex; gap: .5rem; flex-wrap: wrap; }
+  #daftarRoot .df-btn-pilih { border-radius: 10px; font-weight: 600; padding: .45rem .8rem; cursor: pointer; }
+  #daftarRoot .df-thumb { max-height: 96px; max-width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, .06); }
+
+  #daftarRoot #df-btnKirim { border: 0; border-radius: 16px; padding: 1rem; font-weight: 700; font-size: 1rem; background: linear-gradient(135deg, #1d4ed8, #2563eb); box-shadow: 0 12px 24px rgba(37, 99, 235, .3); transition: transform .15s ease, box-shadow .2s ease, opacity .2s; }
+  #daftarRoot #df-btnKirim:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 16px 28px rgba(37, 99, 235, .36); }
+  #daftarRoot #df-btnKirim:active:not(:disabled) { transform: translateY(0); }
+  #daftarRoot #df-btnKirim:disabled { opacity: .7; }
+
+  #daftarRoot .df-footnote { text-align: center; font-size: .78rem; color: #94a3b8; margin-top: 1.25rem; }
+
+  #daftarRoot .df-success { text-align: center; padding: 3.25rem 1.5rem; border-radius: 22px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); animation: dfRise .5s ease both; }
+  #daftarRoot .df-check { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 1.1rem; background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 2.7rem; animation: dfPop .55s cubic-bezier(.34, 1.56, .64, 1) both; }
+  #daftarRoot .df-success h2 { font-size: 1.3rem; font-weight: 800; color: #0f172a; }
+  #daftarRoot .df-success p { color: #64748b; max-width: 460px; margin: .4rem auto 1.5rem; }
+
+  @keyframes dfRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes dfPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+
+  @media (max-width: 576px) {
+    #daftarRoot .df-page { padding: 1.25rem .75rem 2rem; }
+    #daftarRoot .df-hero { padding: 1.35rem 1.25rem; border-radius: 18px; }
+    #daftarRoot .df-hero h1 { font-size: 1.25rem; }
+    #daftarRoot .df-card { border-radius: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #daftarRoot *, #daftarRoot *::before, #daftarRoot *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div id="daftarRoot">
-  <div class="container py-4 df-wrap">
+  <div class="df-page">
+    <div class="df-wrap">
 
-    <div class="df-hero mb-4">
-      <h4 class="fw-bold mb-1">Formulir Pendaftaran Data Guru</h4>
-      <p class="mb-0 small opacity-75">Isi data dengan benar, lalu lampirkan berkas yang diminta. Kolom bertanda <span class="text-warning">*</span> wajib diisi. Data Anda akan diperiksa admin sebelum disimpan.</p>
-    </div>
+      <header class="df-brand">
+        <div class="df-brand-ikon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="df-brand-nama">Data Guru</div>
+          <div class="df-brand-sub">Pendaftaran data guru</div>
+        </div>
+      </header>
 
-    <div id="df-areaForm">
-      <div id="df-alert" class="alert alert-danger d-none" role="alert"></div>
+      <section class="df-hero">
+        <h1>Formulir Pendaftaran Data Guru</h1>
+        <p>Lengkapi data berikut dan lampirkan berkas yang diminta. Data Anda akan diperiksa admin sebelum disimpan.</p>
+        <div class="df-progress-info"><span>Kelengkapan isian</span><strong id="df-persen">0%</strong></div>
+        <div class="df-progress-bar"><div id="df-progressFill"></div></div>
+      </section>
 
-      <form id="df-formPendaftaran" novalidate>
+      <div id="df-areaForm" class="mt-4">
+        <div id="df-alert" class="alert alert-danger d-none" role="alert"></div>
 
-        <div class="card mb-3">
-          <div class="card-header">1. Identitas</div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-8">
-                <label class="form-label df-wajib" for="df-namaPtk">Nama Lengkap (sesuai KTP)</label>
-                <input class="form-control" id="df-namaPtk" maxlength="120" autocomplete="name" />
-                <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+        <form id="df-formPendaftaran" novalidate>
+
+          <section class="card df-card" style="animation-delay:.05s">
+            <div class="card-body p-4">
+              <div class="df-section-head">
+                <span class="df-num">1</span>
+                <div><h2>Identitas</h2><p>Data pribadi sesuai KTP</p></div>
               </div>
-              <div class="col-md-4">
-                <label class="form-label df-wajib" for="df-nik">NIK</label>
-                <input class="form-control" id="df-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" />
-                <div class="invalid-feedback">NIK harus 16 digit angka.</div>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-nuptk">NUPTK</label>
-                <input class="form-control" id="df-nuptk" inputmode="numeric" maxlength="16" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-jenisKelamin">Jenis Kelamin</label>
-                <select class="form-select" id="df-jenisKelamin">
-                  <option value="">Pilih</option>
-                  <option>Laki-laki</option>
-                  <option>Perempuan</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-tanggalLahir">Tanggal Lahir</label>
-                <input type="date" class="form-control" id="df-tanggalLahir" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="df-tempatLahir">Tempat Lahir</label>
-                <input class="form-control" id="df-tempatLahir" maxlength="80" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="df-noHp">No. HP / WhatsApp</label>
-                <input class="form-control" id="df-noHp" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="20" />
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="df-email">Email</label>
-                <input type="email" class="form-control" id="df-email" maxlength="120" autocomplete="email" />
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="df-alamat">Alamat</label>
-                <textarea class="form-control" id="df-alamat" rows="2" maxlength="250"></textarea>
-              </div>
-              <div class="col-md-3">
-                <label class="form-label" for="df-desa">Desa/Kelurahan</label>
-                <input class="form-control" id="df-desa" maxlength="80" />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label" for="df-kecamatan">Kecamatan</label>
-                <input class="form-control" id="df-kecamatan" maxlength="80" />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label" for="df-kabKota">Kab/Kota</label>
-                <input class="form-control" id="df-kabKota" maxlength="80" />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label" for="df-provinsi">Provinsi</label>
-                <input class="form-control" id="df-provinsi" maxlength="80" />
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label df-wajib" for="df-namaPtk">Nama Lengkap (sesuai KTP)</label>
+                  <input class="form-control" id="df-namaPtk" maxlength="120" autocomplete="name" />
+                  <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label df-wajib" for="df-nik">NIK</label>
+                  <input class="form-control" id="df-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" />
+                  <div class="invalid-feedback">NIK harus 16 digit angka.</div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-nuptk">NUPTK</label>
+                  <input class="form-control" id="df-nuptk" inputmode="numeric" maxlength="16" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-jenisKelamin">Jenis Kelamin</label>
+                  <select class="form-select" id="df-jenisKelamin">
+                    <option value="">Pilih</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-tanggalLahir">Tanggal Lahir</label>
+                  <input type="date" class="form-control" id="df-tanggalLahir" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="df-tempatLahir">Tempat Lahir</label>
+                  <input class="form-control" id="df-tempatLahir" maxlength="80" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="df-noHp">No. HP / WhatsApp</label>
+                  <input class="form-control" id="df-noHp" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="20" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="df-email">Email</label>
+                  <input type="email" class="form-control" id="df-email" maxlength="120" autocomplete="email" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="df-alamat">Alamat</label>
+                  <textarea class="form-control" id="df-alamat" rows="2" maxlength="250"></textarea>
+                </div>
+                <div class="col-md-3 col-6">
+                  <label class="form-label" for="df-desa">Desa/Kelurahan</label>
+                  <input class="form-control" id="df-desa" maxlength="80" />
+                </div>
+                <div class="col-md-3 col-6">
+                  <label class="form-label" for="df-kecamatan">Kecamatan</label>
+                  <input class="form-control" id="df-kecamatan" maxlength="80" />
+                </div>
+                <div class="col-md-3 col-6">
+                  <label class="form-label" for="df-kabKota">Kab/Kota</label>
+                  <input class="form-control" id="df-kabKota" maxlength="80" />
+                </div>
+                <div class="col-md-3 col-6">
+                  <label class="form-label" for="df-provinsi">Provinsi</label>
+                  <input class="form-control" id="df-provinsi" maxlength="80" />
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="card mb-3">
-          <div class="card-header">2. Kepegawaian dan Pendidikan</div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="form-label" for="df-statusKepegawaian">Status Kepegawaian</label>
-                <select class="form-select" id="df-statusKepegawaian">
-                  <option value="">Pilih</option>
-                  <option>PNS</option>
-                  <option>PPPK</option>
-                  <option>Honorer</option>
-                  <option>Tenaga Kontrak</option>
-                  <option>GTY/PTY</option>
-                  <option>Lainnya</option>
-                </select>
+          <section class="card df-card" style="animation-delay:.12s">
+            <div class="card-body p-4">
+              <div class="df-section-head">
+                <span class="df-num">2</span>
+                <div><h2>Kepegawaian dan Pendidikan</h2><p>Status kepegawaian dan riwayat pendidikan terakhir</p></div>
               </div>
-              <div class="col-md-6">
-                <label class="form-label" for="df-tmtPengangkatan">TMT Pengangkatan</label>
-                <input type="date" class="form-control" id="df-tmtPengangkatan" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
-                <select class="form-select" id="df-pendidikanTerakhir">
-                  <option value="">Pilih</option>
-                  <option>SMA/SMK</option>
-                  <option>D3</option>
-                  <option>S1</option>
-                  <option>S2</option>
-                  <option>S3</option>
-                  <option>Lainnya</option>
-                </select>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-jurusanPendidikan">Jurusan</label>
-                <input class="form-control" id="df-jurusanPendidikan" maxlength="100" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
-                <input class="form-control" id="df-namaPendidikan" maxlength="120" />
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="df-statusKepegawaian">Status Kepegawaian</label>
+                  <select class="form-select" id="df-statusKepegawaian">
+                    <option value="">Pilih</option>
+                    <option>PNS</option>
+                    <option>PPPK</option>
+                    <option>Honorer</option>
+                    <option>Tenaga Kontrak</option>
+                    <option>GTY/PTY</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="df-tmtPengangkatan">TMT Pengangkatan</label>
+                  <input type="date" class="form-control" id="df-tmtPengangkatan" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
+                  <select class="form-select" id="df-pendidikanTerakhir">
+                    <option value="">Pilih</option>
+                    <option>SMA/SMK</option>
+                    <option>D3</option>
+                    <option>S1</option>
+                    <option>S2</option>
+                    <option>S3</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-jurusanPendidikan">Jurusan</label>
+                  <input class="form-control" id="df-jurusanPendidikan" maxlength="100" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
+                  <input class="form-control" id="df-namaPendidikan" maxlength="120" />
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="card mb-3">
-          <div class="card-header">3. Berkas</div>
-          <div class="card-body">
-            <p class="small text-muted mb-3">Lampirkan berkas yang Anda miliki. Foto akan dikecilkan otomatis di perangkat Anda. Format yang diterima: JPG, PNG, atau PDF (maksimal sekitar 700 KB).</p>
-            <div class="row g-3" id="df-daftarBerkas"></div>
-          </div>
-        </div>
-
-        <div class="card mb-3">
-          <div class="card-body">
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" id="df-setuju" />
-              <label class="form-check-label" for="df-setuju">Saya menyatakan bahwa data dan berkas yang saya kirim adalah benar.</label>
-              <div class="invalid-feedback">Anda perlu menyetujui pernyataan ini.</div>
+          <section class="card df-card" style="animation-delay:.19s">
+            <div class="card-body p-4">
+              <div class="df-section-head">
+                <span class="df-num">3</span>
+                <div><h2>Berkas</h2><p>Opsional, lampirkan berkas yang Anda miliki</p></div>
+              </div>
+              <div class="df-note">
+                <div class="fw-semibold mb-2"><i class="bi bi-lightbulb me-1"></i>Tips foto yang jelas</div>
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-4"><i class="bi bi-brightness-high me-1"></i>Gunakan cahaya terang</div>
+                  <div class="col-sm-4"><i class="bi bi-aspect-ratio me-1"></i>Dokumen rata, tidak terpotong</div>
+                  <div class="col-sm-4"><i class="bi bi-eye me-1"></i>Tulisan terbaca jelas</div>
+                </div>
+                <div class="small">Foto dikecilkan otomatis di HP Anda. Format: JPG, PNG, atau PDF (maks. sekitar 700 KB).</div>
+              </div>
+              <div class="row g-3" id="df-daftarBerkas"></div>
             </div>
-            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="df-btnKirim" form="df-formPendaftaran">
-              <i class="bi bi-send me-1"></i> Kirim Data
-            </button>
-          </div>
-        </div>
+          </section>
 
-      </form>
-    </div>
+          <section class="card df-card" style="animation-delay:.26s">
+            <div class="card-body p-4">
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="df-setuju" />
+                <label class="form-check-label" for="df-setuju">Saya menyatakan bahwa data dan berkas yang saya kirim adalah benar.</label>
+                <div class="invalid-feedback">Anda perlu menyetujui pernyataan ini.</div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100" id="df-btnKirim" form="df-formPendaftaran">
+                <i class="bi bi-send-fill me-2"></i>Kirim Data
+              </button>
+            </div>
+          </section>
 
-    <div id="df-areaSukses" class="card d-none">
-      <div class="card-body text-center py-5">
-        <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
-        <h5 class="fw-bold mt-3">Data Anda sudah kami terima</h5>
-        <p class="text-muted mb-4">Admin akan memeriksa data dan berkas Anda. Terima kasih atas kerja sama Bapak/Ibu.</p>
-        <button class="btn btn-outline-primary" onclick="location.reload()"><i class="bi bi-arrow-counterclockwise me-1"></i> Isi Formulir Lagi</button>
+        </form>
+
+        <p class="df-footnote"><i class="bi bi-shield-lock me-1"></i>Data Anda hanya dapat dibaca oleh admin yang berwenang.</p>
       </div>
-    </div>
 
+      <div id="df-areaSukses" class="df-success d-none">
+        <div class="df-check"><i class="bi bi-check-lg"></i></div>
+        <h2>Data Anda sudah kami terima</h2>
+        <p>Admin akan memeriksa data dan berkas Anda. Terima kasih atas kerja sama Bapak/Ibu.</p>
+        <button class="btn btn-outline-primary px-4" onclick="location.reload()"><i class="bi bi-arrow-counterclockwise me-1"></i>Isi Formulir Lagi</button>
+      </div>
+
+    </div>
   </div>
 </div>
 
@@ -8691,16 +8779,23 @@ function dfRenderBerkas() {
   dfEl('daftarBerkas').innerHTML = DF_BERKAS.map(b => `
     <div class="col-md-6">
       <div class="df-berkas" id="df-box_${b.key}">
-        <label class="form-label fw-semibold mb-1" for="df-file_${b.key}">${b.label}</label>
-        <input type="file" class="form-control form-control-sm" id="df-file_${b.key}" accept="image/*,application/pdf" />
+        <div class="form-label fw-semibold mb-2">${b.label}</div>
+        <div class="df-pilih">
+          <label class="btn btn-sm btn-primary df-btn-pilih" for="df-cam_${b.key}"><i class="bi bi-camera-fill me-1"></i>Ambil Foto</label>
+          <label class="btn btn-sm btn-outline-primary df-btn-pilih" for="df-file_${b.key}"><i class="bi bi-folder2-open me-1"></i>Pilih File</label>
+        </div>
+        <input type="file" class="d-none" id="df-cam_${b.key}" accept="image/*" capture="environment" />
+        <input type="file" class="d-none" id="df-file_${b.key}" accept="image/*,application/pdf" />
         <div class="small text-muted mt-1" id="df-info_${b.key}">Belum ada berkas</div>
         <div class="mt-2" id="df-prev_${b.key}"></div>
       </div>
     </div>`).join('');
 
   DF_BERKAS.forEach(b => {
-    document.getElementById('df-file_' + b.key).addEventListener('change', e => {
-      dfUnggahBerkas(b.key, e.target.files[0], e.target);
+    ['df-cam_', 'df-file_'].forEach(prefix => {
+      document.getElementById(prefix + b.key).addEventListener('change', e => {
+        dfUnggahBerkas(b.key, e.target.files[0], e.target);
+      });
     });
   });
 }
@@ -8751,6 +8846,7 @@ dfEl('daftarBerkas').addEventListener('click', e => {
   const key = tombol.dataset.hapus;
   delete dfBerkasData[key];
   document.getElementById('df-file_' + key).value = '';
+  document.getElementById('df-cam_' + key).value = '';
   dfTampilPratinjau(key);
 });
 
@@ -8841,6 +8937,21 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
     btn.innerHTML = '<i class="bi bi-send me-1"></i> Kirim Data';
   }
 });
+
+// Indikator kelengkapan isian formulir
+function dfHitungProgres() {
+  const total = DF_FIELD.length + DF_BERKAS.length + 1;   // isian + berkas + persetujuan
+  let terisi = DF_FIELD.filter(f => dfVal(f) !== '').length;
+  terisi += Object.keys(dfBerkasData).length;
+  if (dfEl('setuju').checked) terisi += 1;
+  const persen = Math.round((terisi / total) * 100);
+  dfEl('progressFill').style.width = persen + '%';
+  dfEl('persen').textContent = persen + '%';
+}
+dfEl('formPendaftaran').addEventListener('input', dfHitungProgres);
+dfEl('formPendaftaran').addEventListener('change', dfHitungProgres);
+dfEl('daftarBerkas').addEventListener('click', () => setTimeout(dfHitungProgres, 0));
+dfHitungProgres();
 
 dfRenderBerkas();
 
