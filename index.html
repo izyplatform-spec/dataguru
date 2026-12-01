@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { 
       font-family: 'Inter', sans-serif; 
@@ -1056,7 +1057,6 @@
       border-color: #30363d;
       color: #8b949e;
     }
-    #filterPanel.collapsed #filterBody { display: none; }
 
     .notif-overlay {
       position: fixed;
@@ -1506,9 +1506,448 @@
         aspect-ratio: 214 / 340;
       }
     }
+      /* ===== Transisi halus antar fitur ===== */
+    html { scroll-behavior: smooth; }
+    .section-enter { animation: sectionIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+    .section-leave { opacity: 0; transform: translateY(-6px); transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none; }
+    @keyframes sectionIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .sidebar .nav-link, .submenu .nav-link, .table-hover > tbody > tr, .form-control, .form-select {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .progress-bar { transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.3s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .section-enter { animation: none; }
+      .section-leave { transition: none; }
+    }
+      /* ===== Submenu halus ===== */
+    .sidebar .nav-link .chevron i { display: inline-block; }
+    .sidebar .nav-link.sub-open .chevron { transform: rotate(180deg); color: rgba(255, 255, 255, 0.7); }
+    .submenu { transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; opacity: 0; }
+    .submenu.open { opacity: 1; }
+    .submenu.open .nav-link { animation: subItemIn 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 0.05s + 0.05s); }
+    @keyframes subItemIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .submenu { transition: none; }
+      .submenu.open .nav-link { animation: none; }
+      .sidebar .nav-link .chevron { transition: none; }
+    }
+      /* ===== Filter & Pencarian halus ===== */
+    .filter-collapse { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .filter-collapse-inner { min-height: 0; overflow: hidden; opacity: 1; visibility: visible;
+      transition: opacity 0.3s ease 0.05s, visibility 0s linear 0s; }
+    #filterPanel.collapsed .filter-collapse { grid-template-rows: 0fr; }
+    #filterPanel.collapsed .filter-collapse-inner { opacity: 0; visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0s linear 0.4s; }
+    #btnToggleFilter i { display: inline-block; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    #filterPanel:not(.collapsed) #btnToggleFilter i { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) {
+      .filter-collapse, .filter-collapse-inner, #btnToggleFilter i { transition: none; }
+    }
+      /* =====================================================
+       POLES TAMPILAN
+       Navy dipertahankan; aksen kuningan + pola bintang
+       geometris sebagai ciri khas. Sisanya dibuat tenang.
+       ===================================================== */
+    :root {
+      --brass: #c8a24a;
+      --brass-soft: #e3c27a;
+      --ink: #0f2036;
+      --slate: #51627a;
+      --mist: #e3e9f2;
+      --page: #f1f4f9;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* --- Tipografi: judul & angka --- */
+    h1, h2, h3, h4, h5, h6, .card-header, .stat-card .stat-number,
+    .sidebar-brand .brand-text, .login-header h3, .topbar h5 {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+    .stat-card .stat-number { font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .table td, .table th { font-variant-numeric: tabular-nums; }
+
+    /* --- Latar halaman --- */
+    body:not(.dark-mode) { background: var(--page); }
+
+    /* --- Sidebar & login: pola bintang di atas gradien navy --- */
+    .sidebar, .login-page {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='white' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M28 6l5.5 13.2L47 14l-5.2 13.5L56 28l-14.2.5L47 42l-13.5-5.2L28 50l-5.5-13.2L9 42l5.2-13.5L0 28l14.2-.5L9 14l13.5 5.2z'/%3E%3Ccircle cx='28' cy='28' r='3.5'/%3E%3C/svg%3E"), linear-gradient(180deg, #0a1e3c 0%, #123461 55%, #1a4a7a 100%);
+      background-size: 56px 56px, 100% 100%;
+    }
+    .sidebar-brand .logo-icon {
+      background: linear-gradient(135deg, #e3c27a, #b48a2c);
+      color: #0a1e3c;
+      box-shadow: 0 4px 14px rgba(200, 162, 74, 0.35);
+    }
+    .sidebar-brand .brand-text small { text-transform: none; letter-spacing: 0.2px; opacity: 0.65; font-size: 0.68rem; }
+    .sidebar .nav-link.active {
+      background: rgba(200, 162, 74, 0.14);
+      box-shadow: inset 3px 0 0 var(--brass);
+    }
+    .sidebar .nav-link.active::before { background: var(--brass); }
+    .sidebar .nav-link.active i { color: var(--brass-soft); }
+    .sidebar .nav-link:hover i, .submenu .nav-link:hover i { color: var(--brass-soft); }
+    .badge-firestore i { color: var(--brass-soft); }
+
+    /* --- Topbar --- */
+    .topbar {
+      position: sticky; top: 0.75rem; z-index: 1020;
+      border: 1px solid var(--mist);
+      box-shadow: 0 1px 2px rgba(15, 32, 54, 0.04), 0 8px 24px -12px rgba(15, 32, 54, 0.12);
+    }
+    body:not(.dark-mode) .topbar { background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .topbar h5 { font-weight: 800; color: var(--ink); }
+    .topbar-right .badge-date { background: #f3f6fb; border: 1px solid var(--mist); color: var(--slate); }
+
+    /* --- Kartu --- */
+    body:not(.dark-mode) .card {
+      border: 1px solid var(--mist);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 32, 54, 0.04);
+    }
+    body:not(.dark-mode) .card-header {
+      background: #fff;
+      border-bottom: 1px solid var(--mist);
+      color: var(--ink);
+    }
+    .card-header { font-weight: 700; }
+
+    /* --- Kartu statistik --- */
+    .stat-card::after { display: none; }
+    body:not(.dark-mode) .stat-card { border: 1px solid var(--mist); border-left-width: 4px; box-shadow: 0 1px 2px rgba(15, 32, 54, 0.04); }
+    .stat-card:hover { transform: none; box-shadow: 0 8px 24px -12px rgba(15, 32, 54, 0.18); }
+    .stat-card .stat-icon { border-radius: 12px; }
+    .stat-card .stat-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem; font-weight: 600; color: var(--slate); }
+
+    /* --- Tabel --- */
+    .table th {
+      text-transform: none; letter-spacing: 0;
+      font-size: 0.78rem; font-weight: 600;
+      white-space: nowrap;
+    }
+    body:not(.dark-mode) .table th { background: #f6f8fc; color: var(--slate); border-bottom: 1px solid var(--mist); }
+    body:not(.dark-mode) .table tbody tr:hover { background: #f5f8ff; }
+
+    /* --- Badge status --- */
+    .badge-status { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.74rem; padding: 0.2rem 0.8rem; }
+
+    /* --- Tombol --- */
+    body:not(.dark-mode) .btn-primary { background: #1f5fc9; box-shadow: none; }
+    body:not(.dark-mode) .btn-primary:hover { background: #184fae; transform: none; box-shadow: 0 6px 16px -8px rgba(31, 95, 201, 0.6); }
+    body:not(.dark-mode) .btn-success { background: #17934f; box-shadow: none; }
+    body:not(.dark-mode) .btn-success:hover { background: #127a41; transform: none; box-shadow: 0 6px 16px -8px rgba(23, 147, 79, 0.6); }
+    .btn:active { transform: scale(0.98); }
+
+    /* --- Fokus yang jelas --- */
+    .form-control:focus, .form-select:focus {
+      border-color: #4f8cff;
+      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
+    }
+    a:focus-visible, button:focus-visible, .nav-link:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #4f8cff; outline-offset: 2px;
+    }
+    .sidebar .nav-link:focus-visible { outline-color: var(--brass-soft); }
+
+    /* --- Mode gelap: aksen kuningan lebih lembut --- */
+    body.dark-mode .stat-card .stat-label { color: #8b949e; }
+    body.dark-mode .table th { font-weight: 600; }
+    body.dark-mode .topbar { backdrop-filter: none; }
+      /* ===== Transisi login / logout ===== */
+    .app-fade-out { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+    .app-fade-in { animation: appIn 0.6s ease backwards; }
+    @keyframes appIn { from { opacity: 0; } to { opacity: 1; } }
+    .login-page.fade-out { opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+    .login-page.fade-in { animation: loginIn 0.5s ease backwards; }
+    .login-page.fade-in .login-card { animation: loginCardIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+    @keyframes loginIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes loginCardIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .app-fade-out, .login-page.fade-out { transition: none; }
+      .app-fade-in, .login-page.fade-in, .login-page.fade-in .login-card { animation: none; }
+    }
+      /* ===== Penutupan dialog (Batal / Ya / Esc) ===== */
+    .notif-overlay.closing { animation: notifOverlayOut 0.26s ease forwards; pointer-events: none; }
+    .notif-overlay.closing .notif-box { animation: notifBoxOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards; }
+    @keyframes notifOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes notifBoxOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(10px) scale(0.96); }
+    }
+    .notif-btn { transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .notif-overlay.closing, .notif-overlay.closing .notif-box { animation-duration: 0.01s; }
+    }
+      /* ===== Panel filter Guru Aktif / Tidak Aktif ===== */
+    .filter-panel .form-label { font-size: 0.7rem; margin-bottom: 0.15rem; color: var(--slate); font-weight: 600; }
+    .filter-panel .form-control, .filter-panel .form-select { font-size: 0.85rem; padding: 0.4rem 0.7rem; }
+    .filter-panel .input-group-sm > .form-control { padding: 0.3rem 0.6rem; font-size: 0.82rem; }
+    .filter-panel .input-group-text { font-size: 0.8rem; background: #f8faff; border-color: #e2e8f0; }
+    body.dark-mode .filter-panel .input-group-text { background: #21262d; border-color: #30363d; color: #8b949e; }
+    body.dark-mode .filter-panel .card-footer { border-top-color: #30363d; color: #8b949e; }
+    body:not(.dark-mode) .filter-panel .card-footer { border-top: 1px solid var(--mist); }
+    .filter-panel.collapsed .filter-collapse { grid-template-rows: 0fr; }
+    .filter-panel.collapsed .filter-collapse-inner { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.4s; }
+    .filter-panel .sf-toggle i { display: inline-block; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    .filter-panel:not(.collapsed) .sf-toggle i { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) { .filter-panel .sf-toggle i { transition: none; } }
+      /* ===== Ceklis Manual: status upload per berkas ===== */
+    .cm-box { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--mist); border-radius: 10px;
+      padding: 0.45rem 0.65rem; transition: background-color 0.25s ease, border-color 0.25s ease; height: 100%; }
+    .cm-box.clickable { cursor: pointer; }
+    .cm-box.clickable:hover { border-color: #4f8cff; }
+    .cm-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; font-weight: 600; line-height: 1.25; }
+    .cm-box-none { background: #f6f8fc; }
+    .cm-box-none .cm-label { color: var(--slate); font-weight: 500; }
+    .cm-box-up { background: #ecfdf3; border-color: #a7e3bd; }
+    .cm-box-up .cm-label { color: #15803d; }
+    .cm-box-warn { background: #fff8e6; border-color: #f2cf7a; }
+    .cm-box-warn .cm-label { color: #92400e; }
+    .cm-box-warn .cm-label i { color: #d97706; }
+    .cm-chip { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.66rem; font-weight: 600; }
+    .cm-chip-up { color: #15803d; }
+    .cm-chip-warn { color: #b45309; }
+    .cm-chip-none { color: #8a97a8; font-weight: 500; }
+    body.dark-mode .cm-box { border-color: #30363d; }
+    body.dark-mode .cm-box-none { background: #1c2333; }
+    body.dark-mode .cm-box-none .cm-label { color: #8b949e; }
+    body.dark-mode .cm-box-up { background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.35); }
+    body.dark-mode .cm-box-up .cm-label, body.dark-mode .cm-chip-up { color: #4ade80; }
+    body.dark-mode .cm-box-warn { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); }
+    body.dark-mode .cm-box-warn .cm-label, body.dark-mode .cm-chip-warn { color: #fbbf24; }
+
+    /* ===== Ceklis Manual: kartu statistik (klik untuk menyaring) ===== */
+    .cm-stat { flex: 1 1 180px; display: flex; align-items: center; gap: 0.7rem; text-align: left;
+      background: #ffffff; border: 1px solid var(--mist); border-radius: 12px; padding: 0.6rem 0.8rem;
+      cursor: pointer; transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      font-family: inherit; color: inherit; min-width: 0; }
+    .cm-stat:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .cm-stat:focus-visible { outline: 2px solid #4f8cff; outline-offset: 2px; }
+    .cm-stat.is-active { border-color: #4f8cff; background: #f5f9ff; box-shadow: 0 0 0 1px #4f8cff, 0 0 0 4px rgba(79, 140, 255, 0.18); }
+    .cm-stat-ikon { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+    .cm-stat-isi { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .cm-stat-angka { font-size: 1.25rem; font-weight: 800; }
+    .cm-stat-label { font-size: 0.72rem; font-weight: 600; color: #5b6b82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cm-stat-biru .cm-stat-ikon { background: #e8f0ff; color: #2563eb; }
+    .cm-stat-biru .cm-stat-angka { color: #1e3a8a; }
+    .cm-stat-hijau .cm-stat-ikon { background: #dcfce7; color: #15803d; }
+    .cm-stat-hijau .cm-stat-angka { color: #15803d; }
+    .cm-stat-merah .cm-stat-ikon { background: #fee2e2; color: #b91c1c; }
+    .cm-stat-merah .cm-stat-angka { color: #b91c1c; }
+    .cm-stat-kuning .cm-stat-ikon { background: #fef3c7; color: #b45309; }
+    .cm-stat-kuning .cm-stat-angka { color: #b45309; }
+    body.dark-mode .cm-stat { background: #161b22; border-color: #30363d; }
+    body.dark-mode .cm-stat:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+    body.dark-mode .cm-stat-label { color: #8b949e; }
+    body.dark-mode .cm-stat.is-active { background: #1c2333; border-color: #58a6ff; box-shadow: 0 0 0 1px #58a6ff, 0 0 0 4px rgba(88, 166, 255, 0.2); }
+    body.dark-mode .cm-stat-biru .cm-stat-ikon { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    body.dark-mode .cm-stat-biru .cm-stat-angka { color: #93c5fd; }
+    body.dark-mode .cm-stat-hijau .cm-stat-ikon { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    body.dark-mode .cm-stat-hijau .cm-stat-angka { color: #4ade80; }
+    body.dark-mode .cm-stat-merah .cm-stat-ikon { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    body.dark-mode .cm-stat-merah .cm-stat-angka { color: #f87171; }
+    body.dark-mode .cm-stat-kuning .cm-stat-ikon { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    body.dark-mode .cm-stat-kuning .cm-stat-angka { color: #fbbf24; }
+    /* ===== Ceklis Manual: kartu baru muncul pudar; kartu lama tetap, hanya bergeser halus ===== */
+    @keyframes cmIn { from { opacity: 0; } to { opacity: 1; } }
+    .cm-card-in { animation: cmIn 0.25s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .cm-card-in { animation: none; }
+      .cm-stat { transition: none; }
+    }
+
+    /* ===== Peran: elemen admin tersembunyi sampai peran admin terverifikasi ===== */
+    body:not(.role-admin) .admin-only { display: none !important; }
   </style>
+<script>
+  // Mode formulir pendaftaran: dibuka dengan ?daftar (tanpa login)
+  window.MODE_DAFTAR = new URLSearchParams(location.search).has('daftar');
+  if (window.MODE_DAFTAR) document.documentElement.classList.add('mode-daftar');
+</script>
+<style>
+  html.mode-daftar body { background: #f3f6fb; }
+  #daftarRoot { display: none; }
+  html.mode-daftar #daftarRoot { display: block; }
+  html.mode-daftar body > *:not(#daftarRoot):not(script) { display: none !important; }
+  #daftarRoot .df-wrap { max-width: 860px; }
+  #daftarRoot .df-hero { background: linear-gradient(135deg, #0a1e3c 0%, #1a4a7a 100%); color: #fff; border-radius: 16px; padding: 1.5rem; }
+  #daftarRoot .card { border: 0; border-radius: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
+  #daftarRoot .card-header { background: #fff; font-weight: 700; border-bottom: 1px solid #e8edf5; border-radius: 14px 14px 0 0 !important; }
+  #daftarRoot .df-wajib::after { content: ' *'; color: #dc2626; }
+  #daftarRoot .df-berkas { border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 0.9rem; height: 100%; background: #fff; transition: border-color .2s, background-color .2s; }
+  #daftarRoot .df-berkas.ada { border-style: solid; border-color: #22c55e; background: #f0fdf4; }
+  #daftarRoot .df-thumb { max-height: 90px; max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
+  @media (prefers-reduced-motion: reduce) { #daftarRoot .df-berkas { transition: none; } }
+</style>
 </head>
 <body>
+<div id="daftarRoot">
+  <div class="container py-4 df-wrap">
+
+    <div class="df-hero mb-4">
+      <h4 class="fw-bold mb-1">Formulir Pendaftaran Data Guru</h4>
+      <p class="mb-0 small opacity-75">Isi data dengan benar, lalu lampirkan berkas yang diminta. Kolom bertanda <span class="text-warning">*</span> wajib diisi. Data Anda akan diperiksa admin sebelum disimpan.</p>
+    </div>
+
+    <div id="df-areaForm">
+      <div id="df-alert" class="alert alert-danger d-none" role="alert"></div>
+
+      <form id="df-formPendaftaran" novalidate>
+
+        <div class="card mb-3">
+          <div class="card-header">1. Identitas</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label class="form-label df-wajib" for="df-namaPtk">Nama Lengkap (sesuai KTP)</label>
+                <input class="form-control" id="df-namaPtk" maxlength="120" autocomplete="name" />
+                <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label df-wajib" for="df-nik">NIK</label>
+                <input class="form-control" id="df-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" />
+                <div class="invalid-feedback">NIK harus 16 digit angka.</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-nuptk">NUPTK</label>
+                <input class="form-control" id="df-nuptk" inputmode="numeric" maxlength="16" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-jenisKelamin">Jenis Kelamin</label>
+                <select class="form-select" id="df-jenisKelamin">
+                  <option value="">Pilih</option>
+                  <option>Laki-laki</option>
+                  <option>Perempuan</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-tanggalLahir">Tanggal Lahir</label>
+                <input type="date" class="form-control" id="df-tanggalLahir" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="df-tempatLahir">Tempat Lahir</label>
+                <input class="form-control" id="df-tempatLahir" maxlength="80" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="df-noHp">No. HP / WhatsApp</label>
+                <input class="form-control" id="df-noHp" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="20" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="df-email">Email</label>
+                <input type="email" class="form-control" id="df-email" maxlength="120" autocomplete="email" />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="df-alamat">Alamat</label>
+                <textarea class="form-control" id="df-alamat" rows="2" maxlength="250"></textarea>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label" for="df-desa">Desa/Kelurahan</label>
+                <input class="form-control" id="df-desa" maxlength="80" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label" for="df-kecamatan">Kecamatan</label>
+                <input class="form-control" id="df-kecamatan" maxlength="80" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label" for="df-kabKota">Kab/Kota</label>
+                <input class="form-control" id="df-kabKota" maxlength="80" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label" for="df-provinsi">Provinsi</label>
+                <input class="form-control" id="df-provinsi" maxlength="80" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">2. Kepegawaian dan Pendidikan</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="df-statusKepegawaian">Status Kepegawaian</label>
+                <select class="form-select" id="df-statusKepegawaian">
+                  <option value="">Pilih</option>
+                  <option>PNS</option>
+                  <option>PPPK</option>
+                  <option>Honorer</option>
+                  <option>Tenaga Kontrak</option>
+                  <option>GTY/PTY</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="df-tmtPengangkatan">TMT Pengangkatan</label>
+                <input type="date" class="form-control" id="df-tmtPengangkatan" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
+                <select class="form-select" id="df-pendidikanTerakhir">
+                  <option value="">Pilih</option>
+                  <option>SMA/SMK</option>
+                  <option>D3</option>
+                  <option>S1</option>
+                  <option>S2</option>
+                  <option>S3</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-jurusanPendidikan">Jurusan</label>
+                <input class="form-control" id="df-jurusanPendidikan" maxlength="100" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
+                <input class="form-control" id="df-namaPendidikan" maxlength="120" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header">3. Berkas</div>
+          <div class="card-body">
+            <p class="small text-muted mb-3">Lampirkan berkas yang Anda miliki. Foto akan dikecilkan otomatis di perangkat Anda. Format yang diterima: JPG, PNG, atau PDF (maksimal sekitar 700 KB).</p>
+            <div class="row g-3" id="df-daftarBerkas"></div>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="df-setuju" />
+              <label class="form-check-label" for="df-setuju">Saya menyatakan bahwa data dan berkas yang saya kirim adalah benar.</label>
+              <div class="invalid-feedback">Anda perlu menyetujui pernyataan ini.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="df-btnKirim" form="df-formPendaftaran">
+              <i class="bi bi-send me-1"></i> Kirim Data
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div id="df-areaSukses" class="card d-none">
+      <div class="card-body text-center py-5">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 3rem;"></i>
+        <h5 class="fw-bold mt-3">Data Anda sudah kami terima</h5>
+        <p class="text-muted mb-4">Admin akan memeriksa data dan berkas Anda. Terima kasih atas kerja sama Bapak/Ibu.</p>
+        <button class="btn btn-outline-primary" onclick="location.reload()"><i class="bi bi-arrow-counterclockwise me-1"></i> Isi Formulir Lagi</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 
 <!-- ========== LOGIN PAGE ========== -->
 <div id="loginPage" class="login-page">
@@ -1548,31 +1987,6 @@
         </div>
       </form>
 
-      <form id="registerForm" class="d-none">
-        <div class="mb-3">
-          <label class="form-label"><i class="bi bi-envelope me-1"></i>Email</label>
-          <input type="email" class="form-control" id="registerEmail" placeholder="nama@email.com" required />
-        </div>
-        <div class="mb-3">
-          <label class="form-label"><i class="bi bi-lock me-1"></i>Password</label>
-          <input type="password" class="form-control" id="registerPassword" placeholder="Min. 6 karakter" required />
-        </div>
-        <div class="mb-3">
-          <label class="form-label"><i class="bi bi-lock-fill me-1"></i>Konfirmasi Password</label>
-          <input type="password" class="form-control" id="registerPasswordConfirm" placeholder="Ulangi password" required />
-        </div>
-        <div id="registerError" class="alert alert-danger d-none" style="border-radius:10px;font-size:0.85rem;"></div>
-        <div id="registerSuccess" class="alert alert-success d-none" style="border-radius:10px;font-size:0.85rem;"></div>
-        <button type="submit" class="btn btn-success w-100" id="btnRegister">
-          <i class="bi bi-person-plus me-1"></i>Daftar
-        </button>
-        <div class="text-center mt-3">
-          <small class="text-muted">
-            Sudah punya akun? <a href="#" id="linkToLogin" class="text-decoration-none fw-bold">Masuk</a>
-          </small>
-        </div>
-      </form>
-
       <div class="login-footer">
         <small class="text-muted">
           <i class="bi bi-shield-lock me-1"></i>
@@ -1604,6 +2018,7 @@
   </div>
 <nav class="nav flex-column">
   <a class="nav-link active" id="navBeranda" data-section="beranda"><i class="bi bi-house"></i> Beranda</a>
+  <a class="nav-link admin-only" data-section="pendaftaran"><i class="bi bi-inbox"></i> Pendaftaran Masuk <span class="badge bg-danger ms-1" id="badgePendaftaran" style="display:none;"></span></a>
 
   <div>
     <a class="nav-link" id="navGuru" data-toggle="submenu"><i class="bi bi-people"></i> Guru <span class="chevron"><i class="bi bi-chevron-down"></i></span></a>
@@ -1626,11 +2041,12 @@
     <a class="nav-link" id="navBerkas" data-toggle="submenu"><i class="bi bi-folder2-open"></i> Berkas <span class="chevron"><i class="bi bi-chevron-down"></i></span></a>
     <div class="submenu" id="submenuBerkas">
       <a class="nav-link" data-section="ceklisBerkas"><i class="bi bi-check2-square"></i> Ceklis Berkas</a>
-      <a class="nav-link" data-section="uploadBerkas"><i class="bi bi-cloud-arrow-up"></i> Upload Berkas</a>
+      <a class="nav-link" data-section="ceklisManual"><i class="bi bi-ui-checks-grid"></i> Ceklis Manual</a>
+      <a class="nav-link admin-only" data-section="uploadBerkas"><i class="bi bi-cloud-arrow-up"></i> Upload Berkas</a>
     </div>
   </div>
 
-  <div>
+  <div class="admin-only">
     <a class="nav-link" id="navPengaturan" data-toggle="submenu"><i class="bi bi-gear"></i> Pengaturan <span class="chevron"><i class="bi bi-chevron-down"></i></span></a>
     <div class="submenu" id="submenuPengaturan">
       <a class="nav-link" data-section="dataLembaga"><i class="bi bi-building"></i> Data Lembaga</a>
@@ -1639,6 +2055,7 @@
       <a class="nav-link" data-section="mudir"><i class="bi bi-person-badge"></i> Mudir</a>
       <a class="nav-link" data-section="kepsekWustha"><i class="bi bi-person-badge"></i> Kepala Sekolah Wustha</a>
       <a class="nav-link" data-section="kepsekUlya"><i class="bi bi-person-badge"></i> Kepala Sekolah Ulya</a>
+      <a class="nav-link" data-section="pesanWaBerkas"><i class="bi bi-whatsapp"></i> Pesan WA Berkas</a>
     </div>
   </div>
 </nav>
@@ -1729,6 +2146,7 @@
           </button>
         </div>
       </div>
+      <div class="filter-collapse"><div class="filter-collapse-inner">
       <div class="card-body" id="filterBody">
         <div class="row g-2 mb-3">
           <div class="col-md-6">
@@ -1815,14 +2233,14 @@
             </div>
           </div>
         </div>
-      </div>
+      </div></div></div>
     </div>
 
     <div class="card">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
         <span><i class="bi bi-table me-2"></i>Daftar Guru <span class="badge-header ms-2" id="totalGuruBadge">0</span></span>
         <div class="d-flex gap-2 flex-wrap">
-          <button class="btn btn-primary btn-sm" id="btnTambahGuru"><i class="bi bi-plus-lg me-1"></i>Tambah Guru</button>
+          <button class="btn btn-primary btn-sm admin-only" id="btnTambahGuru"><i class="bi bi-plus-lg me-1"></i>Tambah Guru</button>
           <button class="btn btn-outline-secondary btn-sm" id="btnRefresh"><i class="bi bi-arrow-clockwise"></i></button>
           <button class="btn btn-outline-secondary btn-sm" id="btnExport"><i class="bi bi-download"></i> Export Excel</button>
           <button class="btn btn-outline-secondary btn-sm" id="btnImport"><i class="bi bi-upload"></i> Import Excel</button>
@@ -1864,6 +2282,7 @@
   </div>
 
   <div id="sectionGuruAktif" class="d-none">
+    <div id="filterMountAktif"></div>
     <div class="card">
       <div class="card-header"><i class="bi bi-check-circle me-2 text-success"></i>Guru Aktif</div>
       <div class="card-body p-0">
@@ -1900,6 +2319,7 @@
   </div>
 
   <div id="sectionGuruTidakAktif" class="d-none">
+    <div id="filterMountNonaktif"></div>
     <div class="card">
       <div class="card-header"><i class="bi bi-x-circle me-2 text-danger"></i>Guru Tidak Aktif</div>
       <div class="card-body p-0">
@@ -2024,6 +2444,32 @@
           <tbody id="tbodyCeklisBerkas"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CEKLIS MANUAL BERKAS ===== -->
+<div id="sectionCeklisManual" class="d-none">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-ui-checks-grid me-2 text-primary"></i>Ceklis Manual Kelengkapan Berkas Guru</span>
+      <div class="d-flex gap-2 flex-wrap">
+        <input type="text" class="form-control form-control-sm" id="searchCeklisManual" placeholder="Cari nama guru..." style="width:200px;" />
+        <select class="form-select form-select-sm" id="filterCeklisManual" style="width:150px;">
+          <option value="all">Semua Status</option>
+          <option value="lengkap">Lengkap</option>
+          <option value="belum">Belum Lengkap</option>
+          <option value="belumupload">Diceklis, belum diunggah</option>
+        </select>
+        <button class="btn btn-outline-success btn-sm admin-only" id="btnBukaPesanWaSetting" title="Buka Pengaturan > Pesan WA Berkas"><i class="bi bi-gear"></i> Atur Pesan WA</button>
+        <button class="btn btn-success btn-sm" id="btnRekapWaCeklis" title="Kirim rekap kelengkapan berkas via WhatsApp"><i class="bi bi-whatsapp"></i> Rekap WA</button>
+        <button class="btn btn-outline-secondary btn-sm" id="btnResetCeklisManual" title="Hapus pencarian dan filter" disabled><i class="bi bi-funnel"></i> Reset Filter</button>
+        <button class="btn btn-outline-secondary btn-sm" id="btnRefreshCeklisManual" title="Muat ulang"><i class="bi bi-arrow-clockwise"></i></button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3" id="ceklisManualSummary"></div>
+      <div class="row g-3" id="ceklisManualGrid"></div>
     </div>
   </div>
 </div>
@@ -2302,6 +2748,69 @@
         <div class="col-12">
           <button class="btn btn-primary" id="btnSimpanKepsekWustha"><i class="bi bi-save me-1"></i>Simpan</button>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sectionPesanWaBerkas" class="d-none">
+  <div class="card mb-3">
+    <div class="card-header"><i class="bi bi-whatsapp me-2 text-success"></i>Pesan WA Berkas (Global)</div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Isi rekap yang dikirim</label>
+        <select class="form-select" id="waRekapMode">
+          <option value="semua">Semua guru (lengkap &amp; belum lengkap, beserta daftar berkas)</option>
+          <option value="lengkap">Hanya guru yang sudah lengkap</option>
+          <option value="belum">Hanya guru yang belum lengkap (beserta daftar berkas)</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Template rekap</label>
+        <textarea class="form-control" id="waRekapTemplate" rows="7"></textarea>
+        <div class="form-text">Placeholder: <code>{tanggal}</code>, <code>{daftar}</code>, <code>{jumlah_lengkap}</code>, <code>{jumlah_belum}</code>, <code>{total}</code>.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Template pengingat per guru (default)</label>
+        <textarea class="form-control" id="waPengingatTemplate" rows="6"></textarea>
+        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>. Admin bisa membuat pesan khusus untuk tiap guru dari menu Ceklis Manual.</div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary" id="btnSimpanPesanWa"><i class="bi bi-save me-1"></i>Simpan</button>
+        <button class="btn btn-outline-secondary" id="btnResetPesanWa"><i class="bi bi-arrow-counterclockwise me-1"></i>Kembalikan Default</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><i class="bi bi-eye me-2"></i>Pratinjau Rekap (data saat ini)</div>
+    <div class="card-body">
+      <pre id="waRekapPreview" class="mb-0" style="white-space:pre-wrap;font-family:inherit;font-size:0.85rem;"></pre>
+    </div>
+  </div>
+</div>
+
+<div id="sectionPendaftaran" class="d-none">
+  <div class="card">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-inbox me-2 text-primary"></i>Pendaftaran Masuk dari Formulir Publik</span>
+      <div class="d-flex gap-2 flex-wrap">
+        <input type="text" class="form-control form-control-sm" id="searchPendaftaran" placeholder="Cari nama / NIK..." style="width:200px;" />
+        <select class="form-select form-select-sm" id="filterPendaftaran" style="width:150px;">
+          <option value="Menunggu" selected>Menunggu</option>
+          <option value="Disetujui">Disetujui</option>
+          <option value="Ditolak">Ditolak</option>
+          <option value="semua">Semua Status</option>
+        </select>
+        <button class="btn btn-outline-secondary btn-sm" id="btnRefreshPendaftaran" title="Muat ulang"><i class="bi bi-arrow-clockwise"></i></button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-3" id="pendaftaranSummary"></div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Nama</th><th>NIK</th><th>No. HP</th><th>Dikirim</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
+          <tbody id="tbodyPendaftaran"></tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -2620,7 +3129,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-<script>
+<script type="text/plain" id="kodeAdmin">
 // ================== FIRESTORE CONFIG ==================
 const firebaseConfig = {
   apiKey: "AIzaSyBMfYAs-MW8E9yuIJejrG8w7YN2u-gCjyU",
@@ -2635,6 +3144,12 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
+
+// Sesi login hanya berlaku selama tab/browser terbuka.
+// Ubah SESSION menjadi NONE jika ingin wajib login ulang setiap reload,
+// atau LOCAL untuk kembali ke perilaku lama (login bertahan walau browser ditutup).
+auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+  .catch(err => console.warn('Gagal mengatur persistensi login:', err));
 
 const GURU_COLLECTION = 'guru';
 const BERKAS_COLLECTION = 'berkas_guru';
@@ -2745,8 +3260,10 @@ const Notif = {
   close() {
     const el = document.getElementById('notifOverlay');
     if (el) {
-      el.style.animation = 'fadeIn 0.2s ease reverse';
-      setTimeout(() => el.remove(), 200);
+      // Lepas id agar dialog baru tidak salah menunjuk dialog yang sedang menutup
+      el.removeAttribute('id');
+      el.classList.add('closing');
+      setTimeout(() => el.remove(), 280);
     }
     if (this._escHandler) {
       document.removeEventListener('keydown', this._escHandler);
@@ -2878,15 +3395,37 @@ const loadingScreen = document.getElementById('loadingScreen');
 
 let appInitialized = false;
 
+let _authResolved = false;   // false saat pertama kali memuat (tanpa animasi agar tidak berkedip)
+let _authToken = 0;
+
 auth.onAuthStateChanged(function(user) {
+  const token = ++_authToken;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate = _authResolved && !reduced;
+  _authResolved = true;
+
   if (user) {
-    loginPage.classList.add('d-none');
-    appSidebar.classList.remove('app-hidden');
-    appMain.classList.remove('app-hidden');
-    loadingScreen.classList.add('d-none');
-    
+    const loginVisible = !loginPage.classList.contains('d-none');
+
+    const showApp = () => {
+      if (token !== _authToken) return;
+      loginPage.classList.add('d-none');
+      loginPage.classList.remove('fade-out', 'fade-in');
+      appSidebar.classList.remove('app-hidden', 'app-fade-out');
+      appMain.classList.remove('app-hidden', 'app-fade-out');
+      loadingScreen.classList.add('d-none');
+      if (animate && loginVisible) {
+        appSidebar.classList.add('app-fade-in');
+        appMain.classList.add('app-fade-in');
+        setTimeout(() => {
+          appSidebar.classList.remove('app-fade-in');
+          appMain.classList.remove('app-fade-in');
+        }, 700);
+      }
+    };
+
     updateUserInfo(user);
-    
+
     // ✅ Guard: hanya load sekali per sesi login
     if (!appInitialized) {
       appInitialized = true;
@@ -2894,12 +3433,40 @@ auth.onAuthStateChanged(function(user) {
       loadSettings();
       loadCeklisBerkas();
     }
+
+    // Login: halaman login memudar, lalu aplikasi muncul perlahan
+    if (animate && loginVisible) {
+      loginPage.classList.add('fade-out');
+      setTimeout(showApp, 350);
+    } else {
+      showApp();
+    }
   } else {
     appInitialized = false;
-    loginPage.classList.remove('d-none');
-    appSidebar.classList.add('app-hidden');
-    appMain.classList.add('app-hidden');
-    loadingScreen.classList.add('d-none');
+    const appVisible = !appMain.classList.contains('app-hidden');
+
+    const showLogin = () => {
+      if (token !== _authToken) return;
+      appSidebar.classList.add('app-hidden');
+      appMain.classList.add('app-hidden');
+      appSidebar.classList.remove('app-fade-out');
+      appMain.classList.remove('app-fade-out');
+      loadingScreen.classList.add('d-none');
+      loginPage.classList.remove('d-none', 'fade-out');
+      if (animate) {
+        loginPage.classList.add('fade-in');
+        setTimeout(() => loginPage.classList.remove('fade-in'), 800);
+      }
+    };
+
+    // Logout: aplikasi memudar, lalu halaman login muncul perlahan
+    if (animate && appVisible) {
+      appSidebar.classList.add('app-fade-out');
+      appMain.classList.add('app-fade-out');
+      setTimeout(showLogin, 320);
+    } else {
+      showLogin();
+    }
   }
 });
 
@@ -2973,52 +3540,6 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
   }
 });
 
-document.getElementById('registerForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  
-  const email = document.getElementById('registerEmail').value.trim();
-  const password = document.getElementById('registerPassword').value;
-  const confirm = document.getElementById('registerPasswordConfirm').value;
-  const btn = document.getElementById('btnRegister');
-  const errorDiv = document.getElementById('registerError');
-  const successDiv = document.getElementById('registerSuccess');
-  
-  errorDiv.classList.add('d-none');
-  successDiv.classList.add('d-none');
-  
-  if (password !== confirm) {
-    errorDiv.textContent = 'Password dan konfirmasi tidak sama.';
-    errorDiv.classList.remove('d-none');
-    return;
-  }
-  
-  if (password.length < 6) {
-    errorDiv.textContent = 'Password minimal 6 karakter.';
-    errorDiv.classList.remove('d-none');
-    return;
-  }
-  
-  btn.disabled = true;
-  btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Mendaftar...';
-  
-  try {
-    await auth.createUserWithEmailAndPassword(email, password);
-    successDiv.textContent = 'Pendaftaran berhasil! Anda akan diarahkan...';
-    successDiv.classList.remove('d-none');
-  } catch (error) {
-    let message = 'Pendaftaran gagal.';
-    switch (error.code) {
-      case 'auth/email-already-in-use': message = 'Email sudah terdaftar.'; break;
-      case 'auth/invalid-email': message = 'Format email tidak valid.'; break;
-      case 'auth/weak-password': message = 'Password terlalu lemah (min. 6 karakter).'; break;
-    }
-    errorDiv.textContent = message;
-    errorDiv.classList.remove('d-none');
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-person-plus me-1"></i>Daftar';
-  }
-});
 
 async function logout() {
   const ok = await Notif.confirm({
@@ -3053,11 +3574,6 @@ document.getElementById('togglePassword').addEventListener('click', function() {
   }
 });
 
-document.getElementById('linkToLogin').addEventListener('click', function(e) {
-  e.preventDefault();
-  document.getElementById('registerForm').classList.add('d-none');
-  document.getElementById('loginForm').classList.remove('d-none');
-});
 
 document.getElementById('linkLupaPassword').addEventListener('click', async function(e) {
   e.preventDefault();
@@ -3085,17 +3601,21 @@ const sections = {
   cetakTidakAktif: document.getElementById('sectionCetakTidakAktif'),
   cetakCardId: document.getElementById('sectionCetakCardId'),
   ceklisBerkas: document.getElementById('sectionCeklisBerkas'),
+  ceklisManual: document.getElementById('sectionCeklisManual'),
   uploadBerkas: document.getElementById('sectionUploadBerkas'),
   dataLembaga: document.getElementById('sectionDataLembaga'),
   upload: document.getElementById('sectionUpload'),
   ketuaYayasan: document.getElementById('sectionKetuaYayasan'),
   mudir: document.getElementById('sectionMudir'),
   kepsekWustha: document.getElementById('sectionKepsekWustha'),
-  kepsekUlya: document.getElementById('sectionKepsekUlya')
+  kepsekUlya: document.getElementById('sectionKepsekUlya'),
+  pesanWaBerkas: document.getElementById('sectionPesanWaBerkas'),
+  pendaftaran: document.getElementById('sectionPendaftaran')
 };
 
 let _lastNavKey = null;
 let _lastNavTime = 0;
+let _navToken = 0;
 
 function navigateTo(key) {
   // ✅ Cegah navigasi ke section yang sama dalam 500ms
@@ -3104,17 +3624,39 @@ function navigateTo(key) {
   _lastNavKey = key;
   _lastNavTime = now;
 
-  Object.keys(sections).forEach(k => sections[k].classList.add('d-none'));
-  sections[key].classList.remove('d-none');
+  const token = ++_navToken;
+  const target = sections[key];
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const current = Object.values(sections).find(el => el !== target && !el.classList.contains('d-none'));
+
+  // Sidebar langsung memberi respons
   document.querySelectorAll('.sidebar .nav-link[data-section]').forEach(l => l.classList.remove('active'));
   const activeLink = document.querySelector(`.sidebar .nav-link[data-section="${key}"]`);
   if (activeLink) activeLink.classList.add('active');
-  
-  if (key === 'guruAktif' || key === 'guruTidakAktif') loadFiltered(key);
-  if (key === 'ceklisBerkas') loadCeklisBerkas();
-  if (key === 'uploadBerkas') loadCeklisBerkas();
-  if (key === 'cetakCardId') loadCardIdData();
   closeSidebar();
+
+  const show = () => {
+    if (token !== _navToken) return;   // ada navigasi yang lebih baru
+    Object.values(sections).forEach(el => { el.classList.add('d-none'); el.classList.remove('section-leave', 'section-enter'); });
+    target.classList.remove('d-none');
+    void target.offsetWidth;           // restart animasi
+    if (!reduced) target.classList.add('section-enter');
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+
+    if (key === 'guruAktif' || key === 'guruTidakAktif') loadFiltered(key);
+    if (key === 'ceklisBerkas') loadCeklisBerkas();
+    if (key === 'ceklisManual') loadCeklisManual();
+    if (key === 'uploadBerkas') loadCeklisBerkas();
+    if (key === 'cetakCardId') loadCardIdData();
+  };
+
+  // Fade-out halaman lama, lalu fade-in halaman baru
+  if (current && !reduced) {
+    current.classList.add('section-leave');
+    setTimeout(show, 150);
+  } else {
+    show();
+  }
 }
 
 document.querySelectorAll('.sidebar .nav-link[data-section]').forEach(el => {
@@ -3130,10 +3672,12 @@ document.querySelectorAll('[data-toggle="submenu"]').forEach(el => {
     e.stopPropagation();   // ✅ cegah bubbling
     const sub = this.nextElementSibling;
     if (sub && sub.classList.contains('submenu')) {
-      sub.classList.toggle('open');
-      const chev = this.querySelector('.chevron i');
-      if (chev) chev.classList.toggle('bi-chevron-down');
-      if (chev) chev.classList.toggle('bi-chevron-up');
+      const willOpen = !sub.classList.contains('open');
+      sub.classList.toggle('open', willOpen);
+      this.classList.toggle('sub-open', willOpen);
+      // Tinggi dihitung dari isi sebenarnya agar buka/tutup selalu mulus
+      sub.style.maxHeight = willOpen ? sub.scrollHeight + 'px' : '0px';
+      Array.from(sub.children).forEach((item, i) => item.style.setProperty('--i', i));
     }
   });
 });
@@ -4584,6 +5128,7 @@ function collectFormData() {
 }
 
 document.getElementById('btnSimpanModal').addEventListener('click', () => {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menyimpan data guru.'); return; }
   const data = collectFormData();
   if (!data.namaPtk) { 
     Notif.warning('Field Wajib', 'Nama PTK wajib diisi');
@@ -4667,9 +5212,7 @@ let filterState = {
 document.getElementById('btnToggleFilter')?.addEventListener('click', function() {
   const panel = document.getElementById('filterPanel');
   panel.classList.toggle('collapsed');
-  const icon = this.querySelector('i');
-  icon.classList.toggle('bi-chevron-up');
-  icon.classList.toggle('bi-chevron-down');
+  this.setAttribute('aria-expanded', String(!panel.classList.contains('collapsed')));
 });
 
 function populateFilterDropdowns(data) {
@@ -4819,6 +5362,263 @@ document.getElementById('btnResetFilter')?.addEventListener('click', () => {
 
 bindFilterEvents();
 
+// ================== FILTER SUBMENU GURU AKTIF & TIDAK AKTIF ==================
+const SECTION_FILTER = {
+  aktif:    { mountId: 'filterMountAktif',    base: [], state: null },
+  nonaktif: { mountId: 'filterMountNonaktif', base: [], state: null }
+};
+
+function _sfDefault() {
+  return {
+    search: '', jk: '', kepegawaian: '', pendidikan: '', tugas: '',
+    masaKerjaMin: '', masaKerjaMax: '', umurMin: '', umurMax: '',
+    alasan: '', tglDari: '', tglSampai: '', sort: 'nama-asc'
+  };
+}
+
+// Ubah tanggal (YYYY-MM-DD atau DD/MM/YYYY) menjadi YYYY-MM-DD agar bisa dibandingkan
+function _sfDate(s) {
+  if (!s) return '';
+  s = String(s).trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return '';
+}
+
+function sfBuild(key) {
+  const cfg = SECTION_FILTER[key];
+  const mount = document.getElementById(cfg.mountId);
+  if (!mount) return;
+  cfg.state = _sfDefault();
+  const id = f => `sf_${key}_${f}`;
+  const non = key === 'nonaktif';
+
+  mount.innerHTML = `
+    <div class="card mb-3 filter-panel collapsed" id="sfPanel_${key}">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span><i class="bi bi-funnel me-2"></i>Filter &amp; Pencarian
+          <span class="badge bg-primary ms-1 d-none" id="${id('badge')}"></span>
+        </span>
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+          <div class="input-group input-group-sm" style="width:270px;max-width:100%;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="${id('search')}" placeholder="Cari nama / NUPTK / NIK / No HP..." />
+          </div>
+          <button class="btn btn-sm btn-outline-secondary sf-toggle" id="${id('toggle')}" title="Sembunyikan/Tampilkan filter" aria-expanded="false">
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-danger" id="${id('reset')}" title="Reset semua filter">
+            <i class="bi bi-x-circle"></i> Reset
+          </button>
+        </div>
+      </div>
+      <div class="filter-collapse"><div class="filter-collapse-inner"><div class="card-body">
+        <div class="row g-2">
+          <div class="col-md-3 col-6">
+            <label class="form-label">Jenis Kelamin</label>
+            <select class="form-select" id="${id('jk')}">
+              <option value="">Semua</option><option value="L">Laki-laki</option><option value="P">Perempuan</option>
+            </select>
+          </div>
+          <div class="col-md-3 col-6">
+            <label class="form-label">Status Kepegawaian</label>
+            <select class="form-select" id="${id('kepegawaian')}"><option value="">Semua Kepegawaian</option></select>
+          </div>
+          <div class="col-md-3 col-6">
+            <label class="form-label">Pendidikan Terakhir</label>
+            <select class="form-select" id="${id('pendidikan')}"><option value="">Semua Pendidikan</option></select>
+          </div>
+          <div class="col-md-3 col-6">
+            <label class="form-label">Tugas Utama</label>
+            <select class="form-select" id="${id('tugas')}"><option value="">Semua Tugas</option></select>
+          </div>
+        </div>
+        <div class="row g-2 mt-1">
+          <div class="col-md-3 col-6">
+            <label class="form-label">Masa Kerja (thn)</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="${id('masaKerjaMin')}" placeholder="Min" min="0" />
+              <span class="input-group-text">-</span>
+              <input type="number" class="form-control" id="${id('masaKerjaMax')}" placeholder="Max" min="0" />
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <label class="form-label">Rentang Umur</label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="${id('umurMin')}" placeholder="Min" min="0" />
+              <span class="input-group-text">-</span>
+              <input type="number" class="form-control" id="${id('umurMax')}" placeholder="Max" min="0" />
+            </div>
+          </div>
+          ${non ? `
+          <div class="col-md-3 col-6">
+            <label class="form-label">Alasan Nonaktif</label>
+            <select class="form-select" id="${id('alasan')}"><option value="">Semua Alasan</option></select>
+          </div>
+          <div class="col-md-3 col-6">
+            <label class="form-label">Tgl Nonaktif (dari - sampai)</label>
+            <div class="input-group">
+              <input type="date" class="form-control" id="${id('tglDari')}" />
+              <span class="input-group-text">-</span>
+              <input type="date" class="form-control" id="${id('tglSampai')}" />
+            </div>
+          </div>` : ''}
+          <div class="col-md-3 col-6">
+            <label class="form-label">Sortir</label>
+            <select class="form-select" id="${id('sort')}">
+              <option value="nama-asc">Nama A-Z</option>
+              <option value="nama-desc">Nama Z-A</option>
+              <option value="umur-asc">Umur Termuda</option>
+              <option value="umur-desc">Umur Tertua</option>
+              <option value="masaKerja-desc">Masa Kerja Terlama</option>
+              <option value="nuptk-asc">NUPTK A-Z</option>
+              ${non ? '<option value="tgl-desc">Nonaktif Terbaru</option><option value="tgl-asc">Nonaktif Terlama</option>' : ''}
+            </select>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="card-footer bg-transparent small text-muted py-2">
+        <i class="bi bi-info-circle me-1"></i>Menampilkan <strong id="${id('count')}">0</strong> dari <strong id="${id('total')}">0</strong> guru
+      </div>
+    </div>`;
+
+  // ---- event ----
+  const bind = (field, evt) => {
+    const el = document.getElementById(id(field));
+    if (!el) return;
+    let t = null;
+    el.addEventListener(evt, () => {
+      cfg.state[field] = el.value;
+      clearTimeout(t);
+      t = setTimeout(() => sfApply(key), evt === 'input' ? 150 : 0);
+    });
+  };
+  ['search', 'masaKerjaMin', 'masaKerjaMax', 'umurMin', 'umurMax'].forEach(f => bind(f, 'input'));
+  ['jk', 'kepegawaian', 'pendidikan', 'tugas', 'alasan', 'tglDari', 'tglSampai', 'sort'].forEach(f => bind(f, 'change'));
+
+  document.getElementById(id('toggle')).addEventListener('click', function () {
+    const panel = document.getElementById(`sfPanel_${key}`);
+    panel.classList.toggle('collapsed');
+    this.setAttribute('aria-expanded', String(!panel.classList.contains('collapsed')));
+  });
+
+  document.getElementById(id('reset')).addEventListener('click', () => {
+    cfg.state = _sfDefault();
+    Object.keys(cfg.state).forEach(f => {
+      const el = document.getElementById(id(f));
+      if (el) el.value = cfg.state[f];
+    });
+    sfApply(key);
+  });
+}
+
+function sfPopulate(key) {
+  const cfg = SECTION_FILTER[key];
+  const fill = (field, getter, label) => {
+    const sel = document.getElementById(`sf_${key}_${field}`);
+    if (!sel) return;
+    const set = new Set();
+    cfg.base.forEach(g => { const v = (getter(g) || '').toString().trim(); if (v) set.add(v); });
+    const current = cfg.state[field] || '';
+    sel.innerHTML = '';
+    const first = document.createElement('option');
+    first.value = ''; first.textContent = `Semua ${label}`;
+    sel.appendChild(first);
+    [...set].sort((a, b) => a.localeCompare(b, 'id')).forEach(v => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+    sel.value = set.has(current) ? current : '';
+    if (sel.value !== current) cfg.state[field] = sel.value;
+  };
+  fill('kepegawaian', g => g.statusKepegawaian, 'Kepegawaian');
+  fill('pendidikan', g => g.pendidikanTerakhir, 'Pendidikan');
+  fill('tugas', g => g.tugasUtama, 'Tugas');
+  if (key === 'nonaktif') fill('alasan', g => g.alasanNonaktif, 'Alasan');
+}
+
+function sfApply(key) {
+  const cfg = SECTION_FILTER[key];
+  if (!cfg.state) return;
+  const f = cfg.state;
+  const search = f.search.toLowerCase().trim();
+  const num = v => (v === '' || v == null) ? null : parseFloat(v);
+
+  const result = cfg.base.filter(g => {
+    if (search) {
+      const hay = [g.namaPtk, g.nuptk, g.nik, g.npk, g.nps, g.email, g.noHp, g.alasanNonaktif]
+        .filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    if (f.jk && g.jenisKelamin !== f.jk) return false;
+    if (f.kepegawaian && (g.statusKepegawaian || '') !== f.kepegawaian) return false;
+    if (f.pendidikan && (g.pendidikanTerakhir || '') !== f.pendidikan) return false;
+    if (f.tugas && (g.tugasUtama || '') !== f.tugas) return false;
+    if (f.alasan && (g.alasanNonaktif || '') !== f.alasan) return false;
+
+    const mk = parseFloat(g.masaKerja) || 0, mkMin = num(f.masaKerjaMin), mkMax = num(f.masaKerjaMax);
+    if (mkMin !== null && mk < mkMin) return false;
+    if (mkMax !== null && mk > mkMax) return false;
+    const um = parseFloat(g.umur) || 0, umMin = num(f.umurMin), umMax = num(f.umurMax);
+    if (umMin !== null && um < umMin) return false;
+    if (umMax !== null && um > umMax) return false;
+
+    if (f.tglDari || f.tglSampai) {
+      const d = _sfDate(g.tglNonaktif);
+      if (!d) return false;
+      if (f.tglDari && d < f.tglDari) return false;
+      if (f.tglSampai && d > f.tglSampai) return false;
+    }
+    return true;
+  });
+
+  const [sortKey, sortDir] = f.sort.split('-');
+  const val = (g) => {
+    if (sortKey === 'nama') return (g.namaPtk || '').toLowerCase();
+    if (sortKey === 'umur') return parseFloat(g.umur) || 0;
+    if (sortKey === 'masaKerja') return parseFloat(g.masaKerja) || 0;
+    if (sortKey === 'nuptk') return (g.nuptk || '').toString().toLowerCase();
+    if (sortKey === 'tgl') return _sfDate(g.tglNonaktif);
+    return '';
+  };
+  result.sort((a, b) => {
+    const va = val(a), vb = val(b);
+    if (va < vb) return sortDir === 'asc' ? -1 : 1;
+    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+    return 0;
+  });
+
+  renderTablePaginated(result, key);
+
+  const set = (field, v) => { const el = document.getElementById(`sf_${key}_${field}`); if (el) el.textContent = v; };
+  set('count', result.length);
+  set('total', cfg.base.length);
+
+  // Lencana jumlah filter yang sedang aktif (sortir tidak dihitung)
+  const def = _sfDefault();
+  const aktifCount = Object.keys(def).filter(k => k !== 'sort' && String(f[k] || '') !== '').length;
+  const badge = document.getElementById(`sf_${key}_badge`);
+  if (badge) {
+    badge.textContent = `${aktifCount} filter aktif`;
+    badge.classList.toggle('d-none', aktifCount === 0);
+  }
+}
+
+function sfSetBase(key, list) {
+  const cfg = SECTION_FILTER[key];
+  cfg.base = list || [];
+  if (!cfg.state) sfBuild(key);
+  if (!cfg.state) { renderTablePaginated(cfg.base, key); return; }   // panel tidak ada: tampil apa adanya
+  sfPopulate(key);
+  sfApply(key);
+}
+
+sfBuild('aktif');
+sfBuild('nonaktif');
+
 // ================== LOAD ALL ==================
 function loadAll() {
   db.collection(GURU_COLLECTION).orderBy('namaPtk', 'asc').get().then(snapshot => {
@@ -4832,8 +5632,8 @@ function loadAll() {
     const nonaktif = list.filter(g => g.statusKeaktifan === 'Tidak Aktif');
     
     applyFilters();
-    renderTablePaginated(aktif, 'aktif');
-    renderTablePaginated(nonaktif, 'nonaktif');
+    sfSetBase('aktif', aktif);
+    sfSetBase('nonaktif', nonaktif);
     
     document.getElementById('totalGuru').innerText = list.length;
     document.getElementById('totalAktif').innerText = aktif.length;
@@ -4924,8 +5724,8 @@ function renderTable(data, tbodyId, startIndex = 0) {
       <td>${getSKButtonHtml(g.suratSK)}</td>
       <td>${dokHtml}</td>
       <td>
-        <button type="button" class="btn btn-outline-primary btn-icon btn-sm" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
-        <button type="button" class="btn btn-outline-danger btn-icon btn-sm" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+        <button type="button" class="btn btn-outline-primary btn-icon btn-sm admin-only" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="btn btn-outline-danger btn-icon btn-sm admin-only" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
         <button type="button" class="btn btn-outline-success btn-icon btn-sm" onclick="cetakBiodataGuru('${g.id}')" title="Cetak Biodata"><i class="bi bi-printer"></i></button>
       </td>
     </tr>
@@ -4966,8 +5766,8 @@ function renderNonaktif(data, startIndex = 0) {
       <td>${getSKButtonHtml(g.suratSK)}</td>
       <td>${dokHtml}</td>
       <td>
-        <button type="button" class="btn btn-outline-primary btn-icon btn-sm" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
-        <button type="button" class="btn btn-outline-danger btn-icon btn-sm" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+        <button type="button" class="btn btn-outline-primary btn-icon btn-sm admin-only" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button type="button" class="btn btn-outline-danger btn-icon btn-sm admin-only" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
         <button type="button" class="btn btn-outline-success btn-icon btn-sm" onclick="cetakBiodataGuru('${g.id}')" title="Cetak Biodata"><i class="bi bi-printer"></i></button>
       </td>
     </tr>
@@ -5063,14 +5863,15 @@ function loadFiltered(key) {
     snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
     
     if (key === 'guruAktif') {
-      renderTablePaginated(list, 'aktif');
+      sfSetBase('aktif', list);
     } else {
-      renderTablePaginated(list, 'nonaktif');
+      sfSetBase('nonaktif', list);
     }
   }).catch(err => console.warn(err));
 }
 
 window.hapusGuru = async function(id) {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menghapus data guru.'); return; }
   const ok = await Notif.confirm({
     title: 'Hapus Data Guru',
     message: 'Data guru akan dihapus permanen dan tidak dapat dikembalikan. Apakah Anda yakin?',
@@ -5100,6 +5901,7 @@ window.hapusGuru = async function(id) {
 };
 
 window.editGuru = function(id) {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat mengubah data guru.'); return; }
   editingId = id;
   db.collection(GURU_COLLECTION).doc(id).get().then(doc => {
     if (!doc.exists) {
@@ -5199,6 +6001,7 @@ document.getElementById('btnRefresh').addEventListener('click', () => {
 });
 
 document.getElementById('btnTambahGuru').addEventListener('click', () => {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menambah data guru.'); return; }
   editingId = null;
   document.getElementById('formGuru').reset();
 
@@ -6174,6 +6977,7 @@ function loadCeklisBerkas() {
     });
 
     window._berkasMap = berkasMap;
+    if (typeof renderCeklisManual === 'function' && _ceklisManualData.length) renderCeklisManual();
 
     renderCeklisBerkas(guruList, berkasMap);
     populateUploadBerkasSelect(guruList);
@@ -6233,8 +7037,638 @@ window.uploadBerkasUntuk = function(guruId) {
       select.value = guruId;
       document.getElementById('btnLoadBerkasGuru').click();
     }
-  }, 100);
+  }, 300);
 };
+
+
+// ================== CEKLIS MANUAL BERKAS (checkbox + konfirmasi) ==================
+// Data disimpan di dokumen guru: ceklisBerkas = { ktp:true, kk:false, ... } dan ceklisLengkap = true/false
+let _ceklisManualData = [];
+
+// ---- Pembatasan Admin ----
+// Isi email admin di sini, atau (lebih fleksibel) di Firestore: settings/appSettings -> field "adminEmails" (array).
+// Jika daftar gabungan KOSONG, semua pengguna yang login dianggap admin (agar tidak terkunci).
+const ADMIN_EMAILS = [
+  'izy@gmail.com',
+];
+let _cmIsAdmin = false;
+
+let _isAdmin = false;
+
+// Peran admin ditentukan dari daftar email (ADMIN_EMAILS + adminEmails di pengaturan).
+// Fail-closed: jika daftar kosong atau gagal dibaca, TIDAK ada yang dianggap admin.
+async function resolveCeklisAdmin() {
+  const email = ((auth.currentUser && auth.currentUser.email) || '').trim().toLowerCase();
+  let list = ADMIN_EMAILS.map(e => String(e).trim().toLowerCase());
+  try {
+    const doc = await db.collection(SETTINGS_COLLECTION).doc(SETTINGS_DOC_ID).get();
+    const extra = doc.exists ? doc.data().adminEmails : null;
+    if (Array.isArray(extra)) list = list.concat(extra.map(e => String(e).trim().toLowerCase()));
+  } catch (err) { console.warn('Gagal membaca adminEmails:', err); }
+  list = list.filter(Boolean);
+  _isAdmin = !!email && list.includes(email);
+  _cmIsAdmin = _isAdmin;
+  applyRoleUI();
+  return _isAdmin;
+}
+
+// Menandai <body> sebagai admin; elemen .admin-only tersembunyi untuk selain admin
+function applyRoleUI() {
+  document.body.classList.toggle('role-admin', _isAdmin);
+  if (_isAdmin) mulaiBadgePendaftaran();
+  else hentikanBadgePendaftaran();
+}
+
+function _denyAdmin(pesan) {
+  Notif.toastError('Akses Ditolak', pesan || 'Hanya Admin yang dapat melakukan tindakan ini.');
+}
+
+function _cmDenied() {
+  Notif.toastError('Akses Ditolak', 'Hanya Admin yang dapat mengubah ceklis berkas.');
+}
+
+function _cmEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function _cmLoadBerkasMap() {
+  const snap = await db.collection(BERKAS_COLLECTION).get();
+  const map = {};
+  snap.forEach(doc => {
+    const d = doc.data();
+    if (!d.guruId || !d.jenisBerkas) return;
+    if (!map[d.guruId]) map[d.guruId] = {};
+    map[d.guruId][d.jenisBerkas] = { nama: d.nama, tipe: d.tipe, data: d.data };
+  });
+  window._berkasMap = map;
+}
+
+async function loadCeklisManual(forceMap) {
+  const grid = document.getElementById('ceklisManualGrid');
+  if (grid && !_ceklisManualData.length) {
+    grid.innerHTML = '<div class="col-12 text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>Memuat data...</div>';
+  }
+  try {
+    await resolveCeklisAdmin();
+    if (forceMap === true || !window._berkasMap) await _cmLoadBerkasMap();
+    const snap = await db.collection(GURU_COLLECTION).orderBy('namaPtk', 'asc').get();
+    _ceklisManualData = [];
+    snap.forEach(doc => {
+      const d = doc.data();
+      if (d.statusKeaktifan === 'Tidak Aktif') return;   // hanya guru aktif
+      _ceklisManualData.push({ id: doc.id, ...d });
+    });
+    renderCeklisManual();
+  } catch (err) {
+    console.warn(err);
+    if (grid) grid.innerHTML = `<div class="col-12 text-center text-danger py-4">Gagal memuat data: ${_cmEsc(err.message)}</div>`;
+  }
+}
+
+// Status gabungan satu berkas: diunggah (otomatis terceklis) / diceklis manual / belum
+function _cmUploaded(id, field) {
+  return !!(window._berkasMap && window._berkasMap[id] && window._berkasMap[id][field]);
+}
+function _cmState(g, field) {
+  const up = _cmUploaded(g.id, field);
+  const man = (g.ceklisBerkas || {})[field] === true;
+  return { up, man, eff: up || man, mismatch: man && !up };
+}
+
+function _cmCheckbox(g, field) {
+  const s = _cmState(g, field);
+  const label = _cmEsc(BERKAS_LABELS[field]);
+  let boxCls, icon, chip;
+  if (s.up) {
+    boxCls = 'cm-box-up';
+    icon = 'bi-check-circle-fill text-success';
+    chip = '<span class="cm-chip cm-chip-up"><i class="bi bi-cloud-check-fill"></i> Terunggah</span>';
+  } else if (s.man) {
+    boxCls = 'cm-box-warn';
+    icon = 'bi-check-circle';
+    chip = '<span class="cm-chip cm-chip-warn"><i class="bi bi-cloud-slash"></i> Belum diunggah</span>';
+  } else {
+    boxCls = 'cm-box-none';
+    icon = 'bi-circle text-secondary';
+    chip = '<span class="cm-chip cm-chip-none">Belum ada</span>';
+  }
+  const title = s.up
+    ? 'Otomatis terceklis karena berkas sudah diunggah'
+    : (_cmIsAdmin ? 'Klik untuk mengubah ceklis' : 'Hanya Admin yang dapat mengubah');
+  const click = _cmIsAdmin ? `onclick="window.updateCeklisManual('${g.id}','${field}',${!s.man})"` : '';
+  return `
+    <div class="col-6">
+      <div class="cm-box ${boxCls} ${_cmIsAdmin && !s.up ? 'clickable' : ''}" ${click} title="${title}">
+        <div class="cm-label"><i class="bi ${icon}"></i><span>${label}</span></div>
+        ${chip}
+      </div>
+    </div>`;
+}
+
+// Klik kartu statistik: atur filter dropdown lalu render ulang. Klik kartu yang sama lagi = kembali ke semua.
+window.setFilterCeklisManual = function(key) {
+  const sel = document.getElementById('filterCeklisManual');
+  if (!sel) return;
+  sel.value = (sel.value === key && key !== 'all') ? 'all' : key;
+  renderCeklisManual();
+};
+
+// ================== PESAN WA BERKAS (global & per guru, diatur admin) ==================
+const WA_REKAP_MODE_OPSI = {
+  semua: 'Semua guru (lengkap & belum lengkap, beserta daftar berkas)',
+  lengkap: 'Hanya guru yang sudah lengkap',
+  belum: 'Hanya guru yang belum lengkap (beserta daftar berkas)'
+};
+const WA_DEFAULT = {
+  mode: 'semua',
+  rekap: [
+    "Assalamu'alaikum Warahmatullahi Wabarakatuh.",
+    '',
+    'Yth. Bapak/Ibu Guru,',
+    '',
+    'Berikut kami sampaikan rekap kelengkapan berkas guru per {tanggal}.',
+    '',
+    '{daftar}',
+    '',
+    'Ringkasan: {jumlah_lengkap} guru sudah lengkap dan {jumlah_belum} guru belum lengkap, dari total {total} guru.',
+    '',
+    'Mohon Bapak/Ibu berkenan melengkapi berkas yang masih kurang. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.',
+    '',
+    "Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
+    'Hormat kami,',
+    'Bagian Administrasi'
+  ].join('\n'),
+  pengingat: [
+    "Assalamu'alaikum Warahmatullahi Wabarakatuh.",
+    '',
+    'Yth. Bapak/Ibu *{nama}*,',
+    '',
+    'Berdasarkan pemeriksaan kelengkapan berkas, berikut berkas Bapak/Ibu yang masih belum lengkap:',
+    '',
+    '{berkas_kurang}',
+    '',
+    'Mohon Bapak/Ibu berkenan melengkapinya sesegera mungkin. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.',
+    '',
+    "Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
+    'Hormat kami,',
+    'Bagian Administrasi'
+  ].join('\n')
+};
+
+let _waCfg = null;            // { mode, rekap, pengingat } dari settings/appSettings
+let _waCfgPromise = null;
+
+function muatCfgWaBerkas() {
+  if (_waCfg) return Promise.resolve(_waCfg);
+  if (!_waCfgPromise) {
+    _waCfgPromise = SETTINGS_DOC.get().then(doc => {
+      const d = doc.exists ? doc.data() : {};
+      const teks = (v, def) => (typeof v === 'string' && v.trim()) ? v : def;
+      _waCfg = {
+        mode: WA_REKAP_MODE_OPSI[d.waBerkasRekapMode] ? d.waBerkasRekapMode : WA_DEFAULT.mode,
+        rekap: teks(d.waBerkasRekapTemplate, WA_DEFAULT.rekap),
+        pengingat: teks(d.waBerkasPengingatTemplate, WA_DEFAULT.pengingat)
+      };
+      return _waCfg;
+    }).catch(err => {
+      console.warn('Gagal memuat pesan WA berkas:', err);
+      _waCfg = { ...WA_DEFAULT };
+      return _waCfg;
+    });
+  }
+  return _waCfgPromise;
+}
+
+// Ganti {placeholder} dengan nilai; placeholder yang tidak dikenal dibiarkan apa adanya
+function _waIsi(tpl, vars) {
+  return String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+}
+
+function _waBerkasKurang(g) {
+  return BERKAS_FIELDS.filter(f => !_cmState(g, f).eff).map(f => BERKAS_LABELS[f]);
+}
+
+// Teks rekap untuk banyak guru, sesuai mode (semua / lengkap / belum)
+function _waRekapTeks(mode, tpl) {
+  const data = _ceklisManualData
+    .map(g => ({ nama: g.namaPtk || 'Tanpa Nama', kurang: _waBerkasKurang(g) }))
+    .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+  const lengkap = data.filter(x => x.kurang.length === 0);
+  const belum = data.filter(x => x.kurang.length > 0);
+  const garis = '────────────────────';
+
+  const bagian = [];
+  if (mode !== 'belum') {
+    bagian.push(`*SUDAH LENGKAP (${lengkap.length} guru)*`);
+    bagian.push(lengkap.length
+      ? lengkap.map((x, i) => `${i + 1}. ${x.nama}`).join('\n')
+      : '- Tidak ada');
+  }
+  if (mode !== 'lengkap') {
+    if (bagian.length) bagian.push('', garis, '');
+    bagian.push(`*BELUM LENGKAP (${belum.length} guru)*`);
+    bagian.push(belum.length
+      ? belum.map((x, i) => `${i + 1}. ${x.nama}\n` + x.kurang.map(k => `   • ${k}`).join('\n')).join('\n\n')
+      : '- Tidak ada');
+  }
+
+  const tanggal = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  return _waIsi(tpl, {
+    tanggal,
+    daftar: bagian.join('\n'),
+    jumlah_lengkap: lengkap.length,
+    jumlah_belum: belum.length,
+    total: data.length
+  });
+}
+
+// Pengingat untuk satu guru: pesan khusus guru bila ada, jika tidak pakai template global
+function _waPengingatTeks(g, tplGlobal) {
+  const kurang = _waBerkasKurang(g);
+  const tpl = (g.waBerkasPesan && String(g.waBerkasPesan).trim()) ? g.waBerkasPesan : tplGlobal;
+  return _waIsi(tpl, {
+    nama: g.namaPtk || '',
+    berkas_kurang: kurang.map(k => '• ' + k).join('\n'),
+    jumlah_kurang: kurang.length
+  });
+}
+
+// Kartu guru: sama seperti sebelumnya, ditambah tombol atur pesan (admin)
+function _cmCardInner(g, total, s) {
+  const jml = s.eff;
+  const pct = Math.round((jml / total) * 100);
+  const lengkap = jml === total;
+  let bar = 'bg-danger';
+  if (pct > 40) bar = 'bg-warning';
+  if (pct > 80) bar = 'bg-info';
+  if (lengkap) bar = 'bg-success';
+
+  // Pengingat WhatsApp untuk guru yang berkasnya belum lengkap
+  let wa = String(g.noHp || '').replace(/\D/g, '');
+  if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+  else if (wa && !wa.startsWith('62')) wa = '62' + wa;
+  const waValid = wa.length > 8;
+
+  let footer;
+  if (lengkap) {
+    footer = `<div class="bg-success-subtle text-success small fw-bold mt-3 p-2 rounded-3 text-center"><i class="bi bi-check-circle-fill me-1"></i> Berkas Lengkap</div>`;
+  } else if (!waValid) {
+    footer = `<div class="bg-danger-subtle text-danger small fw-bold mt-3 p-2 rounded-3 text-center"><i class="bi bi-whatsapp me-1"></i> No. HP tidak tersedia</div>`;
+  } else {
+    const pesanWa = _waPengingatTeks(g, _waCfg ? _waCfg.pengingat : WA_DEFAULT.pengingat);
+    footer = `<div class="d-flex gap-2 mt-3">
+        <a href="https://wa.me/${wa}?text=${encodeURIComponent(pesanWa)}" target="_blank" rel="noopener" class="btn btn-success btn-sm flex-fill"><i class="bi bi-whatsapp me-2"></i>Kirim Pengingat Berkas</a>
+        ${_cmIsAdmin ? `<button class="btn btn-outline-secondary btn-sm" title="Atur pesan WA untuk guru ini" onclick="window.bukaPesanWaGuru('${g.id}')"><i class="bi bi-pencil-square"></i></button>` : ''}
+      </div>`;
+  }
+
+  return `
+        <div class="card h-100 shadow-sm"><div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="fw-bold mb-0">${_cmEsc(g.namaPtk || 'Tanpa Nama')}</h6>
+            ${_cmIsAdmin ? `<button class="btn btn-outline-primary btn-sm py-0" onclick="window.uploadBerkasUntuk('${g.id}')" title="Upload Berkas"><i class="bi bi-cloud-arrow-up"></i></button>` : ''}
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="progress flex-fill" style="height:10px;border-radius:10px;">
+              <div class="progress-bar ${bar}" role="progressbar" style="width:${pct}%"></div>
+            </div>
+            <small class="fw-bold" style="min-width:55px;text-align:right;">${jml}/${total} (${pct}%)</small>
+          </div>
+          <div class="d-flex flex-wrap gap-3 mb-3">
+            <span class="cm-chip cm-chip-up"><i class="bi bi-cloud-check-fill"></i> Terunggah ${s.up}/${total}</span>
+            ${s.mismatch > 0 ? `<span class="cm-chip cm-chip-warn"><i class="bi bi-exclamation-triangle-fill"></i> ${s.mismatch} diceklis, belum diunggah</span>` : ''}
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small text-muted" style="font-size:0.75rem;">Kelengkapan Berkas:</span>
+            ${!_cmIsAdmin ? '' : lengkap
+              ? `<button class="btn btn-sm btn-outline-danger py-0" style="font-size:0.7rem;" onclick="window.kosongkanCeklisManual('${g.id}')"><i class="bi bi-x-circle"></i> Kosongkan</button>`
+              : `<button class="btn btn-sm btn-outline-success py-0" style="font-size:0.7rem;" onclick="window.centangSemuaCeklisManual('${g.id}')"><i class="bi bi-check-all"></i> Semua</button>`}
+          </div>
+          <div class="row g-2">
+            ${BERKAS_FIELDS.map(f => _cmCheckbox(g, f)).join('')}
+          </div>
+          ${footer}
+        </div></div>`;
+}
+
+function renderCeklisManual(opsi) {
+  // animasi = false untuk ketikan pencarian (daftar tidak berkedip)
+  const animasi = !(opsi && opsi.animasi === false);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animasiAktif = animasi && !reduce;
+
+  const grid = document.getElementById('ceklisManualGrid');
+  const summary = document.getElementById('ceklisManualSummary');
+  if (!grid) return;
+
+  // Pesan WA belum dimuat: muat dulu lalu render ulang sekali
+  if (!_waCfg) { muatCfgWaBerkas().then(() => renderCeklisManual(opsi)); return; }
+
+  const total = BERKAS_FIELDS.length;
+  const stat = g => {
+    const st = BERKAS_FIELDS.map(f => _cmState(g, f));
+    return {
+      eff: st.filter(x => x.eff).length,
+      up: st.filter(x => x.up).length,
+      mismatch: st.filter(x => x.mismatch).length
+    };
+  };
+
+  const all = _ceklisManualData.map(g => stat(g));
+  const lengkapAll = all.filter(s => s.eff === total).length;
+  const belumAll = _ceklisManualData.length - lengkapAll;
+  const mismatchGuru = all.filter(s => s.mismatch > 0).length;
+
+  const aktifFilter = document.getElementById('filterCeklisManual')?.value || 'all';
+  if (summary) {
+    const meta = {
+      all:         { ikon: 'bi-people-fill',             warna: 'biru',   label: 'Total Guru Aktif',         angka: _ceklisManualData.length },
+      lengkap:     { ikon: 'bi-check-circle-fill',       warna: 'hijau',  label: 'Lengkap',                  angka: lengkapAll },
+      belum:       { ikon: 'bi-exclamation-circle-fill', warna: 'merah',  label: 'Belum Lengkap',            angka: belumAll },
+      belumupload: { ikon: 'bi-cloud-slash-fill',        warna: 'kuning', label: 'Diceklis, Belum Diunggah', angka: mismatchGuru }
+    };
+    if (!summary.querySelector('.cm-stat')) {
+      summary.innerHTML = Object.keys(meta).map(key => `
+        <button type="button" class="cm-stat cm-stat-${meta[key].warna}" data-key="${key}"
+          onclick="window.setFilterCeklisManual('${key}')">
+          <span class="cm-stat-ikon"><i class="bi ${meta[key].ikon}"></i></span>
+          <span class="cm-stat-isi">
+            <span class="cm-stat-angka"></span>
+            <span class="cm-stat-label">${meta[key].label}</span>
+          </span>
+        </button>`).join('') + `<div class="cm-legend w-100 d-flex flex-wrap align-items-center gap-3 small text-muted"></div>`;
+    }
+    summary.querySelectorAll('.cm-stat').forEach(el => {
+      const key = el.dataset.key;
+      const aktif = aktifFilter === key;
+      el.classList.toggle('is-active', aktif);
+      el.setAttribute('aria-pressed', String(aktif));
+      el.title = (aktif && key !== 'all') ? 'Klik lagi untuk menampilkan semua guru' : `Klik untuk menyaring: ${meta[key].label}`;
+      el.querySelector('.cm-stat-angka').textContent = meta[key].angka;
+    });
+    summary.querySelector('.cm-legend').innerHTML = `
+      <span class="badge ${_cmIsAdmin ? 'bg-primary' : 'bg-dark'}"><i class="bi ${_cmIsAdmin ? 'bi-shield-check' : 'bi-eye'} me-1"></i>${_cmIsAdmin ? 'ADMIN' : 'VIEWER (hanya lihat)'}</span>
+      <span class="cm-chip cm-chip-up"><i class="bi bi-cloud-check-fill"></i> Terunggah = otomatis terceklis</span>
+      <span class="cm-chip cm-chip-warn"><i class="bi bi-cloud-slash"></i> Diceklis manual, filenya belum diunggah</span>`;
+  }
+
+  const search = (document.getElementById('searchCeklisManual')?.value || '').toLowerCase().trim();
+  const filter = document.getElementById('filterCeklisManual')?.value || 'all';
+  const adaFilter = search !== '' || filter !== 'all';
+  const btnReset = document.getElementById('btnResetCeklisManual');
+  if (btnReset) btnReset.disabled = !adaFilter;
+
+  const list = _ceklisManualData.filter(g => {
+    if (search && !(g.namaPtk || '').toLowerCase().includes(search)) return false;
+    const s = stat(g);
+    if (filter === 'lengkap' && s.eff !== total) return false;
+    if (filter === 'belum' && s.eff === total) return false;
+    if (filter === 'belumupload' && s.mismatch === 0) return false;
+    return true;
+  });
+
+  // Cache kartu per guru: kartu yang tetap ada TIDAK dibuat ulang (tidak berkedip)
+  const cache = grid._cmCache || (grid._cmCache = new Map());
+
+  if (!list.length) {
+    cache.clear();
+    grid.innerHTML = '<div class="col-12 text-center text-muted py-4"><i class="bi bi-inbox me-2"></i>Tidak ada data</div>';
+    return;
+  }
+
+  // Catat posisi kartu lama sebelum DOM berubah (untuk animasi geser)
+  const posisiLama = new Map();
+  if (animasiAktif) cache.forEach((v, id) => posisiLama.set(id, v.el.getBoundingClientRect()));
+
+  const frag = document.createDocumentFragment();
+  const idTampil = new Set();
+  list.forEach(g => {
+    const s = stat(g);
+    const inner = _cmCardInner(g, total, s);
+    idTampil.add(g.id);
+    let entry = cache.get(g.id);
+    if (!entry) {
+      const el = document.createElement('div');
+      el.className = 'col-12 col-md-6 col-xl-4' + (animasiAktif ? ' cm-card-in' : '');
+      if (animasiAktif) el.addEventListener('animationend', () => el.classList.remove('cm-card-in'), { once: true });
+      el.innerHTML = inner;
+      entry = { el, inner };
+      cache.set(g.id, entry);
+    } else if (entry.inner !== inner) {
+      entry.el.innerHTML = inner;
+      entry.inner = inner;
+    }
+    frag.appendChild(entry.el);
+  });
+  cache.forEach((v, id) => { if (!idTampil.has(id)) cache.delete(id); });
+  grid.replaceChildren(frag);
+
+  // Geser halus kartu yang pindah posisi (teknik FLIP)
+  if (animasiAktif) {
+    cache.forEach((v, id) => {
+      const a = posisiLama.get(id);
+      if (!a) return;
+      const b = v.el.getBoundingClientRect();
+      const dx = a.left - b.left;
+      const dy = a.top - b.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      v.el.style.transition = 'none';
+      v.el.style.transform = `translate(${dx}px, ${dy}px)`;
+      void v.el.offsetWidth;
+      v.el.style.transition = 'transform 0.25s ease';
+      v.el.style.transform = '';
+    });
+  }
+}
+
+// ----- Rekap WA (broadcast) dari header Ceklis Manual -----
+async function kirimRekapWaCeklis() {
+  if (!_ceklisManualData.length) {
+    Notif.toastError('Belum Ada Data', 'Data guru belum dimuat.');
+    return;
+  }
+  // Jika sudah termuat, tidak ada jeda async sebelum window.open (agar tidak diblokir popup)
+  const cfg = _waCfg || await muatCfgWaBerkas();
+  const teks = _waRekapTeks(cfg.mode, cfg.rekap);
+  window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+}
+
+// ----- Pesan khusus per guru (modal, admin) -----
+window.bukaPesanWaGuru = async function(id) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const g = _ceklisManualData.find(x => x.id === id);
+  if (!g) return;
+  const cfg = await muatCfgWaBerkas();
+  document.getElementById('pwgGuruId').value = id;
+  document.getElementById('pwgNama').textContent = g.namaPtk || 'Tanpa Nama';
+  document.getElementById('pwgTeks').value = g.waBerkasPesan || cfg.pengingat;
+  document.getElementById('pwgInfo').textContent = g.waBerkasPesan
+    ? 'Guru ini memakai pesan khusus. Pilih "Pakai Default Global" untuk kembali ke template global.'
+    : 'Guru ini memakai template global. Ubah teks lalu simpan untuk membuat pesan khusus.';
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPesanWaGuru')).show();
+};
+
+window.simpanPesanWaGuru = async function(pakaiDefault) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const id = document.getElementById('pwgGuruId').value;
+  const g = _ceklisManualData.find(x => x.id === id);
+  if (!g) return;
+  const cfg = await muatCfgWaBerkas();
+  const teks = document.getElementById('pwgTeks').value.trim();
+  // Jika isi sama dengan template global, tidak perlu disimpan sebagai pesan khusus
+  const khusus = (!pakaiDefault && teks && teks !== cfg.pengingat) ? teks : '';
+  try {
+    const ref = db.collection(GURU_COLLECTION).doc(id);
+    if (khusus) await ref.update({ waBerkasPesan: khusus });
+    else await ref.update({ waBerkasPesan: firebase.firestore.FieldValue.delete() });
+    g.waBerkasPesan = khusus;
+    bootstrap.Modal.getInstance(document.getElementById('modalPesanWaGuru'))?.hide();
+    renderCeklisManual();
+    Notif.toastSuccess('Tersimpan', khusus ? 'Pesan khusus guru disimpan' : 'Guru kembali memakai template global');
+  } catch (err) {
+    Notif.error('Gagal Menyimpan', err.message);
+  }
+};
+
+// ----- Halaman Pengaturan > Pesan WA Berkas -----
+function updatePreviewRekapWa() {
+  const el = document.getElementById('waRekapPreview');
+  if (!el) return;
+  if (!_ceklisManualData.length) { el.textContent = 'Data guru belum dimuat.'; return; }
+  el.textContent = _waRekapTeks(
+    document.getElementById('waRekapMode').value,
+    document.getElementById('waRekapTemplate').value || WA_DEFAULT.rekap
+  );
+}
+
+async function loadPesanWaBerkasForm() {
+  await resolveCeklisAdmin();
+  const cfg = await muatCfgWaBerkas();
+  if (!_ceklisManualData.length) await loadCeklisManual(true);
+  document.getElementById('waRekapMode').value = cfg.mode;
+  document.getElementById('waRekapTemplate').value = cfg.rekap;
+  document.getElementById('waPengingatTemplate').value = cfg.pengingat;
+  ['waRekapMode', 'waRekapTemplate', 'waPengingatTemplate', 'btnSimpanPesanWa', 'btnResetPesanWa'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !_cmIsAdmin;
+  });
+  updatePreviewRekapWa();
+}
+
+async function simpanPesanWaBerkas() {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const mode = document.getElementById('waRekapMode').value;
+  const rekap = document.getElementById('waRekapTemplate').value.trim() || WA_DEFAULT.rekap;
+  const pengingat = document.getElementById('waPengingatTemplate').value.trim() || WA_DEFAULT.pengingat;
+  try {
+    await SETTINGS_DOC.set({
+      waBerkasRekapMode: mode,
+      waBerkasRekapTemplate: rekap,
+      waBerkasPengingatTemplate: pengingat
+    }, { merge: true });
+    _waCfg = { mode, rekap, pengingat };
+    updatePreviewRekapWa();
+    renderCeklisManual();
+    Notif.toastSuccess('Tersimpan', 'Pesan WA berkas berhasil disimpan');
+  } catch (err) {
+    Notif.error('Gagal Menyimpan', err.message);
+  }
+}
+
+async function resetPesanWaBerkas() {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const ok = await Notif.confirm({
+    title: 'Kembalikan Default',
+    message: 'Mode dan template pesan WA berkas akan dikembalikan ke bawaan.',
+    confirmText: 'Ya, Kembalikan',
+    confirmVariant: 'danger',
+    type: 'warning'
+  });
+  if (!ok) return;
+  document.getElementById('waRekapMode').value = WA_DEFAULT.mode;
+  document.getElementById('waRekapTemplate').value = WA_DEFAULT.rekap;
+  document.getElementById('waPengingatTemplate').value = WA_DEFAULT.pengingat;
+  await simpanPesanWaBerkas();
+}
+
+async function _cmSimpan(id, ceklis, pesanSukses, tipeToast) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const lengkap = BERKAS_FIELDS.every(f => ceklis[f] === true || _cmUploaded(id, f));
+  try {
+    await db.collection(GURU_COLLECTION).doc(id).update({ ceklisBerkas: ceklis, ceklisLengkap: lengkap });
+    const g = _ceklisManualData.find(x => x.id === id);
+    if (g) { g.ceklisBerkas = ceklis; g.ceklisLengkap = lengkap; }
+    renderCeklisManual();
+    Notif[tipeToast || 'toastSuccess']('Ceklis Diperbarui', pesanSukses);
+  } catch (err) {
+    Notif.error('Gagal Menyimpan', err.message);
+  }
+}
+
+window.updateCeklisManual = async function(id, field, status) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const g = _ceklisManualData.find(x => x.id === id);
+  if (!g) return;
+  if (_cmUploaded(id, field)) {
+    Notif.toastInfo('Otomatis Terceklis', `${BERKAS_LABELS[field]} sudah diunggah. Hapus filenya di menu Upload Berkas jika ingin membatalkan.`);
+    return;
+  }
+  const ok = await Notif.confirm({
+    title: status ? 'Tandai Berkas Lengkap' : 'Hapus Centang Berkas',
+    message: `${status ? 'Tandai' : 'Hapus centang'} ${BERKAS_LABELS[field]} untuk ${g.namaPtk || 'guru ini'}?`,
+    confirmText: status ? 'Ya, Tandai Lengkap' : 'Ya, Hapus Centang',
+    confirmVariant: status ? 'success' : 'warning',
+    type: status ? 'info' : 'warning'
+  });
+  if (!ok) return;
+  const ceklis = Object.assign({}, g.ceklisBerkas || {}, { [field]: status });
+  await _cmSimpan(id, ceklis, `${BERKAS_LABELS[field]} ${status ? 'ditandai lengkap' : 'dihapus centangnya'}`);
+};
+
+window.centangSemuaCeklisManual = async function(id) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const g = _ceklisManualData.find(x => x.id === id);
+  if (!g) return;
+  const ok = await Notif.confirm({
+    title: 'Lengkapi Semua Berkas',
+    message: `Tandai SEMUA berkas ${g.namaPtk || 'guru ini'} sebagai lengkap?`,
+    confirmText: 'Ya, Lengkapi Semua',
+    confirmVariant: 'success',
+    type: 'info'
+  });
+  if (!ok) return;
+  const ceklis = {};
+  BERKAS_FIELDS.forEach(f => ceklis[f] = true);
+  await _cmSimpan(id, ceklis, 'Semua berkas ditandai lengkap');
+};
+
+window.kosongkanCeklisManual = async function(id) {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const g = _ceklisManualData.find(x => x.id === id);
+  if (!g) return;
+  const ok = await Notif.confirm({
+    title: 'Kosongkan Semua Berkas',
+    message: `Hapus centang SEMUA berkas ${g.namaPtk || 'guru ini'}? Berkas yang sudah diunggah tetap terceklis otomatis.`,
+    confirmText: 'Ya, Kosongkan Semua',
+    confirmVariant: 'danger',
+    type: 'danger'
+  });
+  if (!ok) return;
+  const ceklis = {};
+  BERKAS_FIELDS.forEach(f => ceklis[f] = false);
+  await _cmSimpan(id, ceklis, 'Semua centang berkas dikosongkan', 'toastWarning');
+};
+
+document.getElementById('searchCeklisManual')?.addEventListener('input', () => renderCeklisManual({ animasi: false }));
+document.getElementById('filterCeklisManual')?.addEventListener('change', renderCeklisManual);
+document.getElementById('btnResetCeklisManual')?.addEventListener('click', () => {
+  const s = document.getElementById('searchCeklisManual');
+  const f = document.getElementById('filterCeklisManual');
+  if (s) s.value = '';
+  if (f) f.value = 'all';
+  renderCeklisManual();
+});
+document.getElementById('btnRefreshCeklisManual')?.addEventListener('click', () => loadCeklisManual(true));
 
 // ================== UPLOAD BERKAS ==================
 function populateUploadBerkasSelect(data) {
@@ -6844,9 +8278,619 @@ document.getElementById('btnSimpanDataLembaga').addEventListener('click', async 
   }
 });
 
+// ================== PENDAFTARAN MASUK (dari formulir publik) ==================
+const PD_COL = 'pendaftaran_guru';
+const PD_BERKAS_COL = 'pendaftaran_berkas';
+let _pdData = [];        // daftar pendaftaran (tanpa data berkas, agar ringan)
+let _pdUnsub = null;     // listener badge jumlah Menunggu
+
+const PD_FIELD_DATA = [
+  'namaPtk', 'nik', 'nuptk', 'jenisKelamin', 'tanggalLahir', 'tempatLahir', 'noHp', 'email',
+  'alamat', 'desa', 'kecamatan', 'kabKota', 'provinsi',
+  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan'
+];
+const PD_LABEL = {
+  namaPtk: 'Nama Lengkap', nik: 'NIK', nuptk: 'NUPTK', jenisKelamin: 'Jenis Kelamin',
+  tanggalLahir: 'Tanggal Lahir', tempatLahir: 'Tempat Lahir', noHp: 'No. HP', email: 'Email',
+  alamat: 'Alamat', desa: 'Desa/Kelurahan', kecamatan: 'Kecamatan', kabKota: 'Kab/Kota',
+  provinsi: 'Provinsi', statusKepegawaian: 'Status Kepegawaian', tmtPengangkatan: 'TMT Pengangkatan',
+  pendidikanTerakhir: 'Pendidikan Terakhir', jurusanPendidikan: 'Jurusan',
+  namaPendidikan: 'Perguruan Tinggi/Sekolah'
+};
+
+function _pdStatusBadge(s) {
+  const map = { 'Menunggu': 'bg-warning text-dark', 'Disetujui': 'bg-success', 'Ditolak': 'bg-danger' };
+  return `<span class="badge ${map[s] || 'bg-secondary'}">${_cmEsc(s || '-')}</span>`;
+}
+
+function _pdTanggal(ts) {
+  if (!ts) return '-';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+// Badge jumlah pendaftaran Menunggu di menu, real-time (hanya untuk admin)
+function mulaiBadgePendaftaran() {
+  if (_pdUnsub) return;
+  _pdUnsub = db.collection(PD_COL).where('status', '==', 'Menunggu').onSnapshot(snap => {
+    const b = document.getElementById('badgePendaftaran');
+    if (!b) return;
+    b.textContent = snap.size;
+    b.style.display = snap.size > 0 ? 'inline-block' : 'none';
+  }, err => console.warn('Badge pendaftaran:', err));
+}
+
+function hentikanBadgePendaftaran() {
+  if (_pdUnsub) { _pdUnsub(); _pdUnsub = null; }
+  const b = document.getElementById('badgePendaftaran');
+  if (b) b.style.display = 'none';
+}
+
+async function muatPendaftaran() {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat membuka Pendaftaran Masuk.'); return; }
+  const tbody = document.getElementById('tbodyPendaftaran');
+  tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Memuat...</td></tr>';
+  try {
+    const snap = await db.collection(PD_COL).orderBy('dikirimPada', 'desc').get();
+    _pdData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderPendaftaran();
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">Gagal memuat: ${_cmEsc(err.message)}</td></tr>`;
+  }
+}
+
+function renderPendaftaran() {
+  const tbody = document.getElementById('tbodyPendaftaran');
+  const summary = document.getElementById('pendaftaranSummary');
+  if (!tbody) return;
+  const filter = document.getElementById('filterPendaftaran').value;
+  const cari = document.getElementById('searchPendaftaran').value.toLowerCase().trim();
+  const hitung = s => _pdData.filter(x => x.status === s).length;
+
+  summary.innerHTML = `
+    <span class="badge bg-secondary">Total: ${_pdData.length}</span>
+    <span class="badge bg-warning text-dark">Menunggu: ${hitung('Menunggu')}</span>
+    <span class="badge bg-success">Disetujui: ${hitung('Disetujui')}</span>
+    <span class="badge bg-danger">Ditolak: ${hitung('Ditolak')}</span>`;
+
+  const list = _pdData.filter(x => {
+    if (filter !== 'semua' && x.status !== filter) return false;
+    if (cari && !((x.namaPtk || '').toLowerCase().includes(cari) || (x.nik || '').includes(cari))) return false;
+    return true;
+  });
+
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4"><i class="bi bi-inbox me-2"></i>Tidak ada pendaftaran</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(x => `
+    <tr>
+      <td class="fw-semibold">${_cmEsc(x.namaPtk || '-')}</td>
+      <td>${_cmEsc(x.nik || '-')}</td>
+      <td>${_cmEsc(x.noHp || '-')}</td>
+      <td class="small">${_pdTanggal(x.dikirimPada)}</td>
+      <td>${_pdStatusBadge(x.status)}</td>
+      <td class="text-end"><button class="btn btn-sm btn-outline-primary" onclick="window.bukaDetailPendaftaran('${x.id}')"><i class="bi bi-eye"></i> Lihat</button></td>
+    </tr>`).join('');
+}
+
+function pdDetailHtml(x, berkas) {
+  const baris = PD_FIELD_DATA.map(k => `
+    <tr><th class="text-muted fw-normal" style="width:38%">${PD_LABEL[k]}</th><td>${_cmEsc(x[k] || '-')}</td></tr>`).join('');
+
+  let berkasHtml;
+  if (x.status === 'Disetujui' && !berkas.length) {
+    berkasHtml = '<div class="col-12"><div class="alert alert-info mb-0 small">Berkas sudah dipindahkan ke data guru.</div></div>';
+  } else {
+    berkasHtml = BERKAS_FIELDS.map(k => {
+      const b = berkas.find(z => z.jenisBerkas === k);
+      if (!b) {
+        return `<div class="col-6 col-md-4"><div class="border rounded-3 p-2 h-100 text-center text-muted small">${BERKAS_LABELS[k]}<br>Tidak dilampirkan</div></div>`;
+      }
+      const isi = b.tipe === 'application/pdf'
+        ? `<a href="${b.data}" download="${k}.pdf" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf me-1"></i>Unduh PDF</a>`
+        : `<img src="${b.data}" class="img-fluid rounded-3 border" style="max-height:150px;" alt="${_cmEsc(BERKAS_LABELS[k])}" />`;
+      return `<div class="col-6 col-md-4"><div class="border rounded-3 p-2 h-100 text-center"><div class="small fw-semibold mb-2">${BERKAS_LABELS[k]}</div>${isi}</div></div>`;
+    }).join('');
+  }
+
+  const alasan = x.status === 'Ditolak' && x.alasanTolak
+    ? `<div class="alert alert-danger mt-3 mb-0">Alasan penolakan: ${_cmEsc(x.alasanTolak)}</div>`
+    : '';
+
+  return `
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <h6 class="fw-bold">Data Pendaftar</h6>
+        <table class="table table-sm">${baris}</table>
+      </div>
+      <div class="col-lg-6">
+        <h6 class="fw-bold">Berkas</h6>
+        <div class="row g-2">${berkasHtml}</div>
+      </div>
+    </div>${alasan}`;
+}
+
+function setDetailButtons(x) {
+  const menunggu = x.status === 'Menunggu';
+  document.getElementById('btnPdSetujui').style.display = menunggu ? '' : 'none';
+  document.getElementById('btnPdTolak').style.display = menunggu ? '' : 'none';
+  document.getElementById('btnPdSetujui').onclick = () => setujuiPendaftaran(x.id);
+  document.getElementById('btnPdTolak').onclick = () => tolakPendaftaran(x.id);
+  document.getElementById('btnPdHapus').onclick = () => hapusPendaftaran(x.id);
+}
+
+window.bukaDetailPendaftaran = async function(id) {
+  if (!_isAdmin) { _denyAdmin(); return; }
+  const x = _pdData.find(d => d.id === id);
+  if (!x) return;
+  document.getElementById('pdNama').textContent = x.namaPtk || '-';
+  const body = document.getElementById('pdBody');
+  body.innerHTML = '<div class="text-center py-4 text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Memuat data dan berkas...</div>';
+  setDetailButtons(x);
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDetailPendaftaran')).show();
+  try {
+    const snap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', id).get();
+    body.innerHTML = pdDetailHtml(x, snap.docs.map(d => d.data()));
+  } catch (err) {
+    body.innerHTML = `<div class="text-danger">Gagal memuat berkas: ${_cmEsc(err.message)}</div>`;
+  }
+};
+
+function _pdTutupModal() {
+  bootstrap.Modal.getInstance(document.getElementById('modalDetailPendaftaran'))?.hide();
+}
+
+// Setujui: cek NIK ganda, buat data guru, pindahkan berkas, lalu tandai pendaftaran Disetujui
+async function setujuiPendaftaran(id) {
+  if (!_isAdmin) { _denyAdmin(); return; }
+  const x = _pdData.find(d => d.id === id);
+  if (!x || x.status !== 'Menunggu') return;
+
+  const ok = await Notif.confirm({
+    title: 'Setujui Pendaftaran',
+    message: `Data ${x.namaPtk || ''} akan dimasukkan sebagai guru aktif.`,
+    confirmText: 'Ya, Setujui',
+    confirmVariant: 'primary',
+    type: 'question'
+  });
+  if (!ok) return;
+
+  try {
+    const nik = (x.nik || '').trim();
+    const dup = await db.collection(GURU_COLLECTION).where('nik', '==', nik).limit(1).get();
+    if (!dup.empty) {
+      Notif.error('NIK Sudah Terdaftar', `NIK ${nik} sudah dipakai oleh ${dup.docs[0].data().namaPtk || '-'}. Periksa data sebelum menyetujui.`);
+      return;
+    }
+
+    const guruRef = db.collection(GURU_COLLECTION).doc();
+    const data = {};
+    PD_FIELD_DATA.forEach(k => { data[k] = x[k] || ''; });
+
+    const berkasSnap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', id).get();
+    const batch = db.batch();
+
+    batch.set(guruRef, {
+      ...data,
+      statusKeaktifan: 'Aktif',
+      dariPendaftaran: id,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    // Pindahkan berkas ke koleksi berkas guru, lalu hapus salinan pendaftaran agar tidak dobel
+    berkasSnap.docs.forEach(d => {
+      const b = d.data();
+      batch.set(db.collection(BERKAS_COLLECTION).doc(getBerkasDocId(guruRef.id, b.jenisBerkas)), {
+        guruId: guruRef.id,
+        jenisBerkas: b.jenisBerkas,
+        nama: b.nama,
+        tipe: b.tipe,
+        data: b.data,
+        uploadedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      batch.delete(d.ref);
+    });
+
+    batch.update(db.collection(PD_COL).doc(id), {
+      status: 'Disetujui',
+      guruId: guruRef.id,
+      disetujuiPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    await batch.commit();
+
+    x.status = 'Disetujui';
+    x.guruId = guruRef.id;
+    _pdTutupModal();
+    renderPendaftaran();
+    Notif.toastSuccess('Disetujui', `${x.namaPtk || 'Guru'} sudah terdaftar sebagai guru.`);
+  } catch (err) {
+    Notif.error('Gagal Menyetujui', err.message);
+  }
+}
+
+async function tolakPendaftaran(id) {
+  if (!_isAdmin) { _denyAdmin(); return; }
+  const x = _pdData.find(d => d.id === id);
+  if (!x || x.status !== 'Menunggu') return;
+
+  const alasan = (window.prompt(`Alasan penolakan untuk ${x.namaPtk || 'pendaftar'}:`) || '').trim();
+  if (!alasan) { Notif.warning('Alasan Wajib', 'Isi alasan penolakan terlebih dahulu.'); return; }
+
+  try {
+    await db.collection(PD_COL).doc(id).update({
+      status: 'Ditolak',
+      alasanTolak: alasan,
+      ditolakPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    x.status = 'Ditolak';
+    x.alasanTolak = alasan;
+    _pdTutupModal();
+    renderPendaftaran();
+    Notif.toastSuccess('Ditolak', 'Pendaftaran berhasil ditolak.');
+  } catch (err) {
+    Notif.error('Gagal Menolak', err.message);
+  }
+}
+
+async function hapusPendaftaran(id) {
+  if (!_isAdmin) { _denyAdmin(); return; }
+  const ok = await Notif.confirm({
+    title: 'Hapus Pendaftaran',
+    message: 'Data pendaftaran dan berkasnya akan dihapus permanen.',
+    confirmText: 'Ya, Hapus',
+    confirmVariant: 'danger',
+    type: 'warning'
+  });
+  if (!ok) return;
+
+  try {
+    const berkasSnap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', id).get();
+    const batch = db.batch();
+    berkasSnap.docs.forEach(d => batch.delete(d.ref));
+    batch.delete(db.collection(PD_COL).doc(id));
+    await batch.commit();
+    _pdData = _pdData.filter(d => d.id !== id);
+    _pdTutupModal();
+    renderPendaftaran();
+    Notif.toastSuccess('Dihapus', 'Pendaftaran berhasil dihapus.');
+  } catch (err) {
+    Notif.error('Gagal Menghapus', err.message);
+  }
+}
+
+// ===== Pesan WA berkas: listener =====
+document.querySelector('[data-section="pesanWaBerkas"]')?.addEventListener('click', loadPesanWaBerkasForm);
+document.getElementById('waRekapMode')?.addEventListener('change', updatePreviewRekapWa);
+document.getElementById('waRekapTemplate')?.addEventListener('input', updatePreviewRekapWa);
+document.getElementById('btnSimpanPesanWa')?.addEventListener('click', simpanPesanWaBerkas);
+document.getElementById('btnResetPesanWa')?.addEventListener('click', resetPesanWaBerkas);
+document.getElementById('btnRekapWaCeklis')?.addEventListener('click', kirimRekapWaCeklis);
+document.querySelector('[data-section="pendaftaran"]')?.addEventListener('click', muatPendaftaran);
+document.getElementById('filterPendaftaran')?.addEventListener('change', renderPendaftaran);
+document.getElementById('searchPendaftaran')?.addEventListener('input', renderPendaftaran);
+document.getElementById('btnRefreshPendaftaran')?.addEventListener('click', muatPendaftaran);
+document.getElementById('btnBukaPesanWaSetting')?.addEventListener('click', () => navigateTo('pesanWaBerkas'));
+document.getElementById('btnPwgSimpan')?.addEventListener('click', () => window.simpanPesanWaGuru(false));
+document.getElementById('btnPwgReset')?.addEventListener('click', () => window.simpanPesanWaGuru(true));
+
+// Peran: verifikasi saat login, reset saat logout
+auth.onAuthStateChanged(user => {
+  if (user) { resolveCeklisAdmin(); return; }
+  _isAdmin = false; _cmIsAdmin = false; applyRoleUI();
+});
+
 document.addEventListener('DOMContentLoaded', function() {
   // Data akan dimuat setelah login via onAuthStateChanged
 });
 </script>
+<script type="text/plain" id="kodeDaftar">
+// ===== Mode formulir pendaftaran (URL ?daftar): tanpa login =====
+const firebaseConfig = {
+  apiKey: "AIzaSyBMfYAs-MW8E9yuIJejrG8w7YN2u-gCjyU",
+  authDomain: "data-guru-e8a5f.firebaseapp.com",
+  projectId: "data-guru-e8a5f",
+  storageBucket: "data-guru-e8a5f.firebasestorage.app",
+  messagingSenderId: "517182144654",
+  appId: "1:517182144654:web:c14f30b2531f97a925c9df"
+};
+firebase.initializeApp(firebaseConfig);
+const dfDb = firebase.firestore();
+
+const DF_COL = 'pendaftaran_guru';
+const DF_BERKAS_COL = 'pendaftaran_berkas';
+const DF_BATAS = 950000; // batas dokumen Firestore 1 MB (base64 dihitung sebagai karakter)
+
+const DF_BERKAS = [
+  { key: 'ktp',       label: 'KTP' },
+  { key: 'kk',        label: 'Kartu Keluarga (KK)' },
+  { key: 'ijazahSd',  label: 'Ijazah SD' },
+  { key: 'ijazahSmp', label: 'Ijazah SMP' },
+  { key: 'ijazahSma', label: 'Ijazah SMA/SMK' },
+  { key: 'ijazahS1',  label: 'Ijazah S1/D3/S2' }
+];
+
+const DF_FIELD = [
+  'namaPtk', 'nik', 'nuptk', 'jenisKelamin', 'tanggalLahir', 'tempatLahir', 'noHp', 'email',
+  'alamat', 'desa', 'kecamatan', 'kabKota', 'provinsi',
+  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan'
+];
+
+const dfBerkasData = {}; // key -> { dataUrl, tipe, nama }
+
+// ---------- Util ----------
+const dfEl = id => document.getElementById('df-' + id);
+const dfVal = id => (dfEl(id)?.value || '').trim();
+function dfInvalid(id, bad) { dfEl(id)?.classList.toggle('is-invalid', bad); }
+
+function dfTampilAlert(pesan) {
+  const el = dfEl('alert');
+  el.textContent = pesan;
+  el.classList.remove('d-none');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function dfSembunyikanAlert() { dfEl('alert').classList.add('d-none'); }
+
+// ---------- Berkas: baca, kecilkan, pratinjau ----------
+function dfBacaFile(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error('Gagal membaca file.'));
+    r.readAsDataURL(file);
+  });
+}
+
+function dfMuatGambar(src) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = () => rej(new Error('File gambar tidak dapat dibuka.'));
+    img.src = src;
+  });
+}
+
+async function dfKecilkanGambar(file) {
+  const img = await dfMuatGambar(await dfBacaFile(file));
+  for (const maxSisi of [1600, 1200, 900]) {
+    const skala = Math.min(1, maxSisi / Math.max(img.width, img.height));
+    const w = Math.round(img.width * skala);
+    const h = Math.round(img.height * skala);
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';   // latar putih untuk PNG transparan
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    for (const q of [0.85, 0.7, 0.55, 0.4]) {
+      const hasil = canvas.toDataURL('image/jpeg', q);
+      if (hasil.length <= DF_BATAS) return hasil;
+    }
+  }
+  throw new Error('Foto masih terlalu besar setelah dikecilkan. Coba foto dengan jarak lebih jauh atau ambil ulang.');
+}
+
+async function dfProsesBerkas(file) {
+  if (file.type === 'application/pdf') {
+    const dataUrl = await dfBacaFile(file);
+    if (dataUrl.length > DF_BATAS) {
+      throw new Error(`PDF terlalu besar (${Math.round(file.size / 1024)} KB). Maksimal sekitar 700 KB.`);
+    }
+    return { dataUrl, tipe: 'application/pdf' };
+  }
+  if (!file.type.startsWith('image/')) {
+    throw new Error('Format file harus gambar (JPG/PNG) atau PDF.');
+  }
+  return { dataUrl: await dfKecilkanGambar(file), tipe: 'image/jpeg' };
+}
+
+function dfRenderBerkas() {
+  dfEl('daftarBerkas').innerHTML = DF_BERKAS.map(b => `
+    <div class="col-md-6">
+      <div class="df-berkas" id="df-box_${b.key}">
+        <label class="form-label fw-semibold mb-1" for="df-file_${b.key}">${b.label}</label>
+        <input type="file" class="form-control form-control-sm" id="df-file_${b.key}" accept="image/*,application/pdf" />
+        <div class="small text-muted mt-1" id="df-info_${b.key}">Belum ada berkas</div>
+        <div class="mt-2" id="df-prev_${b.key}"></div>
+      </div>
+    </div>`).join('');
+
+  DF_BERKAS.forEach(b => {
+    document.getElementById('df-file_' + b.key).addEventListener('change', e => {
+      dfUnggahBerkas(b.key, e.target.files[0], e.target);
+    });
+  });
+}
+
+async function dfUnggahBerkas(key, file, input) {
+  if (!file) return;
+  const info = document.getElementById('df-info_' + key);
+  info.className = 'small text-muted mt-1';
+  info.textContent = 'Memproses berkas...';
+  try {
+    const hasil = await dfProsesBerkas(file);
+    dfBerkasData[key] = { ...hasil, nama: file.name };
+    dfTampilPratinjau(key);
+  } catch (err) {
+    delete dfBerkasData[key];
+    input.value = '';
+    dfTampilPratinjau(key);
+    info.className = 'small text-danger mt-1';
+    info.textContent = err.message;
+  }
+}
+
+function dfTampilPratinjau(key) {
+  const d = dfBerkasData[key];
+  const box = document.getElementById('df-box_' + key);
+  const info = document.getElementById('df-info_' + key);
+  const prev = document.getElementById('df-prev_' + key);
+
+  if (!d) {
+    box.classList.remove('ada');
+    info.className = 'small text-muted mt-1';
+    info.textContent = 'Belum ada berkas';
+    prev.innerHTML = '';
+    return;
+  }
+  box.classList.add('ada');
+  info.className = 'small text-success mt-1';
+  info.textContent = `Siap dikirim (sekitar ${Math.round(d.dataUrl.length * 0.75 / 1024)} KB)`;
+  const pratinjau = d.tipe === 'application/pdf'
+    ? '<span class="badge bg-secondary me-2"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>'
+    : `<img class="df-thumb me-2" src="${d.dataUrl}" alt="Pratinjau ${key}" />`;
+  prev.innerHTML = `${pratinjau}<button type="button" class="btn btn-sm btn-outline-danger" data-hapus="${key}"><i class="bi bi-trash"></i> Hapus</button>`;
+}
+
+dfEl('daftarBerkas').addEventListener('click', e => {
+  const tombol = e.target.closest('[data-hapus]');
+  if (!tombol) return;
+  const key = tombol.dataset.hapus;
+  delete dfBerkasData[key];
+  document.getElementById('df-file_' + key).value = '';
+  dfTampilPratinjau(key);
+});
+
+// ---------- Validasi ----------
+function dfValidasi() {
+  let ok = true;
+
+  const nama = dfVal('namaPtk');
+  dfInvalid('namaPtk', !nama);
+  if (!nama) ok = false;
+
+  const nik = dfVal('nik');
+  const nikValid = /^\d{16}$/.test(nik);
+  dfInvalid('nik', !nikValid);
+  if (!nikValid) ok = false;
+
+  const setuju = dfEl('setuju').checked;
+  dfInvalid('setuju', !setuju);
+  if (!setuju) ok = false;
+
+  return ok;
+}
+
+dfEl('nik').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '');
+  dfInvalid('nik', false);
+});
+dfEl('namaPtk').addEventListener('input', () => dfInvalid('namaPtk', false));
+dfEl('setuju').addEventListener('change', () => dfInvalid('setuju', false));
+
+// ---------- Kirim ----------
+dfEl('formPendaftaran').addEventListener('submit', async e => {
+  e.preventDefault();
+  dfSembunyikanAlert();
+
+  if (!dfValidasi()) {
+    const pertama = document.querySelector('#daftarRoot .is-invalid');
+    pertama?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    pertama?.focus();
+    return;
+  }
+
+  const btn = dfEl('btnKirim');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Mengirim...';
+
+  try {
+    const data = {};
+    DF_FIELD.forEach(f => { data[f] = dfVal(f); });
+
+    const ref = dfDb.collection(DF_COL).doc();
+    const batch = dfDb.batch();
+    const daftarBerkas = Object.keys(dfBerkasData);
+
+    batch.set(ref, {
+      ...data,
+      status: 'Menunggu',
+      berkasDilampirkan: daftarBerkas,
+      sumber: 'form-publik',
+      dikirimPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    daftarBerkas.forEach(key => {
+      const d = dfBerkasData[key];
+      const label = DF_BERKAS.find(b => b.key === key).label;
+      batch.set(dfDb.collection(DF_BERKAS_COL).doc(`${ref.id}_${key}`), {
+        pendaftaranId: ref.id,
+        jenisBerkas: key,
+        nama: label,
+        tipe: d.tipe,
+        data: d.dataUrl,
+        uploadedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    });
+
+    await batch.commit();
+
+    dfEl('areaForm').classList.add('d-none');
+    dfEl('areaSukses').classList.remove('d-none');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    console.error('Gagal mengirim:', err);
+    const izinDitolak = /permission|insufficient/i.test(err.message || '');
+    dfTampilAlert(izinDitolak
+      ? 'Data belum bisa dikirim. Mohon hubungi admin.'
+      : 'Terjadi kendala saat mengirim data. Periksa koneksi internet lalu coba lagi.');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="bi bi-send me-1"></i> Kirim Data';
+  }
+});
+
+dfRenderBerkas();
+
+</script>
+<script>
+  // Jalankan kode sesuai mode: formulir (?daftar) atau aplikasi admin
+  (function () {
+    if (window.MODE_DAFTAR) document.title = 'Formulir Pendaftaran Data Guru';
+    const sumber = document.getElementById(window.MODE_DAFTAR ? 'kodeDaftar' : 'kodeAdmin');
+    const s = document.createElement('script');
+    s.textContent = sumber.textContent;
+    document.body.appendChild(s);
+  })();
+</script>
+<div class="modal fade" id="modalPesanWaGuru" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-whatsapp me-2 text-success"></i>Pesan WA: <span id="pwgNama"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="pwgGuruId" />
+        <label class="form-label">Isi pesan untuk guru ini</label>
+        <textarea class="form-control" id="pwgTeks" rows="9"></textarea>
+        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>.</div>
+        <div class="small text-muted mt-2" id="pwgInfo"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary me-auto" id="btnPwgReset"><i class="bi bi-arrow-counterclockwise me-1"></i>Pakai Default Global</button>
+        <button type="button" class="btn btn-primary" id="btnPwgSimpan"><i class="bi bi-save me-1"></i>Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalDetailPendaftaran" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-person-lines-fill me-2"></i>Detail Pendaftaran: <span id="pdNama"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="pdBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger me-auto" id="btnPdHapus"><i class="bi bi-trash"></i> Hapus</button>
+        <button type="button" class="btn btn-outline-danger" id="btnPdTolak"><i class="bi bi-x-circle"></i> Tolak</button>
+        <button type="button" class="btn btn-success" id="btnPdSetujui"><i class="bi bi-check-circle"></i> Setujui</button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
