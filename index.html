@@ -745,6 +745,8 @@
     }
     .nav-tabs { border-bottom: 2px solid #e8edf5; gap: 0.25rem; padding-bottom: 2px; }
 
+    #formGuru .form-control.is-invalid { border-color: #dc3545 !important; box-shadow: 0 0 0 4px rgba(220, 53, 69, .12) !important; }
+    #formGuru .form-text.angka16-counter { font-size: .72rem; margin-top: 2px; }
     .foto-upload-wrapper { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .foto-preview-container {
       width: 80px;
@@ -1827,6 +1829,8 @@
   #daftarRoot #df-btnKirim:active:not(:disabled) { transform: translateY(0); }
   #daftarRoot #df-btnKirim:disabled { opacity: .7; }
 
+  #daftarRoot #df-prev_fotoGuru .df-thumb { height: 140px; max-height: none; aspect-ratio: 3 / 4; object-fit: cover; }
+  #daftarRoot .df-foto-hint { font-size: .78rem; color: #64748b; margin-bottom: .6rem; }
   #daftarRoot .df-footnote { text-align: center; font-size: .78rem; color: #94a3b8; margin-top: 1.25rem; }
 
   #daftarRoot .df-success { text-align: center; padding: 3.25rem 1.5rem; border-radius: 22px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); animation: dfRise .5s ease both; }
@@ -1880,6 +1884,20 @@
                 <div><h2>Identitas</h2><p>Data pribadi sesuai KTP</p></div>
               </div>
               <div class="row g-3">
+                <div class="col-12">
+                  <div class="df-berkas" id="df-box_fotoGuru" style="height:auto;">
+                    <div class="form-label fw-semibold mb-1"><i class="bi bi-person-badge me-1"></i>Foto Guru</div>
+                    <div class="df-foto-hint">Opsional. Gunakan pas foto/foto formal, wajah terlihat jelas, latar polos. Format JPG atau PNG. Foto dipotong otomatis ke rasio 3:4 dan dikecilkan.</div>
+                    <div class="df-pilih">
+                      <label class="btn btn-sm btn-primary df-btn-pilih" for="df-cam_fotoGuru"><i class="bi bi-camera-fill me-1"></i>Ambil Foto</label>
+                      <label class="btn btn-sm btn-outline-primary df-btn-pilih" for="df-file_fotoGuru"><i class="bi bi-image me-1"></i>Pilih dari Galeri</label>
+                    </div>
+                    <input type="file" class="d-none" id="df-cam_fotoGuru" accept="image/*" capture="user" />
+                    <input type="file" class="d-none" id="df-file_fotoGuru" accept="image/jpeg,image/png,image/webp" />
+                    <div class="small text-muted mt-1" id="df-info_fotoGuru">Belum ada foto</div>
+                    <div class="mt-2" id="df-prev_fotoGuru"></div>
+                  </div>
+                </div>
                 <div class="col-md-8">
                   <label class="form-label df-wajib" for="df-namaPtk">Nama Lengkap (sesuai KTP)</label>
                   <input class="form-control" id="df-namaPtk" maxlength="120" autocomplete="name" />
@@ -1898,8 +1916,8 @@
                   <label class="form-label" for="df-jenisKelamin">Jenis Kelamin</label>
                   <select class="form-select" id="df-jenisKelamin">
                     <option value="">Pilih</option>
-                    <option>Laki-laki</option>
-                    <option>Perempuan</option>
+                    <option value="L">Laki-laki</option>
+                    <option value="P">Perempuan</option>
                   </select>
                 </div>
                 <div class="col-md-4">
@@ -1953,12 +1971,11 @@
                   <label class="form-label" for="df-statusKepegawaian">Status Kepegawaian</label>
                   <select class="form-select" id="df-statusKepegawaian">
                     <option value="">Pilih</option>
-                    <option>PNS</option>
-                    <option>PPPK</option>
-                    <option>Honorer</option>
-                    <option>Tenaga Kontrak</option>
-                    <option>GTY/PTY</option>
-                    <option>Lainnya</option>
+                    <option value="ASN">ASN / PNS</option>
+                    <option value="PPPK">PPPK</option>
+                    <option value="Honorer">Honorer</option>
+                    <option value="GTY">GTY (Guru Tetap Yayasan)</option>
+                    <option value="GTTY">GTTY (Guru Tidak Tetap Yayasan)</option>
                   </select>
                 </div>
                 <div class="col-md-6">
@@ -1969,12 +1986,14 @@
                   <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
                   <select class="form-select" id="df-pendidikanTerakhir">
                     <option value="">Pilih</option>
-                    <option>SMA/SMK</option>
-                    <option>D3</option>
-                    <option>S1</option>
-                    <option>S2</option>
-                    <option>S3</option>
-                    <option>Lainnya</option>
+                    <option value="SD/MI">SD/MI</option>
+                    <option value="SMP/MTs">SMP/MTs</option>
+                    <option value="SMA/MA">SMA/MA/SMK</option>
+                    <option value="D1">D1</option>
+                    <option value="D3">D3</option>
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                    <option value="S3">S3</option>
                   </select>
                 </div>
                 <div class="col-md-4">
@@ -2527,6 +2546,7 @@
               <th class="text-center">Ijazah SMP</th>
               <th class="text-center">Ijazah SMA</th>
               <th class="text-center">Ijazah S1</th>
+              <th class="text-center">NPWP</th>
               <th style="width:130px;">Aksi</th>
             </tr>
           </thead>
@@ -2646,6 +2666,15 @@
               <div class="card-body">
                 <input type="file" class="form-control mb-2" id="inputBerkasIjazahS1" accept="image/*,application/pdf" />
                 <div id="previewBerkasIjazahS1" class="d-flex align-items-center gap-2 flex-wrap"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header" style="background:#f0f4ff;"><i class="bi bi-receipt me-2"></i>NPWP</div>
+              <div class="card-body">
+                <input type="file" class="form-control mb-2" id="inputBerkasNpwp" accept="image/*,application/pdf" />
+                <div id="previewBerkasNpwp" class="d-flex align-items-center gap-2 flex-wrap"></div>
               </div>
             </div>
           </div>
@@ -2975,8 +3004,8 @@
                   <input type="hidden" id="fotoGuruBase64" value="" />
                 </div>
                 <div class="col-md-6"><label class="form-label">Nama PTK</label><input type="text" class="form-control" id="namaPtk" placeholder="Nama lengkap" /></div>
-                <div class="col-md-6"><label class="form-label">NIK</label><input type="text" class="form-control" id="nik" placeholder="NIK" /></div>
-                <div class="col-md-4"><label class="form-label">NUPTK</label><input type="text" class="form-control" id="nuptk" placeholder="NUPTK" /></div>
+                <div class="col-md-6"><label class="form-label">NIK</label><input type="text" class="form-control" id="nik" placeholder="16 digit angka" inputmode="numeric" maxlength="16" autocomplete="off" /><div class="invalid-feedback" id="nikFeedback"></div><div class="form-text angka16-counter" id="nikCounter">16 digit angka</div></div>
+                <div class="col-md-4"><label class="form-label">NUPTK</label><input type="text" class="form-control" id="nuptk" placeholder="16 digit angka" inputmode="numeric" maxlength="16" autocomplete="off" /><div class="invalid-feedback" id="nuptkFeedback"></div><div class="form-text angka16-counter" id="nuptkCounter">16 digit angka</div></div>
                 <div class="col-md-4"><label class="form-label">NPK</label><input type="text" class="form-control" id="npk" placeholder="NPK" /></div>
                 <div class="col-md-4">
                   <label class="form-label">NPS <small class="text-muted" style="text-transform:none;font-weight:400;">(otomatis)</small></label>
@@ -5216,8 +5245,70 @@ function collectFormData() {
   };
 }
 
+// ===== Validasi NIK & NUPTK: harus tepat 16 digit angka (boleh kosong) =====
+const FIELD_ANGKA16 = [{ id: 'nik', label: 'NIK' }, { id: 'nuptk', label: 'NUPTK' }];
+
+function cekAngka16(id, label, tampilkanError = true) {
+  const el = document.getElementById(id);
+  if (!el) return true;
+  const v = el.value.trim();
+  const ok = v === '' || /^\d{16}$/.test(v);
+  const fb = document.getElementById(id + 'Feedback');
+  const cnt = document.getElementById(id + 'Counter');
+  if (cnt) {
+    cnt.textContent = v === '' ? '16 digit angka' : `${v.length}/16 digit`;
+    cnt.className = 'form-text angka16-counter ' + (v === '' ? '' : (ok ? 'text-success' : 'text-danger'));
+  }
+  const tampil = !ok && tampilkanError;
+  el.classList.toggle('is-invalid', tampil);
+  if (fb) fb.textContent = tampil
+    ? `${label} harus 16 digit angka (saat ini ${v.replace(/\D/g, '').length} digit${/\D/.test(v) ? ', mengandung karakter non-angka' : ''}).`
+    : '';
+  return ok;
+}
+
+FIELD_ANGKA16.forEach(f => {
+  const el = document.getElementById(f.id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const bersih = el.value.replace(/\D/g, '').slice(0, 16);
+    if (el.value !== bersih) el.value = bersih;
+    // Saat mengetik: tampilkan error hanya jika sebelumnya sudah ditandai salah
+    cekAngka16(f.id, f.label, el.classList.contains('is-invalid'));
+  });
+  el.addEventListener('blur', () => cekAngka16(f.id, f.label, true));
+});
+
+document.getElementById('modalGuru').addEventListener('shown.bs.modal', () => {
+  FIELD_ANGKA16.forEach(f => cekAngka16(f.id, f.label, true));
+});
+document.getElementById('modalGuru').addEventListener('hidden.bs.modal', () => {
+  FIELD_ANGKA16.forEach(f => {
+    document.getElementById(f.id)?.classList.remove('is-invalid');
+    const fb = document.getElementById(f.id + 'Feedback'); if (fb) fb.textContent = '';
+    const cnt = document.getElementById(f.id + 'Counter');
+    if (cnt) { cnt.textContent = '16 digit angka'; cnt.className = 'form-text angka16-counter'; }
+  });
+});
+
+function validasiNikNuptk() {
+  const salah = [];
+  FIELD_ANGKA16.forEach(f => {
+    const el = document.getElementById(f.id);
+    if (el && el.value.trim() !== '') el.value = el.value.replace(/[\s.\-]/g, '');   // rapikan spasi/titik/strip
+    if (!cekAngka16(f.id, f.label, true)) salah.push(f);
+  });
+  if (!salah.length) return true;
+  const tabIdentitas = document.getElementById('tabIdentitas');
+  if (tabIdentitas) new bootstrap.Tab(tabIdentitas).show();
+  document.getElementById(salah[0].id)?.focus();
+  Notif.warning('Format Tidak Valid', `${salah.map(f => f.label).join(' dan ')} harus berisi tepat 16 digit angka.`);
+  return false;
+}
+
 document.getElementById('btnSimpanModal').addEventListener('click', () => {
   if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menyimpan data guru.'); return; }
+  if (!validasiNikNuptk()) return;
   const data = collectFormData();
   if (!data.namaPtk) { 
     Notif.warning('Field Wajib', 'Nama PTK wajib diisi');
@@ -7020,14 +7111,15 @@ document.getElementById('btnRefreshCardId')?.addEventListener('click', () => {
 });
 
 // ================== BERKAS GURU (COLLECTION TERPISAH) ==================
-const BERKAS_FIELDS = ['ktp', 'kk', 'ijazahSd', 'ijazahSmp', 'ijazahSma', 'ijazahS1'];
+const BERKAS_FIELDS = ['ktp', 'kk', 'ijazahSd', 'ijazahSmp', 'ijazahSma', 'ijazahS1', 'npwp'];
 const BERKAS_LABELS = {
   ktp: 'KTP',
   kk: 'Kartu Keluarga (KK)',
   ijazahSd: 'Ijazah SD',
   ijazahSmp: 'Ijazah SMP',
   ijazahSma: 'Ijazah SMA',
-  ijazahS1: 'Ijazah S1'
+  ijazahS1: 'Ijazah S1',
+  npwp: 'NPWP'
 };
 
 const MAX_BERKAS_SIZE = 1000000;
@@ -7042,9 +7134,12 @@ function getBerkasDocId(guruId, jenisBerkas) {
 
 // ================== CEKLIS BERKAS ==================
 let _ceklisLoading = false;
+let _ceklisPending = false;
+window._ceklisGuruList = [];
 
 function loadCeklisBerkas() {
-  if (_ceklisLoading) return;   // ✅ cegah eksekusi ganda
+  // Cegah eksekusi ganda, tetapi jangan buang permintaan: jalankan ulang setelah proses berjalan selesai
+  if (_ceklisLoading) { _ceklisPending = true; return; }
   _ceklisLoading = true;
   
   db.collection(GURU_COLLECTION).orderBy('namaPtk', 'asc').get().then(async snapshot => {
@@ -7068,9 +7163,14 @@ function loadCeklisBerkas() {
     window._berkasMap = berkasMap;
     if (typeof renderCeklisManual === 'function' && _ceklisManualData.length) renderCeklisManual();
 
+    window._ceklisGuruList = guruList;
     renderCeklisBerkas(guruList, berkasMap);
     populateUploadBerkasSelect(guruList);
-  }).catch(err => console.warn(err));
+  }).catch(err => console.warn(err))
+    .finally(() => {
+      _ceklisLoading = false;   // flag harus dilepas agar pemuatan berikutnya bisa berjalan
+      if (_ceklisPending) { _ceklisPending = false; loadCeklisBerkas(); }
+    });
 }
 
 function renderCeklisBerkas(guruList, berkasMap) {
@@ -7081,7 +7181,7 @@ function renderCeklisBerkas(guruList, berkasMap) {
   const filtered = guruList.filter(g => (g.namaPtk || '').toLowerCase().includes(search));
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted py-4"><i class="bi bi-inbox me-2"></i>Tidak ada data</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" class="text-center text-muted py-4"><i class="bi bi-inbox me-2"></i>Tidak ada data</td></tr>`;
     return;
   }
 
@@ -7111,7 +7211,7 @@ function renderCeklisBerkas(guruList, berkasMap) {
           <button class="btn btn-outline-primary btn-icon btn-sm" onclick="window.uploadBerkasUntuk('${g.id}')" title="Upload Berkas">
             <i class="bi bi-cloud-arrow-up"></i>
           </button>
-          <span class="badge bg-${jmlLengkap === 6 ? 'success' : jmlLengkap > 0 ? 'warning' : 'secondary'} ms-1" style="font-size:0.65rem;">${jmlLengkap}/6</span>
+          <span class="badge bg-${jmlLengkap === BERKAS_FIELDS.length ? 'success' : jmlLengkap > 0 ? 'warning' : 'secondary'} ms-1" style="font-size:0.65rem;">${jmlLengkap}/${BERKAS_FIELDS.length}</span>
         </td>
       </tr>
     `;
@@ -8036,7 +8136,11 @@ document.getElementById('btnSimpanBerkas')?.addEventListener('click', async func
 });
 
 document.getElementById('searchCeklisBerkas')?.addEventListener('input', function() {
-  loadCeklisBerkas();
+  if (window._ceklisGuruList && window._ceklisGuruList.length && window._berkasMap) {
+    renderCeklisBerkas(window._ceklisGuruList, window._berkasMap);
+  } else {
+    loadCeklisBerkas();
+  }
 });
 
 let _refreshCeklisTimer = null;
@@ -8501,7 +8605,7 @@ function renderPendaftaran() {
 
 function pdDetailHtml(x, berkas) {
   const baris = PD_FIELD_DATA.map(k => `
-    <tr><th class="text-muted fw-normal" style="width:38%">${PD_LABEL[k]}</th><td>${_cmEsc(x[k] || '-')}</td></tr>`).join('');
+    <tr><th class="text-muted fw-normal" style="width:38%">${PD_LABEL[k]}</th><td>${_cmEsc(k === 'jenisKelamin' ? ({ L: 'Laki-laki', P: 'Perempuan' }[x[k]] || x[k] || '-') : (x[k] || '-'))}</td></tr>`).join('');
 
   let berkasHtml;
   if (x.status === 'Disetujui' && !berkas.length) {
@@ -8519,6 +8623,11 @@ function pdDetailHtml(x, berkas) {
     }).join('');
   }
 
+  const fotoPendaftar = berkas.find(z => z.jenisBerkas === 'fotoGuru');
+  const fotoHtml = fotoPendaftar
+    ? `<div class="col-12"><div class="border rounded-3 p-2 text-center"><div class="small fw-semibold mb-2">Foto Guru</div><img src="${fotoPendaftar.data}" class="rounded-3 border" style="height:160px;aspect-ratio:3/4;object-fit:cover;" alt="Foto Guru" /></div></div>`
+    : (x.status === 'Disetujui' ? '' : `<div class="col-12"><div class="border rounded-3 p-2 text-center text-muted small">Foto Guru<br>Tidak dilampirkan</div></div>`);
+
   const alasan = x.status === 'Ditolak' && x.alasanTolak
     ? `<div class="alert alert-danger mt-3 mb-0">Alasan penolakan: ${_cmEsc(x.alasanTolak)}</div>`
     : '';
@@ -8531,7 +8640,7 @@ function pdDetailHtml(x, berkas) {
       </div>
       <div class="col-lg-6">
         <h6 class="fw-bold">Berkas</h6>
-        <div class="row g-2">${berkasHtml}</div>
+        <div class="row g-2">${fotoHtml}${berkasHtml}</div>
       </div>
     </div>${alasan}`;
 }
@@ -8566,6 +8675,22 @@ function _pdTutupModal() {
   bootstrap.Modal.getInstance(document.getElementById('modalDetailPendaftaran'))?.hide();
 }
 
+// Samakan nilai pendaftaran (termasuk pendaftaran lama) dengan nilai di form Data Guru
+const PD_NORMALISASI = {
+  jenisKelamin: { 'laki-laki': 'L', 'laki laki': 'L', 'l': 'L', 'perempuan': 'P', 'p': 'P' },
+  statusKepegawaian: { 'pns': 'ASN', 'asn': 'ASN', 'pppk': 'PPPK', 'honorer': 'Honorer',
+    'tenaga kontrak': 'Honorer', 'gty/pty': 'GTY', 'gty': 'GTY', 'pty': 'GTY', 'gtty': 'GTTY' },
+  pendidikanTerakhir: { 'sd/mi': 'SD/MI', 'smp/mts': 'SMP/MTs', 'sma/smk': 'SMA/MA', 'sma/ma': 'SMA/MA',
+    'sma': 'SMA/MA', 'smk': 'SMA/MA', 'd1': 'D1', 'd3': 'D3', 's1': 'S1', 's2': 'S2', 's3': 'S3' }
+};
+function pdNormalisasi(k, v) {
+  v = String(v == null ? '' : v).trim();
+  const peta = PD_NORMALISASI[k];
+  if (!peta || !v) return v;
+  const hasil = peta[v.toLowerCase()];
+  return hasil !== undefined ? hasil : v;
+}
+
 // Setujui: cek NIK ganda, buat data guru, pindahkan berkas, lalu tandai pendaftaran Disetujui
 async function setujuiPendaftaran(id) {
   if (!_isAdmin) { _denyAdmin(); return; }
@@ -8591,13 +8716,31 @@ async function setujuiPendaftaran(id) {
 
     const guruRef = db.collection(GURU_COLLECTION).doc();
     const data = {};
-    PD_FIELD_DATA.forEach(k => { data[k] = x[k] || ''; });
+    PD_FIELD_DATA.forEach(k => { data[k] = pdNormalisasi(k, x[k]); });
+
+    // Kolom otomatis yang biasanya diisi form Data Guru
+    if (data.tanggalLahir) {
+      const umur = hitungUmur(data.tanggalLahir);
+      if (umur !== '') data.umur = String(umur);
+    }
+    if (data.tmtPengangkatan) {
+      const mk = hitungMasaKerja(data.tmtPengangkatan);
+      if (mk !== '') data.masaKerja = String(mk);
+    }
+    if (data.tanggalLahir && data.tmtPengangkatan && data.jenisKelamin) {
+      const nps = generateNPS(data.tanggalLahir, data.tmtPengangkatan, data.jenisKelamin);
+      if (nps) data.nps = nps;
+    }
 
     const berkasSnap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', id).get();
     const batch = db.batch();
 
+    // Foto guru dari pendaftaran dipindah ke field fotoGuru pada data guru
+    const fotoDoc = berkasSnap.docs.find(d => d.data().jenisBerkas === 'fotoGuru');
+
     batch.set(guruRef, {
       ...data,
+      ...(fotoDoc ? { fotoGuru: fotoDoc.data().data } : {}),
       statusKeaktifan: 'Aktif',
       dariPendaftaran: id,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -8606,6 +8749,7 @@ async function setujuiPendaftaran(id) {
     // Pindahkan berkas ke koleksi berkas guru, lalu hapus salinan pendaftaran agar tidak dobel
     berkasSnap.docs.forEach(d => {
       const b = d.data();
+      if (b.jenisBerkas === 'fotoGuru') { batch.delete(d.ref); return; }
       batch.set(db.collection(BERKAS_COLLECTION).doc(getBerkasDocId(guruRef.id, b.jenisBerkas)), {
         guruId: guruRef.id,
         jenisBerkas: b.jenisBerkas,
@@ -8629,6 +8773,11 @@ async function setujuiPendaftaran(id) {
     x.guruId = guruRef.id;
     _pdTutupModal();
     renderPendaftaran();
+
+    // Muat ulang Data Guru & Ceklis Berkas agar guru baru dan berkasnya langsung tampil
+    try { loadAll(); } catch (e) { console.warn('loadAll:', e); }
+    try { loadCeklisBerkas(); } catch (e) { console.warn('loadCeklisBerkas:', e); }
+    try { if (typeof loadCeklisManual === 'function') loadCeklisManual(true); } catch (e) { console.warn('loadCeklisManual:', e); }
     Notif.toastSuccess('Disetujui', `${x.namaPtk || 'Guru'} sudah terdaftar sebagai guru.`);
   } catch (err) {
     Notif.error('Gagal Menyetujui', err.message);
@@ -8733,7 +8882,8 @@ const DF_BERKAS = [
   { key: 'ijazahSd',  label: 'Ijazah SD' },
   { key: 'ijazahSmp', label: 'Ijazah SMP' },
   { key: 'ijazahSma', label: 'Ijazah SMA/SMK' },
-  { key: 'ijazahS1',  label: 'Ijazah S1/D3/S2' }
+  { key: 'ijazahS1',  label: 'Ijazah S1/D3/S2' },
+  { key: 'npwp',      label: 'NPWP' }
 ];
 
 const DF_FIELD = [
@@ -8742,6 +8892,8 @@ const DF_FIELD = [
   'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan'
 ];
 
+const DF_FOTO_KEY = 'fotoGuru';
+const DF_FOTO_BATAS = 200000; // foto guru dibuat kecil (sekitar 150 KB) agar aman dipindah ke data guru
 const dfBerkasData = {}; // key -> { dataUrl, tipe, nama }
 
 // ---------- Util ----------
@@ -8797,7 +8949,36 @@ async function dfKecilkanGambar(file) {
   throw new Error('Foto masih terlalu besar setelah dikecilkan. Coba foto dengan jarak lebih jauh atau ambil ulang.');
 }
 
-async function dfProsesBerkas(file) {
+// Foto guru: potong ke rasio 3:4 (bagian atas diutamakan agar wajah tidak terpotong), kecilkan, simpan JPEG
+async function dfKecilkanFoto(file) {
+  const img = await dfMuatGambar(await dfBacaFile(file));
+  const rasio = 3 / 4;
+  let sw = img.width, sh = img.height;
+  if (sw / sh > rasio) sw = Math.round(sh * rasio); else sh = Math.round(sw / rasio);
+  const sx = Math.round((img.width - sw) / 2);
+  const sy = Math.round((img.height - sh) * 0.2);
+  for (const lebar of [600, 480, 360]) {
+    const tinggi = Math.round(lebar / rasio);
+    const canvas = document.createElement('canvas');
+    canvas.width = lebar;
+    canvas.height = tinggi;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, lebar, tinggi);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, lebar, tinggi);
+    for (const q of [0.85, 0.72, 0.6, 0.45]) {
+      const hasil = canvas.toDataURL('image/jpeg', q);
+      if (hasil.length <= DF_FOTO_BATAS) return hasil;
+    }
+  }
+  throw new Error('Foto terlalu besar setelah dikecilkan. Coba pilih foto lain.');
+}
+
+async function dfProsesBerkas(file, key) {
+  if (key === DF_FOTO_KEY) {
+    if (!file.type.startsWith('image/')) throw new Error('Foto guru harus berupa gambar (JPG/PNG).');
+    return { dataUrl: await dfKecilkanFoto(file), tipe: 'image/jpeg' };
+  }
   if (file.type === 'application/pdf') {
     const dataUrl = await dfBacaFile(file);
     if (dataUrl.length > DF_BATAS) {
@@ -8842,7 +9023,7 @@ async function dfUnggahBerkas(key, file, input) {
   info.className = 'small text-muted mt-1';
   info.textContent = 'Memproses berkas...';
   try {
-    const hasil = await dfProsesBerkas(file);
+    const hasil = await dfProsesBerkas(file, key);
     dfBerkasData[key] = { ...hasil, nama: file.name };
     dfTampilPratinjau(key);
   } catch (err) {
@@ -8863,7 +9044,7 @@ function dfTampilPratinjau(key) {
   if (!d) {
     box.classList.remove('ada');
     info.className = 'small text-muted mt-1';
-    info.textContent = 'Belum ada berkas';
+    info.textContent = key === DF_FOTO_KEY ? 'Belum ada foto' : 'Belum ada berkas';
     prev.innerHTML = '';
     return;
   }
@@ -8875,6 +9056,22 @@ function dfTampilPratinjau(key) {
     : `<img class="df-thumb me-2" src="${d.dataUrl}" alt="Pratinjau ${key}" />`;
   prev.innerHTML = `${pratinjau}<button type="button" class="btn btn-sm btn-outline-danger" data-hapus="${key}"><i class="bi bi-trash"></i> Hapus</button>`;
 }
+
+['cam_', 'file_'].forEach(prefix => {
+  document.getElementById('df-' + prefix + DF_FOTO_KEY).addEventListener('change', e => {
+    dfUnggahBerkas(DF_FOTO_KEY, e.target.files[0], e.target);
+  });
+});
+dfEl('box_fotoGuru').addEventListener('click', e => {
+  const tombol = e.target.closest('[data-hapus]');
+  if (!tombol) return;
+  const key = tombol.dataset.hapus;
+  delete dfBerkasData[key];
+  document.getElementById('df-file_' + key).value = '';
+  document.getElementById('df-cam_' + key).value = '';
+  dfTampilPratinjau(key);
+  dfHitungProgres();
+});
 
 dfEl('daftarBerkas').addEventListener('click', e => {
   const tombol = e.target.closest('[data-hapus]');
@@ -8947,7 +9144,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
 
     daftarBerkas.forEach(key => {
       const d = dfBerkasData[key];
-      const label = DF_BERKAS.find(b => b.key === key).label;
+      const label = key === DF_FOTO_KEY ? 'Foto Guru' : DF_BERKAS.find(b => b.key === key).label;
       batch.set(dfDb.collection(DF_BERKAS_COL).doc(`${ref.id}_${key}`), {
         pendaftaranId: ref.id,
         jenisBerkas: key,
@@ -8976,7 +9173,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
 
 // Indikator kelengkapan isian formulir
 function dfHitungProgres() {
-  const total = DF_FIELD.length + DF_BERKAS.length + 1;   // isian + berkas + persetujuan
+  const total = DF_FIELD.length + DF_BERKAS.length + 2;   // isian + berkas + foto guru + persetujuan
   let terisi = DF_FIELD.filter(f => dfVal(f) !== '').length;
   terisi += Object.keys(dfBerkasData).length;
   if (dfEl('setuju').checked) terisi += 1;
