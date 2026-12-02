@@ -8625,6 +8625,7 @@ async function muatPendaftaran() {
   try {
     const snap = await db.collection(PD_COL).orderBy('dikirimPada', 'desc').get();
     _pdData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    await _pdMuatNikGuru();
     renderPendaftaran();
   } catch (err) {
     tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">Gagal memuat: ${_cmEsc(err.message)}</td></tr>`;
@@ -8680,6 +8681,205 @@ window.setStatusKabarWa = async function(id, sudah) {
   }
 };
 
+// ----- NIK ganda pada pendaftaran: deteksi, tanda, dan pembaruan data guru -----
+let _pdGuruNikMap = {};   // NIK guru yang sudah ada -> { id, nama }
+
+async function _pdMuatNikGuru() {
+  try {
+    const snap = await db.collection(GURU_COLLECTION).get();
+    const peta = {};
+    snap.forEach(d => {
+      const n = String(d.data().nik || '').trim();
+      if (n) peta[n] = { id: d.id, nama: d.data().namaPtk || '-' };
+    });
+    _pdGuruNikMap = peta;
+  } catch (err) {
+    console.warn('Gagal memuat NIK guru:', err);
+  }
+}
+
+// Keterangan duplikat untuk satu pendaftaran (pendaftaran yang sudah Disetujui tidak ditandai)
+function _pdDupInfo(x) {
+  if (x.status === 'Disetujui') return [];
+  const nik = String(x.nik || '').trim();
+  if (!nik) return [];
+  const info = [];
+  const guru = _pdGuruNikMap[nik];
+  if (guru) info.push('NIK sudah terdaftar sebagai guru: ' + guru.nama);
+  const lain = _pdData.filter(d => d.id !== x.id && String(d.nik || '').trim() === nik);
+  if (lain.length) info.push('NIK yang sama juga ada pada ' + lain.length + ' pendaftaran lain');
+  return info;
+}
+
+function _pdDupBadge(x) {
+  const info = _pdDupInfo(x);
+  if (!info.length) return '';
+  const label = _pdGuruNikMap[String(x.nik || '').trim()] ? 'NIK sudah terdaftar' : 'NIK ganda';
+  return `<span class="badge bg-warning-subtle text-warning-emphasis mt-1" title="${_cmEsc(info.join(' | '))}"><i class="bi bi-exclamation-triangle me-1"></i>${label}</span>`;
+}
+
+function _pdDupHtml(x) {
+  const info = _pdDupInfo(x);
+  if (!info.length) return '';
+  return `<div class="col-12"><div class="alert alert-warning mb-0"><div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle me-1"></i>Perhatian: NIK ini sudah ada</div><ul class="mb-0 small">${info.map(i => `<li>${_cmEsc(i)}</li>`).join('')}</ul><div class="small mt-2">Jika disetujui, data guru yang sudah ada akan diperbarui sesuai pilihan yang Anda centang, bukan dibuat sebagai guru baru.</div></div></div>`;
+}
+
+// Dialog perbandingan data lama dan baru; mengembalikan pilihan, atau null bila dibatalkan
+async function _pdPilihPembaruan(x, guruLama) {
+  const berkasSnap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', x.id).get();
+  const berkasBaru = berkasSnap.docs.map(d => d.data());
+  const adaFoto = berkasBaru.some(b => b.jenisBerkas === 'fotoGuru');
+  const jenisBerkas = berkasBaru.filter(b => b.jenisBerkas !== 'fotoGuru').map(b => BERKAS_LABELS[b.jenisBerkas] || b.jenisBerkas);
+  const nik = String(guruLama.nik || '').trim();
+
+  const baris = PD_FIELD_DATA.filter(k => k !== 'nik').map(k => {
+    const lama = pdNormalisasi(k, guruLama[k] == null ? '' : guruLama[k]);
+    const baru = pdNormalisasi(k, x[k]);
+    const kosong = baru === '';
+    const beda = !kosong && baru !== lama;
+    return `<tr class="${beda ? '' : 'text-muted'}">
+      <td class="fw-semibold">${_cmEsc(PD_LABEL[k])}</td>
+      <td>${_cmEsc(lama || '-')}</td>
+      <td>${_cmEsc(baru || '-')}</td>
+      <td class="text-center"><input type="checkbox" class="form-check-input" data-pd-field="${k}" ${beda ? 'checked' : ''} ${kosong ? 'disabled' : ''} /></td>
+    </tr>`;
+  }).join('');
+
+  const html = `
+  <div class="modal fade" id="modalPembaruanGuru" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-arrow-repeat me-2 text-primary"></i>NIK sudah terdaftar: perbarui data guru?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">Guru <strong>${_cmEsc(guruLama.namaPtk || '-')}</strong> sudah terdaftar dengan NIK ${_cmEsc(nik)}. Centang data yang ingin diperbarui dari pendaftaran ini. Data yang tidak dicentang, serta status keaktifannya, tidak berubah.</p>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead><tr><th>Data</th><th>Data lama</th><th>Data baru</th><th class="text-center">Perbarui</th></tr></thead>
+              <tbody>${baris}</tbody>
+            </table>
+          </div>
+          <div class="border rounded-3 p-3 mt-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="pdPbFoto" ${adaFoto ? 'checked' : 'disabled'} />
+              <label class="form-check-label" for="pdPbFoto">Perbarui foto guru${adaFoto ? '' : ' (tidak ada foto baru)'}</label>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="pdPbBerkas" ${jenisBerkas.length ? 'checked' : 'disabled'} />
+              <label class="form-check-label" for="pdPbBerkas">Ganti berkas dengan yang baru${jenisBerkas.length ? ' (' + _cmEsc(jenisBerkas.join(', ')) + ')' : ' (tidak ada berkas baru)'}</label>
+            </div>
+            <div class="small text-muted mt-2">Berkas lain yang tidak diunggah ulang tetap dipertahankan.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-primary" id="pdPbSimpan"><i class="bi bi-save me-1"></i>Perbarui Data Guru</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  const wrap = document.createElement('div');
+  wrap.innerHTML = html.trim();
+  const el = wrap.firstElementChild;
+  document.body.appendChild(el);
+  const modal = bootstrap.Modal.getOrCreateInstance(el);
+
+  return new Promise(resolve => {
+    let hasil = null;
+    el.querySelector('#pdPbSimpan').addEventListener('click', () => {
+      const fields = Array.from(el.querySelectorAll('[data-pd-field]'))
+        .filter(i => i.checked && !i.disabled)
+        .map(i => i.dataset.pdField);
+      hasil = {
+        fields,
+        foto: adaFoto && !!el.querySelector('#pdPbFoto')?.checked,
+        berkas: jenisBerkas.length > 0 && !!el.querySelector('#pdPbBerkas')?.checked
+      };
+      modal.hide();
+    });
+    el.addEventListener('hidden.bs.modal', () => {
+      el.remove();
+      resolve(hasil);
+    }, { once: true });
+    modal.show();
+  });
+}
+
+// Terapkan pilihan: perbarui field guru, ganti foto/berkas yang dipilih, lalu tandai pendaftaran Disetujui
+async function _pdTerapkanPembaruan(x, guruLama, pilihan) {
+  try {
+    const update = {};
+    pilihan.fields.forEach(k => { update[k] = pdNormalisasi(k, x[k]); });
+
+    const turunan = pilihan.fields.some(k => ['tanggalLahir', 'tmtPengangkatan', 'jenisKelamin'].includes(k));
+    if (turunan) {
+      const gabungan = { ...guruLama, ...update };
+      if (gabungan.tanggalLahir) {
+        const umur = hitungUmur(gabungan.tanggalLahir);
+        if (umur !== '') update.umur = String(umur);
+      }
+      if (gabungan.tmtPengangkatan) {
+        const mk = hitungMasaKerja(gabungan.tmtPengangkatan);
+        if (mk !== '') update.masaKerja = String(mk);
+      }
+      if (gabungan.tanggalLahir && gabungan.tmtPengangkatan && gabungan.jenisKelamin) {
+        const nps = generateNPS(gabungan.tanggalLahir, gabungan.tmtPengangkatan, gabungan.jenisKelamin);
+        if (nps) update.nps = nps;
+      }
+    }
+
+    const berkasSnap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', x.id).get();
+    const batch = db.batch();
+    berkasSnap.docs.forEach(d => {
+      const b = d.data();
+      if (b.jenisBerkas === 'fotoGuru') {
+        if (pilihan.foto) {
+          update.fotoGuru = b.data;
+          batch.delete(d.ref);
+        }
+        return;
+      }
+      if (pilihan.berkas) {
+        batch.set(db.collection(BERKAS_COLLECTION).doc(getBerkasDocId(guruLama.id, b.jenisBerkas)), {
+          guruId: guruLama.id,
+          jenisBerkas: b.jenisBerkas,
+          nama: b.nama,
+          tipe: b.tipe,
+          data: b.data,
+          uploadedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        batch.delete(d.ref);
+      }
+    });
+
+    update.diperbaruiDariPendaftaran = x.id;
+    update.diperbaruiPada = firebase.firestore.FieldValue.serverTimestamp();
+    batch.update(db.collection(GURU_COLLECTION).doc(guruLama.id), update);
+    batch.update(db.collection(PD_COL).doc(x.id), {
+      status: 'Disetujui',
+      guruId: guruLama.id,
+      disetujuiPada: firebase.firestore.FieldValue.serverTimestamp(),
+      diperbarui: true
+    });
+    await batch.commit();
+
+    x.status = 'Disetujui';
+    x.guruId = guruLama.id;
+    x.diperbarui = true;
+    _pdTutupModal();
+    await muatPendaftaran();
+    try { loadAll(); } catch (e) { console.warn('loadAll:', e); }
+    try { loadCeklisBerkas(); } catch (e) { console.warn('loadCeklisBerkas:', e); }
+    try { if (typeof loadCeklisManual === 'function') loadCeklisManual(true); } catch (e) { console.warn('loadCeklisManual:', e); }
+    Notif.toastSuccess('Diperbarui', `Data ${guruLama.namaPtk || 'guru'} diperbarui dari pendaftaran.`);
+  } catch (err) {
+    Notif.error('Gagal Memperbarui', err.message);
+  }
+}
+
 function renderPendaftaran() {
   const tbody = document.getElementById('tbodyPendaftaran');
   const summary = document.getElementById('pendaftaranSummary');
@@ -8730,12 +8930,13 @@ function renderPendaftaran() {
       <td>${_cmEsc(x.nik || '-')}</td>
       <td>${_cmEsc(x.noHp || '-')}</td>
       <td class="small">${_pdTanggal(x.dikirimPada)}</td>
-      <td>${_pdStatusBadge(x.status)}${_pdKabarBadge(x)}</td>
+      <td>${_pdStatusBadge(x.status)}${_pdKabarBadge(x)}${_pdDupBadge(x)}</td>
       <td class="text-end">${_pdKabarBtn(x)}<button class="btn btn-sm btn-outline-primary" onclick="window.bukaDetailPendaftaran('${x.id}')"><i class="bi bi-eye"></i> Lihat</button></td>
     </tr>`).join('');
 }
 
 function pdDetailHtml(x, berkas) {
+  const dupHtml = _pdDupHtml(x);
   const baris = PD_FIELD_DATA.map(k => `
     <tr><th class="text-muted fw-normal" style="width:38%">${PD_LABEL[k]}</th><td>${_cmEsc(k === 'jenisKelamin' ? ({ L: 'Laki-laki', P: 'Perempuan' }[x[k]] || x[k] || '-') : (x[k] || '-'))}</td></tr>`).join('');
 
@@ -8766,6 +8967,7 @@ function pdDetailHtml(x, berkas) {
 
   return `
     <div class="row g-3">
+      ${dupHtml}
       <div class="col-12">
         <div class="border rounded-3 p-2 bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span>Kode pendaftaran: <code class="fw-bold user-select-all">${x.id}</code></span>
@@ -8834,6 +9036,24 @@ async function setujuiPendaftaran(id) {
   if (!_isAdmin) { _denyAdmin(); return; }
   const x = _pdData.find(d => d.id === id);
   if (!x || x.status !== 'Menunggu') return;
+
+  // NIK sudah ada di data guru: tawarkan pembaruan, bukan membuat guru baru
+  const nikCek = String(x.nik || '').trim();
+  if (nikCek) {
+    try {
+      const cek = await db.collection(GURU_COLLECTION).where('nik', '==', nikCek).limit(1).get();
+      if (!cek.empty) {
+        const guruLama = { id: cek.docs[0].id, ...cek.docs[0].data() };
+        const pilihan = await _pdPilihPembaruan(x, guruLama);
+        if (!pilihan) return;
+        await _pdTerapkanPembaruan(x, guruLama, pilihan);
+        return;
+      }
+    } catch (err) {
+      Notif.error('Gagal Memeriksa NIK', err.message);
+      return;
+    }
+  }
 
   const ok = await Notif.confirm({
     title: 'Setujui Pendaftaran',
