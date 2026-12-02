@@ -9102,7 +9102,33 @@ function pdNormalisasi(k, v) {
 }
 
 // Setujui: cek NIK ganda, buat data guru, pindahkan berkas, lalu tandai pendaftaran Disetujui
+// Loader pada tombol Setujui: aktif selama proses, nonaktif saat dialog pilihan tampil
+function _pdSetLoader(aktif) {
+  const btn = document.getElementById('btnPdSetujui');
+  const tolak = document.getElementById('btnPdTolak');
+  if (tolak) tolak.disabled = aktif;
+  if (!btn) return;
+  if (aktif) {
+    if (!btn.dataset.label) btn.dataset.label = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memproses...';
+  } else {
+    btn.disabled = false;
+    if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
+    delete btn.dataset.label;
+  }
+}
+
 async function setujuiPendaftaran(id) {
+  _pdSetLoader(true);
+  try {
+    await _pdSetujuiInti(id);
+  } finally {
+    _pdSetLoader(false);
+  }
+}
+
+async function _pdSetujuiInti(id) {
   if (!_isAdmin) { _denyAdmin(); return; }
   const x = _pdData.find(d => d.id === id);
   if (!x || x.status !== 'Menunggu') return;
@@ -9114,8 +9140,10 @@ async function setujuiPendaftaran(id) {
       const cek = await db.collection(GURU_COLLECTION).where('nik', '==', nikCek).limit(1).get();
       if (!cek.empty) {
         const guruLama = { id: cek.docs[0].id, ...cek.docs[0].data() };
+        _pdSetLoader(false);
         const pilihan = await _pdPilihPembaruan(x, guruLama);
         if (!pilihan) return;
+        _pdSetLoader(true);
         await _pdTerapkanPembaruan(x, guruLama, pilihan);
         return;
       }
@@ -9125,6 +9153,7 @@ async function setujuiPendaftaran(id) {
     }
   }
 
+  _pdSetLoader(false);
   const ok = await Notif.confirm({
     title: 'Setujui Pendaftaran',
     message: `Data ${x.namaPtk || ''} akan dimasukkan sebagai guru aktif.`,
@@ -9133,6 +9162,7 @@ async function setujuiPendaftaran(id) {
     type: 'question'
   });
   if (!ok) return;
+  _pdSetLoader(true);
 
   try {
     const nik = (x.nik || '').trim();
