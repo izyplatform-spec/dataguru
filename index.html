@@ -9002,6 +9002,64 @@ function setDetailButtons(x) {
   document.getElementById('btnPdHapus').onclick = () => hapusPendaftaran(x.id);
 }
 
+// Pindahkan berkas yang tertinggal di pendaftaran (belum dicentang saat persetujuan/pembaruan) ke data guru
+async function _pdPindahBerkasSisa(x) {
+  if (!_isAdmin) { _denyAdmin(); return; }
+  if (!x.guruId) { Notif.error('Tidak Dapat Memindahkan', 'Pendaftaran ini belum terhubung ke data guru.'); return; }
+  try {
+    const snap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', x.id).get();
+    const sisa = snap.docs;
+    if (!sisa.length) {
+      Notif.toastSuccess('Sudah Lengkap', 'Tidak ada berkas yang tertinggal.');
+      return;
+    }
+    const daftar = sisa.map(d => {
+      const b = d.data();
+      return b.jenisBerkas === 'fotoGuru' ? 'Foto guru' : (BERKAS_LABELS[b.jenisBerkas] || b.jenisBerkas);
+    });
+    const ok = await Notif.confirm({
+      title: 'Pindahkan Berkas ke Data Guru',
+      message: `Berkas berikut akan dipindahkan ke data guru dan menggantikan berkas yang sudah ada: ${daftar.join(', ')}.`,
+      confirmText: 'Ya, Pindahkan',
+      confirmVariant: 'primary',
+      type: 'question'
+    });
+    if (!ok) return;
+
+    const batch = db.batch();
+    const guruRef = db.collection(GURU_COLLECTION).doc(x.guruId);
+    const updateGuru = {};
+    sisa.forEach(d => {
+      const b = d.data();
+      if (b.jenisBerkas === 'fotoGuru') {
+        updateGuru.fotoGuru = b.data;
+        batch.delete(d.ref);
+        return;
+      }
+      batch.set(db.collection(BERKAS_COLLECTION).doc(getBerkasDocId(x.guruId, b.jenisBerkas)), {
+        guruId: x.guruId,
+        jenisBerkas: b.jenisBerkas,
+        nama: b.nama,
+        tipe: b.tipe,
+        data: b.data,
+        uploadedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      batch.delete(d.ref);
+    });
+    if (Object.keys(updateGuru).length) batch.update(guruRef, updateGuru);
+    await batch.commit();
+
+    Notif.toastSuccess('Berkas Dipindahkan', `${sisa.length} berkas sudah masuk ke data guru.`);
+    await muatPendaftaran();
+    try { loadCeklisBerkas(); } catch (e) { console.warn('loadCeklisBerkas:', e); }
+    try { if (typeof loadCeklisManual === 'function') loadCeklisManual(true); } catch (e) { console.warn('loadCeklisManual:', e); }
+    const xBaru = _pdData.find(d => d.id === x.id) || x;
+    bukaDetailPendaftaran(xBaru.id);
+  } catch (err) {
+    Notif.error('Gagal Memindahkan Berkas', err.message);
+  }
+}
+
 window.bukaDetailPendaftaran = async function(id) {
   if (!_isAdmin) { _denyAdmin(); return; }
   const x = _pdData.find(d => d.id === id);
@@ -9014,6 +9072,10 @@ window.bukaDetailPendaftaran = async function(id) {
   try {
     const snap = await db.collection(PD_BERKAS_COL).where('pendaftaranId', '==', id).get();
     body.innerHTML = pdDetailHtml(x, snap.docs.map(d => d.data()));
+    if (x.status === 'Disetujui' && x.guruId && snap.docs.length) {
+      body.insertAdjacentHTML('afterbegin', `<div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><span class="small"><i class="bi bi-exclamation-circle me-1"></i>${snap.docs.length} berkas belum dipindahkan ke data guru.</span><button type="button" class="btn btn-sm btn-warning" id="btnPindahBerkasSisa"><i class="bi bi-arrow-right-circle me-1"></i>Pindahkan ke Data Guru</button></div>`);
+      document.getElementById('btnPindahBerkasSisa')?.addEventListener('click', () => _pdPindahBerkasSisa(x));
+    }
   } catch (err) {
     body.innerHTML = `<div class="text-danger">Gagal memuat berkas: ${_cmEsc(err.message)}</div>`;
   }
