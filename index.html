@@ -228,15 +228,16 @@
     body.dark-mode .text-muted { color: #8b949e !important; }
     
     body.dark-mode .sidebar { background: linear-gradient(180deg, #0d1117 0%, #161b22 50%, #1c2333 100%) !important; }
-    body.dark-mode .sidebar .nav-link { color: rgba(255, 255, 255, 0.6) !important; }
+    body.dark-mode .sidebar .nav-link { color: rgba(255, 255, 255, 0.72) !important; }
     body.dark-mode .sidebar .nav-link:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.06) !important; }
-    body.dark-mode .sidebar .nav-link.active { color: #ffffff !important; background: rgba(88, 166, 255, 0.2) !important; }
-    body.dark-mode .sidebar .nav-link.active::before { background: linear-gradient(180deg, #58a6ff, #6c5ce7) !important; }
-    body.dark-mode .sidebar .nav-link i { color: rgba(255, 255, 255, 0.4) !important; }
-    body.dark-mode .sidebar .nav-link:hover i { color: #58a6ff !important; }
-    body.dark-mode .sidebar .nav-link.active i { color: #58a6ff !important; }
-    body.dark-mode .submenu .nav-link { color: rgba(255, 255, 255, 0.4) !important; }
-    body.dark-mode .submenu .nav-link:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.05) !important; }
+    body.dark-mode .sidebar .nav-link.active { color: #ffffff !important; background: rgba(200, 162, 74, 0.16) !important; box-shadow: inset 3px 0 0 var(--brass) !important; }
+    body.dark-mode .sidebar .nav-link.active::before { background: var(--brass) !important; }
+    body.dark-mode .sidebar .nav-link i { color: rgba(255, 255, 255, 0.5) !important; }
+    body.dark-mode .sidebar .nav-link:hover i { color: var(--brass-soft) !important; }
+    body.dark-mode .sidebar .nav-link.active i { color: var(--brass-soft) !important; }
+    body.dark-mode .submenu .nav-link { color: rgba(255, 255, 255, 0.62) !important; }
+    body.dark-mode .submenu .nav-link:hover { color: #ffffff !important; background: rgba(255, 255, 255, 0.06) !important; }
+    body.dark-mode .submenu .nav-link:hover i { color: var(--brass-soft) !important; }
     body.dark-mode .sidebar-brand { border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important; }
     body.dark-mode .sidebar-footer { border-top: 1px solid rgba(255, 255, 255, 0.06) !important; }
     body.dark-mode .badge-firestore { background: rgba(255, 255, 255, 0.06) !important; color: rgba(255, 255, 255, 0.5) !important; }
@@ -1482,15 +1483,16 @@
       align-items: center;
       gap: 8px;
       padding: 12px;
-      background: #f8faff;
+      background: #faf7f0;
       border-radius: 16px;
-      border: 1px solid #e8edf5;
+      border: 1px solid #ebe2cc;
       transition: all 0.2s ease;
     }
     .card-id-wrapper:hover {
-      box-shadow: 0 6px 20px rgba(79, 140, 255, 0.12);
+      box-shadow: 0 6px 20px rgba(180, 138, 44, 0.16);
       transform: translateY(-2px);
     }
+    .card-id-wrapper .idc-potret { max-width: 230px; margin: 0 auto; }
     .card-id-actions {
       display: flex;
       gap: 6px;
@@ -1731,6 +1733,34 @@
     body.dark-mode .cm-box-opsional { background: #161b22; border-color: #30363d; }
     body.dark-mode .cm-box-opsional .cm-label, body.dark-mode .cm-chip-opsional { color: #6e7681; }
 
+    /* ===== Mode gelap: kontras teks, alert, dan komponen Bootstrap =====
+       data-bs-theme="dark" (diatur di JS) membuat dropdown, list-group, input-group,
+       tabel, dan badge subtle ikut gelap. Aturan di bawah melengkapi sisanya. */
+    html[data-bs-theme="dark"] { color-scheme: dark; }
+    body.dark-mode a:not(.btn):not(.nav-link) { color: #79b8ff; }
+    body.dark-mode .text-success { color: #3fb950 !important; }
+    body.dark-mode .text-danger { color: #f85149 !important; }
+    body.dark-mode .text-warning { color: #d29922 !important; }
+    body.dark-mode .text-primary, body.dark-mode .text-info { color: #58a6ff !important; }
+    body.dark-mode .text-secondary { color: #8b949e !important; }
+    body.dark-mode .text-dark:not(.badge) { color: #e6edf3 !important; }
+    body.dark-mode .alert-success { background: rgba(63, 185, 80, 0.12); border-color: rgba(63, 185, 80, 0.35); color: #7ee787; }
+    body.dark-mode .alert-danger { background: rgba(248, 81, 73, 0.12); border-color: rgba(248, 81, 73, 0.35); color: #ff8e88; }
+    body.dark-mode .alert-warning { background: rgba(210, 153, 34, 0.12); border-color: rgba(210, 153, 34, 0.35); color: #e3b341; }
+    body.dark-mode .alert-info, body.dark-mode .alert-primary { background: rgba(88, 166, 255, 0.12); border-color: rgba(88, 166, 255, 0.35); color: #79c0ff; }
+    body.dark-mode .alert-secondary { background: rgba(139, 148, 158, 0.12); border-color: #30363d; color: #c9d1d9; }
+    body.dark-mode .bg-light, body.dark-mode .bg-white { background-color: #161b22 !important; }
+    body.dark-mode .table-light, body.dark-mode .table-light > th, body.dark-mode .table-light > td { background-color: #1c2333; color: #e6edf3; }
+    body.dark-mode .progress { background-color: #21262d; }
+    body.dark-mode .btn-light { background: #21262d; border-color: #30363d; color: #e6edf3; }
+    body.dark-mode .btn-outline-dark { color: #e6edf3; border-color: #484f58; }
+    body.dark-mode .btn-outline-dark:hover { background: #30363d; color: #ffffff; }
+    body.dark-mode .form-control:disabled, body.dark-mode .form-select:disabled,
+    body.dark-mode .form-control[readonly] { background-color: #1c2333 !important; color: #8b949e !important; }
+    body.dark-mode .form-text { color: #8b949e !important; }
+    body.dark-mode .form-check-label { color: #e6edf3; }
+    body.dark-mode .breadcrumb-item.active { color: #8b949e; }
+
     /* ===== Ceklis Manual: kartu statistik (klik untuk menyaring) ===== */
     .cm-stat { flex: 1 1 180px; display: flex; align-items: center; gap: 0.7rem; text-align: left;
       background: #ffffff; border: 1px solid var(--mist); border-radius: 12px; padding: 0.6rem 0.8rem;
@@ -1766,6 +1796,15 @@
     body.dark-mode .cm-stat-kuning .cm-stat-angka { color: #fbbf24; }
     /* ===== Ceklis Manual: kartu baru muncul pudar; kartu lama tetap, hanya bergeser halus ===== */
     @keyframes cmIn { from { opacity: 0; } to { opacity: 1; } }
+    /* Kartu beranda yang bisa diklik sebagai filter status */
+    .stat-card.bs-klik { cursor: pointer; transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }
+    .stat-card.bs-klik:focus-visible { outline: 2px solid #4f8cff; outline-offset: 3px; }
+    .stat-card.bs-klik:hover { transform: none; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07); }
+    .stat-card.bs-klik.is-active { transform: none; }
+    .stat-card.bs-klik.border-primary.is-active { box-shadow: 0 0 0 2px #4f8cff, 0 4px 16px rgba(15, 23, 42, 0.08); }
+    .stat-card.bs-klik.border-success.is-active { box-shadow: 0 0 0 2px #22c55e, 0 4px 16px rgba(15, 23, 42, 0.08); }
+    .stat-card.bs-klik.border-danger.is-active { box-shadow: 0 0 0 2px #ef4444, 0 4px 16px rgba(15, 23, 42, 0.08); }
+    body.dark-mode .stat-card.bs-klik:hover { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); }
     .cm-card-in { animation: cmIn 0.25s ease; }
     @media (prefers-reduced-motion: reduce) {
       .cm-card-in { animation: none; }
@@ -1940,8 +1979,9 @@
                   <input class="form-control" id="df-tempatLahir" maxlength="80" />
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label" for="df-noHp">No. HP / WhatsApp</label>
+                  <label class="form-label df-wajib" for="df-noHp">No. HP / WhatsApp</label>
                   <input class="form-control" id="df-noHp" inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="20" />
+                  <div class="form-text">Wajib diisi. Hasil pendaftaran akan dikabarkan ke nomor ini.</div>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="df-email">Email</label>
@@ -2060,6 +2100,7 @@
         <div class="df-check"><i class="bi bi-check-lg"></i></div>
         <h2>Data Anda sudah kami terima</h2>
         <p>Admin akan memeriksa data dan berkas Anda. Terima kasih atas kerja sama Bapak/Ibu.</p>
+        <div id="df-kodeBox" class="my-3"></div>
         <button class="btn btn-outline-primary px-4" onclick="location.reload()"><i class="bi bi-arrow-counterclockwise me-1"></i>Isi Formulir Lagi</button>
       </div>
 
@@ -2209,7 +2250,7 @@
   <div id="sectionBeranda">
     <div class="row g-3 mb-4">
       <div class="col-md-3 col-6">
-        <div class="stat-card border-primary">
+        <div class="stat-card border-primary bs-klik" data-bs-filter="" role="button" tabindex="0" title="Tampilkan semua guru">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <div class="stat-label">Total Guru</div>
@@ -2220,7 +2261,7 @@
         </div>
       </div>
       <div class="col-md-3 col-6">
-        <div class="stat-card border-success">
+        <div class="stat-card border-success bs-klik" data-bs-filter="Aktif" role="button" tabindex="0" title="Tampilkan guru aktif">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <div class="stat-label">Aktif</div>
@@ -2231,7 +2272,7 @@
         </div>
       </div>
       <div class="col-md-3 col-6">
-        <div class="stat-card border-danger">
+        <div class="stat-card border-danger bs-klik" data-bs-filter="Tidak Aktif" role="button" tabindex="0" title="Tampilkan guru tidak aktif">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <div class="stat-label">Tidak Aktif</div>
@@ -2523,10 +2564,18 @@
         </div>
       </div>
       <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 border rounded-3 bg-body-tertiary">
+          <label class="small fw-semibold mb-0" for="kartuIdOrientasi"><i class="bi bi-arrows-angle-expand me-1"></i>Orientasi kartu:</label>
+          <select class="form-select form-select-sm" id="kartuIdOrientasi" style="width:280px;">
+            <option value="landscape">Mendatar (landscape), 85,6 x 54 mm</option>
+            <option value="portrait">Tegak (portrait), 54 x 85,6 mm</option>
+          </select>
+          <button class="btn btn-outline-primary btn-sm" id="btnSimpanOrientasiKartu"><i class="bi bi-save me-1"></i>Simpan Orientasi</button>
+        </div>
         <div class="alert alert-info" style="border-radius:12px;font-size:0.85rem;">
           <i class="bi bi-info-circle me-2"></i>
-          Card ID berukuran seperti KTP versi <strong>portrait</strong> (54 × 85.6 mm). Klik <strong>"Cetak"</strong> pada masing-masing guru, 
-          atau <strong>"Cetak Semua"</strong> untuk mencetak sekaligus (4 card per baris).
+          Ukuran card ID sama dengan KTP-el, yaitu <strong>85,6 × 54 mm</strong>. Orientasi cetak mengikuti pilihan di atas. Klik <strong>"Cetak"</strong> pada masing-masing guru, 
+          atau <strong>"Cetak Semua"</strong> untuk mencetak sekaligus (2 card per baris untuk mendatar, 3 untuk tegak, di kertas A4).
         </div>
         <div class="row g-3" id="cardIdContainer">
           <!-- Card ID akan dirender di sini -->
@@ -2912,12 +2961,17 @@
       <div class="mb-3">
         <label class="form-label">Template rekap</label>
         <textarea class="form-control" id="waRekapTemplate" rows="7"></textarea>
-        <div class="form-text">Placeholder: <code>{tanggal}</code>, <code>{daftar}</code>, <code>{jumlah_lengkap}</code>, <code>{jumlah_belum}</code>, <code>{total}</code>.</div>
+        <div class="form-text">Placeholder: <code>{tanggal}</code>, <code>{daftar}</code>, <code>{jumlah_lengkap}</code>, <code>{jumlah_belum}</code>, <code>{total}</code>, <code>{link_formulir}</code>.</div>
       </div>
       <div class="mb-3">
         <label class="form-label">Template pengingat per guru (default)</label>
         <textarea class="form-control" id="waPengingatTemplate" rows="6"></textarea>
-        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>. Admin bisa membuat pesan khusus untuk tiap guru dari menu Ceklis Manual.</div>
+        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>, <code>{link_formulir}</code>. Admin bisa membuat pesan khusus untuk tiap guru dari menu Ceklis Manual.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Link formulir input data guru</label>
+        <input type="text" class="form-control" id="waLinkFormulir" placeholder="Kosongkan untuk memakai alamat aplikasi ini" />
+        <div class="form-text">Dikirim otomatis di setiap pesan sebagai alternatif bila berkas fisik belum bisa dikirim. Isi dengan alamat publik jika formulir dibuka dari tautan lain.</div>
       </div>
       <div class="d-flex gap-2 flex-wrap">
         <button class="btn btn-primary" id="btnSimpanPesanWa"><i class="bi bi-save me-1"></i>Simpan</button>
@@ -2938,7 +2992,7 @@
     <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
       <span><i class="bi bi-inbox me-2 text-primary"></i>Pendaftaran Masuk dari Formulir Publik</span>
       <div class="d-flex gap-2 flex-wrap">
-        <input type="text" class="form-control form-control-sm" id="searchPendaftaran" placeholder="Cari nama / NIK..." style="width:200px;" />
+        <input type="text" class="form-control form-control-sm" id="searchPendaftaran" placeholder="Cari nama / NIK / kode..." style="width:200px;" />
         <select class="form-select form-select-sm" id="filterPendaftaran" style="width:150px;">
           <option value="Menunggu" selected>Menunggu</option>
           <option value="Disetujui">Disetujui</option>
@@ -3272,6 +3326,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
 <script type="text/plain" id="kodeAdmin">
 // ================== FIRESTORE CONFIG ==================
@@ -3513,23 +3568,33 @@ document.getElementById('currentDate').innerText = new Date().toLocaleDateString
 });
 
 // ================== DARK MODE TOGGLE ==================
-const darkToggle = document.createElement('button');
-darkToggle.className = 'dark-toggle-float';
-darkToggle.id = 'darkModeToggle';
-darkToggle.innerHTML = '<i class="bi bi-moon-fill"></i>';
-document.body.appendChild(darkToggle);
-
-if (localStorage.getItem('darkMode') === 'true') {
-  document.body.classList.add('dark-mode');
-  darkToggle.innerHTML = '<i class="bi bi-sun-fill"></i>';
+// Mengatur mode gelap pada aplikasi: class body untuk aturan kustom, dan
+// data-bs-theme pada <html> agar komponen Bootstrap ikut gelap.
+function terapkanTemaGelap(aktif) {
+  document.body.classList.toggle('dark-mode', aktif);
+  document.documentElement.setAttribute('data-bs-theme', aktif ? 'dark' : 'light');
 }
 
-darkToggle.addEventListener('click', function() {
-  document.body.classList.toggle('dark-mode');
-  const isDark = document.body.classList.contains('dark-mode');
-  this.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
-  localStorage.setItem('darkMode', isDark);
-});
+// Formulir publik (?daftar) selalu tampil terang dan tidak memakai tombol ini
+if (window.MODE_DAFTAR) {
+  terapkanTemaGelap(false);
+} else {
+  const darkToggle = document.createElement('button');
+  darkToggle.className = 'dark-toggle-float';
+  darkToggle.id = 'darkModeToggle';
+  document.body.appendChild(darkToggle);
+
+  const awalGelap = localStorage.getItem('darkMode') === 'true';
+  terapkanTemaGelap(awalGelap);
+  darkToggle.innerHTML = awalGelap ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
+
+  darkToggle.addEventListener('click', function() {
+    const isDark = !document.body.classList.contains('dark-mode');
+    terapkanTemaGelap(isDark);
+    this.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
+    localStorage.setItem('darkMode', isDark);
+  });
+}
 
 // ================== FIREBASE AUTH ==================
 const loginPage = document.getElementById('loginPage');
@@ -3792,7 +3857,7 @@ function navigateTo(key) {
     if (key === 'ceklisBerkas') loadCeklisBerkas();
     if (key === 'ceklisManual') loadCeklisManual();
     if (key === 'uploadBerkas') loadCeklisBerkas();
-    if (key === 'cetakCardId') loadCardIdData();
+    if (key === 'cetakCardId') { loadCardIdData(); muatOrientasiKartu(); }
   };
 
   // Fade-out halaman lama, lalu fade-in halaman baru
@@ -5452,7 +5517,16 @@ function populateFilterDropdowns(data) {
   fillSelect('filterTugas', tugasSet, 'Tugas');
 }
 
+function syncKartuBeranda() {
+  const status = filterState.status || '';
+  document.querySelectorAll('#sectionBeranda [data-bs-filter]').forEach(el => {
+    el.classList.toggle('is-active', el.dataset.bsFilter === status);
+    el.setAttribute('aria-pressed', String(el.dataset.bsFilter === status));
+  });
+}
+
 function applyFilters() {
+  syncKartuBeranda();
   const f = filterState;
   const search = f.search.toLowerCase().trim();
 
@@ -5549,6 +5623,24 @@ function bindFilterEvents() {
   bindText('filterUmurMax', 'umurMax');
   bindSelect('filterSort', 'sort');
 }
+
+function pilihKartuBeranda(val) {
+  const next = (filterState.status === val && val !== '') ? '' : val;
+  filterState.status = next;
+  const sel = document.getElementById('filterStatus');
+  if (sel) sel.value = next;
+  applyFilters();
+}
+
+document.querySelectorAll('#sectionBeranda [data-bs-filter]').forEach(el => {
+  el.addEventListener('click', () => pilihKartuBeranda(el.dataset.bsFilter));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      pilihKartuBeranda(el.dataset.bsFilter);
+    }
+  });
+});
 
 document.getElementById('btnResetFilter')?.addEventListener('click', () => {
   filterState = {
@@ -6571,7 +6663,7 @@ data.forEach((g, i) => {
         </div>
         
         <div class="no-print" style="text-align:center;margin-top:20px;">
-          <button onclick="window.print()" style="padding:10px 30px;background:#1a3a6b;color:#fff;border:none;border-radius:5px;cursor:pointer;">Cetak PDF</button>
+          <button onclick="window.print()" style="padding:10px 30px;background:#14365f;color:#fff;border:none;border-radius:5px;cursor:pointer;">Cetak PDF</button>
           <button onclick="window.close()" style="padding:10px 30px;background:#ef4444;color:#fff;border:none;border-radius:5px;cursor:pointer;margin-left:10px;">Tutup</button>
         </div>
       </body>
@@ -6653,49 +6745,10 @@ function renderCardIdList() {
       ? `<img src="${settings.logo}" alt="Logo" />` 
       : `<i class="bi bi-mortarboard-fill"></i>`;
 
-    container.innerHTML = filtered.map(g => {
-      const statusClass = (g.statusKeaktifan === 'Tidak Aktif') ? 'nonaktif' : 'aktif';
-      const statusText = g.statusKeaktifan || 'Aktif';
-      
-      const tempatTanggalLahir = [
-        g.tempatLahir || '-',
-        g.tanggalLahir ? formatTanggalIndonesia(g.tanggalLahir) : '-'
-      ].join(', ');
-
-      const fotoHtml = g.fotoGuru
-        ? `<img src="${g.fotoGuru}" alt="${g.namaPtk}" />`
-        : `<i class="bi bi-person-fill"></i>`;
-
-      return `
-        <div class="col-6 col-md-4 col-lg-3">
+    container.innerHTML = filtered.map(g => `
+        <div class="col-12 col-md-6 col-xl-4">
           <div class="card-id-wrapper">
-            <div class="card-id-preview">
-              <div class="card-id-header">
-                <div class="card-id-logo">${logoHtml}</div>
-                <div class="card-id-lembaga">
-                  <div class="nama">${settings.lembagaNama || 'DataGuru'}</div>
-                  <div class="sub">Kartu Identitas Guru</div>
-                </div>
-              </div>
-              <div class="card-id-body">
-                <div class="card-id-foto">${fotoHtml}</div>
-                <div class="card-id-info">
-                  <div class="nama-guru" title="${g.namaPtk || '-'}">${g.namaPtk || '-'}</div>
-                  <div class="info-row">
-                    <span class="label">Tempat & Tgl Lahir</span>
-                    <span class="value" title="${tempatTanggalLahir}">${tempatTanggalLahir}</span>
-                  </div>
-                  <div class="info-row">
-                    <span class="label">NPS</span>
-                    <span class="value">${g.nps || '-'}</span>
-                  </div>
-                </div>
-              </div>
-              <div class="card-id-footer">
-                <div class="card-id-nps">${g.nps || 'NPS -'}</div>
-                <div class="card-id-status ${statusClass}">${statusText}</div>
-              </div>
-            </div>
+            ${idCardMarkup(g, settings)}
             <div class="card-id-actions">
               <button class="btn btn-primary btn-sm" onclick="cetakCardIdGuru('${g.id}')">
                 <i class="bi bi-printer me-1"></i>Cetak
@@ -6703,59 +6756,206 @@ function renderCardIdList() {
             </div>
           </div>
         </div>
-      `;
-    }).join('');
+      `).join('');
   }).catch(err => {
     console.warn('Error loading settings for card ID:', err);
   });
 }
 
-function generateCardIdPrintHtml(g, settings) {
+// ===== Card ID guru: ukuran ID-1 (85,6 x 54 mm) seperti KTP-el, lanskap =====
+// Ukuran memakai satuan cqw (persen lebar kartu), jadi sama di layar maupun saat dicetak.
+const ID_CARD_CSS = `
+.idc { color: #fdfaf3; position: relative; width: 100%; aspect-ratio: 85.6 / 54; container-type: inline-size; overflow: hidden;
+  border-radius: 3.4cqw; color: #fff; font-family: Inter, Arial, Helvetica, sans-serif; text-align: left;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(227,194,122,.22) 0%, rgba(227,194,122,0) 45%),
+    linear-gradient(135deg, #0a1e3c 0%, #14365f 55%, #1d4f7f 100%);
+  box-shadow: 0 10px 28px rgba(10,30,60,.35); }
+.idc::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 100% 100%, rgba(255,255,255,.035) 0 1.2cqw, transparent 1.2cqw 3cqw); }
+.idc-stripe { position: absolute; left: 0; right: 0; top: 0; height: 1.6cqw;
+  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
+.idc-watermark { position: absolute; right: -7cqw; bottom: -9cqw; width: 42cqw; height: 42cqw; color: #e3c27a; opacity: .07; }
+.idc-watermark svg { width: 100%; height: 100%; display: block; }
+.idc-head { position: absolute; top: 5.2cqw; left: 5cqw; right: 21cqw; z-index: 1; display: flex; align-items: center; gap: 2.2cqw; }
+.idc-logo { width: 9cqw; height: 9cqw; flex-shrink: 0; border-radius: 50%; overflow: hidden; color: #0a1e3c;
+  background: linear-gradient(135deg, #e3c27a, #b48a2c); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.idc-logo img { width: 100%; height: 100%; object-fit: cover; }
+.idc-logo svg { width: 58%; height: 58%; display: block; }
+.idc-lembaga { min-width: 0; flex: 1; }
+.idc-lembaga .nama { font-size: 2.7cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-lembaga .sub { font-size: 1.8cqw; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #e3c27a; margin-top: .4cqw; }
+.idc-foto { position: absolute; left: 5cqw; top: 19cqw; width: 24cqw; height: 30cqw; z-index: 1; border-radius: 2.4cqw;
+  overflow: hidden; border: .5cqw solid #e3c27a; background: rgba(255,255,255,.08); color: rgba(255,255,255,.45);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.idc-foto img { width: 100%; height: 100%; object-fit: cover; }
+.idc-foto svg { width: 52%; height: 52%; display: block; }
+.idc-info { position: absolute; left: 34cqw; right: 19cqw; top: 19cqw; z-index: 1; min-width: 0; }
+.idc-nama { font-size: 4.4cqw; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.idc-row { margin-top: 2.6cqw; min-width: 0; }
+.idc-label { display: block; font-size: 1.7cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e3c27a; }
+.idc-value { display: block; font-size: 2.9cqw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-foot { position: absolute; left: 5cqw; right: 20cqw; bottom: 4.6cqw; z-index: 1; display: flex; justify-content: space-between;
+  align-items: center; gap: 2cqw; padding-top: 2.4cqw; border-top: .3cqw solid rgba(227,194,122,.45); }
+.idc-nps { color: #f7f1e3; min-width: 0; font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace; font-size: 2.8cqw; font-weight: 700;
+  letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-status { flex-shrink: 0; font-size: 2cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  padding: .8cqw 2.6cqw; border-radius: 99px; white-space: nowrap; }
+.idc-status.aktif { background: rgba(134,239,172,.10); color: #bfe9cd; border: .25cqw solid rgba(134,239,172,.38); }
+.idc-status.nonaktif { background: rgba(252,165,165,.10); color: #f3c4c4; border: .25cqw solid rgba(252,165,165,.38); }
+.idc-status::before { content: ''; display: inline-block; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: currentColor; margin-right: 1.1cqw; vertical-align: middle; box-shadow: 0 0 0 .5cqw rgba(255,255,255,.08); }
+.idc-chip { position: absolute; top: 5.4cqw; right: 5cqw; width: 12cqw; height: 9cqw; border-radius: 1.8cqw; z-index: 1;
+  background-color: #c9a24e;
+  background-image: linear-gradient(90deg, transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
+    linear-gradient(transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
+    linear-gradient(135deg, #f7e4ad 0%, #d8b15e 45%, #9c7427 100%);
+  box-shadow: inset 0 0 0 .25cqw rgba(90,60,10,.35), 0 2px 6px rgba(0,0,0,.3); }
+.idc-chip::after { content: ''; position: absolute; inset: 1.6cqw 3.4cqw; border: .2cqw solid rgba(90,60,10,.35); border-radius: .8cqw; }
+.idc-stripe-bawah { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1cqw; z-index: 1;
+  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
+.idc-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.11) 45%, rgba(255,255,255,0) 58%); }
+.idc-nama { text-shadow: 0 .3cqw .9cqw rgba(0,0,0,.28); }
+.idc-foto { box-shadow: 0 0 0 .6cqw rgba(227,194,122,.28), 0 3px 10px rgba(0,0,0,.3) !important; }
+.idc-qr { position: absolute; right: 5cqw; bottom: 4.6cqw; width: 14cqw; height: 14cqw; z-index: 1; box-sizing: border-box; padding: 1cqw; background: #f7f1e3; border-radius: 1.6cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.25); }
+.idc-qr svg { width: 100%; height: 100%; display: block; }
+.idc-potret .idc-qr { left: 50%; right: auto; bottom: 24cqw; width: 17cqw; height: 17cqw; transform: translateX(-50%); }
+.idc-potret { aspect-ratio: 54 / 85.6; }
+.idc-potret .idc-watermark { right: -22cqw; bottom: -24cqw; width: 90cqw; height: 90cqw; }
+.idc-potret .idc-head { top: 5cqw; left: 5cqw; right: 5cqw; gap: 3cqw; }
+.idc-potret .idc-logo { width: 14cqw; height: 14cqw; }
+.idc-potret .idc-lembaga .nama { font-size: 3.9cqw; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+.idc-potret .idc-lembaga .sub { font-size: 2.6cqw; }
+.idc-potret .idc-chip { top: 25cqw; left: 5cqw; right: auto; width: 15cqw; height: 11cqw; }
+.idc-potret .idc-foto { left: 50%; top: 25cqw; width: 38cqw; height: 48cqw; margin-left: -19cqw; border-radius: 3.6cqw; }
+.idc-potret .idc-info { left: 5cqw; right: 5cqw; top: 78cqw; text-align: center; }
+.idc-potret .idc-nama { font-size: 6.6cqw; }
+.idc-potret .idc-row { margin-top: 3cqw; }
+.idc-potret .idc-label { font-size: 2.5cqw; }
+.idc-potret .idc-value { font-size: 4.2cqw; white-space: normal; }
+.idc-potret .idc-foot { left: 5cqw; right: 5cqw; bottom: 6cqw; flex-direction: column; justify-content: center; gap: 2.6cqw; padding-top: 3cqw; }
+.idc-potret .idc-nps { font-size: 4.2cqw; text-align: center; max-width: 100%; }
+.idc-potret .idc-status { font-size: 3cqw; padding: 1.2cqw 4.5cqw; }
+.idc-potret .idc-status::before { width: 2cqw; height: 2cqw; }
+`;
+document.head.insertAdjacentHTML('beforeend', '<style id="idCardStyle">' + ID_CARD_CSS + '</style>');
+
+const ID_LOGO_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.2L5 12.4v3.5c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.5l-7 3.8z"/></svg>';
+const ID_PERSON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>';
+
+function idcEsc(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// QR code berisi nama, NUPTK, dan ID dokumen (NIK sengaja tidak dimasukkan).
+// Dibuat sebagai SVG dengan warna navy di atas latar krem. Kosong bila pustaka tidak termuat.
+function idcQrSvg(g) {
+  if (typeof qrcode !== 'function') return '';
+  const isi = ['DATA GURU', 'Nama: ' + (g.namaPtk || '-'), 'NUPTK: ' + (g.nuptk || '-'), 'ID: ' + (g.id || '-')].join('\n');
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(isi);
+    qr.make();
+    const n = qr.getModuleCount();
+    const q = 2;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-q) + ' ' + (-q) + ' ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#0a1e3c"/></svg>';
+  } catch (err) {
+    console.warn('QR kartu ID gagal dibuat:', err);
+    return '';
+  }
+}
+
+function idCardMarkup(g, settings) {
   const statusClass = (g.statusKeaktifan === 'Tidak Aktif') ? 'nonaktif' : 'aktif';
   const statusText = g.statusKeaktifan || 'Aktif';
-  
-  const tempatTanggalLahir = [
-    g.tempatLahir || '-',
-    g.tanggalLahir ? formatTanggalIndonesia(g.tanggalLahir) : '-'
-  ].join(', ');
-
-  const fotoHtml = g.fotoGuru
-    ? `<img src="${g.fotoGuru}" alt="${g.namaPtk}" />`
-    : `<span>👤</span>`;
-
-  const logoHtml = settings.logo
-    ? `<img src="${settings.logo}" alt="Logo" />`
-    : `<span>🎓</span>`;
-
+  const ttl = [g.tempatLahir || '-', g.tanggalLahir ? formatTanggalIndonesia(g.tanggalLahir) : '-'].join(', ');
+  const logo = settings.logo ? `<img src="${idcEsc(settings.logo)}" alt="" />` : ID_LOGO_SVG;
+  const foto = g.fotoGuru ? `<img src="${idcEsc(g.fotoGuru)}" alt="" />` : ID_PERSON_SVG;
+  const qrSvg = idcQrSvg(g);
+  const qrHtml = qrSvg ? `<div class="idc-qr">${qrSvg}</div>` : '';
+  const nuptkRow = g.nuptk
+    ? `<div class="idc-row"><span class="idc-label">NUPTK</span><span class="idc-value">${idcEsc(g.nuptk)}</span></div>`
+    : '';
   return `
-    <div class="card-id-print-item">
-      <div class="card-id-print-header">
-        <div class="card-id-print-logo">${logoHtml}</div>
-        <div class="card-id-print-lembaga">
-          <div class="nama">${settings.lembagaNama || 'DataGuru'}</div>
+    <div class="idc${settings.kartuIdOrientasi === 'portrait' ? ' idc-potret' : ''}">
+      <div class="idc-stripe"></div>
+      <div class="idc-watermark">${ID_LOGO_SVG}</div>
+      <div class="idc-chip"></div>
+      <div class="idc-head">
+        <div class="idc-logo">${logo}</div>
+        <div class="idc-lembaga">
+          <div class="nama">${idcEsc(settings.lembagaNama || 'DataGuru')}</div>
           <div class="sub">Kartu Identitas Guru</div>
         </div>
       </div>
-      <div class="card-id-print-body">
-        <div class="card-id-print-foto">${fotoHtml}</div>
-        <div class="card-id-print-info">
-          <div class="nama-guru" title="${g.namaPtk || '-'}">${g.namaPtk || '-'}</div>
-          <div class="info-row">
-            <span class="label">Tempat & Tgl Lahir</span>
-            <span class="value" title="${tempatTanggalLahir}">${tempatTanggalLahir}</span>
-          </div>
-          <div class="info-row">
-            <span class="label">NPS</span>
-            <span class="value">${g.nps || '-'}</span>
-          </div>
-        </div>
+      <div class="idc-foto">${foto}</div>
+      <div class="idc-info">
+        <div class="idc-nama">${idcEsc(g.namaPtk || '-')}</div>
+        <div class="idc-row"><span class="idc-label">Tempat, Tgl Lahir</span><span class="idc-value">${idcEsc(ttl)}</span></div>
+        ${nuptkRow}
       </div>
-      <div class="card-id-print-footer">
-        <div class="card-id-print-nps">${g.nps || 'NPS -'}</div>
-        <div class="card-id-print-status ${statusClass}">${statusText}</div>
+      ${qrHtml}
+      <div class="idc-foot">
+        <div class="idc-nps">${idcEsc(g.nps || 'NPS -')}</div>
+        <div class="idc-status ${statusClass}">${idcEsc(statusText)}</div>
       </div>
-    </div>
-  `;
+      <div class="idc-stripe-bawah"></div>
+      <div class="idc-sheen"></div>
+    </div>`;
+}
+
+// Halaman cetak. mode 'single' = satu kartu pada kertas 85,6 x 54 mm; 'grid' = A4, 2 kolom
+function idCardPrintPage(isi, mode, judul, potret) {
+  const lebar = potret ? '54mm' : '85.6mm';
+  const tinggi = potret ? '85.6mm' : '54mm';
+  const pageCss = mode === 'single'
+    ? '@page { size: ' + lebar + ' ' + tinggi + '; margin: 0; } body { background: #f4efe3; padding: 24px; } .idc-print { width: ' + lebar + '; margin: 0 auto; } @media print { body { background: #fff; padding: 0; } .idc-print { margin: 0; } }'
+    : '@page { size: A4; margin: 12mm; } body { background: #fff; padding: 0; } .idc-grid { display: flex; flex-wrap: wrap; gap: 5mm 6mm; width: 180mm; margin: 0 auto; } .idc-print { width: ' + lebar + '; break-inside: avoid; }';
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${idcEsc(judul)}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    ${ID_CARD_CSS}
+    ${pageCss}
+    .no-print-btn { text-align: center; margin-top: 20px; }
+    @media print { .no-print-btn { display: none !important; } }
+  </style>
+</head>
+<body>
+  ${isi}
+  <div class="no-print-btn">
+    <button onclick="window.print()" style="padding:10px 30px;background:#14365f;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;">Cetak</button>
+    <button onclick="window.close()" style="padding:10px 30px;background:#6b7280;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin-left:10px;">Tutup</button>
+  </div>
+</body>
+</html>`;
+}
+
+// ===== Orientasi cetak kartu ID (diatur di menu Cetak Card ID) =====
+async function muatOrientasiKartu() {
+  const sel = document.getElementById('kartuIdOrientasi');
+  if (!sel) return;
+  await resolveCeklisAdmin();
+  try {
+    const d = await SETTINGS_DOC.get();
+    sel.value = (d.exists && d.data().kartuIdOrientasi === 'portrait') ? 'portrait' : 'landscape';
+  } catch (err) {
+    console.warn('Orientasi kartu tidak dapat dibaca:', err);
+  }
+  sel.disabled = !_cmIsAdmin;
+  document.getElementById('btnSimpanOrientasiKartu').disabled = !_cmIsAdmin;
 }
 
 window.cetakCardIdGuru = async function(guruId) {
@@ -6774,156 +6974,12 @@ window.cetakCardIdGuru = async function(guruId) {
       Notif.warning('Popup Diblokir', 'Mohon izinkan popup untuk mencetak');
       return;
     }
-
-    const cardHtml = generateCardIdPrintHtml(g, settings);
-    
-    printWindow.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Card ID - ${g.namaPtk || 'Guru'}</title>
-        <style>
-          * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-          body { background: #f0f0f0; padding: 20px; display: flex; justify-content: center; }
-          .card-id-print-item {
-            width: 54mm;
-            height: 85.6mm;
-            border-radius: 3mm;
-            background: linear-gradient(160deg, #0a1e3c 0%, #153a6b 50%, #1a4a7a 100%);
-            color: white;
-            padding: 4mm;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-          }
-          .card-id-print-item::before {
-            content: '';
-            position: absolute;
-            top: -30%; right: -30%;
-            width: 35mm; height: 35mm;
-            border-radius: 50%;
-            background: rgba(79, 140, 255, 0.12);
-          }
-          .card-id-print-item::after {
-            content: '';
-            position: absolute;
-            bottom: -20%; left: -20%;
-            width: 30mm; height: 30mm;
-            border-radius: 50%;
-            background: rgba(108, 92, 231, 0.1);
-          }
-          .card-id-print-header {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            position: relative; z-index: 1;
-          }
-          .card-id-print-logo {
-            width: 8mm; height: 8mm; border-radius: 50%;
-            background: linear-gradient(135deg, #4f8cff, #6c5ce7);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 4mm; overflow: hidden; flex-shrink: 0;
-          }
-          .card-id-print-logo img { width: 100%; height: 100%; object-fit: cover; }
-          .card-id-print-lembaga { text-align: right; flex: 1; margin-left: 2mm; }
-          .card-id-print-lembaga .nama {
-            font-size: 2.4mm; font-weight: 700; letter-spacing: 0.3px;
-            text-transform: uppercase; line-height: 1.2;
-          }
-          .card-id-print-lembaga .sub {
-            font-size: 1.8mm; opacity: 0.7; letter-spacing: 0.5px; text-transform: uppercase;
-          }
-          .card-id-print-body {
-            display: flex;
-            flex-direction: column;
-            gap: 3mm;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-            flex: 1;
-            margin-top: 2mm;
-            text-align: center;
-          }
-          .card-id-print-foto {
-            width: 20mm;
-            height: 26mm;
-            border-radius: 2mm;
-            border: 0.5mm solid rgba(255, 255, 255, 0.3);
-            overflow: hidden;
-            flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 8mm; color: rgba(255, 255, 255, 0.5);
-          }
-          .card-id-print-foto img { width: 100%; height: 100%; object-fit: cover; }
-          .card-id-print-info { width: 100%; text-align: center; }
-.card-id-print-info .nama-guru {
-  font-size: 3.2mm; font-weight: 800; line-height: 1.2;
-  margin-bottom: 2mm;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-          .card-id-print-info .info-row {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 1.2mm;
-          }
-          .card-id-print-info .info-row .label {
-            font-size: 1.6mm; opacity: 0.6; text-transform: uppercase;
-            letter-spacing: 0.5px;
-          }
-          .card-id-print-info .info-row .value {
-            font-size: 2.2mm; font-weight: 600;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            max-width: 100%;
-          }
-          .card-id-print-footer {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            position: relative; z-index: 1; margin-top: 2mm;
-            gap: 2mm;
-          }
-          .card-id-print-nps {
-            font-size: 2.2mm; font-weight: 700; letter-spacing: 1px;
-            background: rgba(79, 140, 255, 0.25);
-            padding: 0.8mm 2.5mm; border-radius: 5mm;
-            border: 0.3mm solid rgba(79, 140, 255, 0.4);
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            max-width: 60%;
-          }
-          .card-id-print-status {
-            font-size: 1.8mm; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.5px; padding: 0.5mm 2mm; border-radius: 5mm;
-            white-space: nowrap;
-          }
-          .card-id-print-status.aktif {
-            background: rgba(34, 197, 94, 0.25);
-            border: 0.3mm solid rgba(34, 197, 94, 0.5);
-          }
-          .card-id-print-status.nonaktif {
-            background: rgba(239, 68, 68, 0.25);
-            border: 0.3mm solid rgba(239, 68, 68, 0.5);
-          }
-          @media print {
-            body { background: #fff; padding: 0; display: block; }
-            .no-print-btn { display: none !important; }
-          }
-        </style>
-      </head>
-      <body>
-        ${cardHtml}
-        <div class="no-print-btn" style="text-align:center;margin-top:20px;">
-          <button onclick="window.print()" style="padding:10px 30px;background:#1a3a6b;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;">Cetak</button>
-          <button onclick="window.close()" style="padding:10px 30px;background:#ef4444;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin-left:10px;">Tutup</button>
-        </div>
-      </body>
-      </html>
-    `);
+    printWindow.document.write(idCardPrintPage(
+      `<div class="idc-print">${idCardMarkup(g, settings)}</div>`,
+      'single',
+      `Card ID - ${g.namaPtk || 'Guru'}`,
+      settings.kartuIdOrientasi === 'portrait'
+    ));
     printWindow.document.close();
   } catch (err) {
     Notif.error('Gagal Mencetak', err.message);
@@ -6960,165 +7016,13 @@ document.getElementById('btnCetakSemuaCardId')?.addEventListener('click', async 
       Notif.warning('Popup Diblokir', 'Mohon izinkan popup untuk mencetak');
       return;
     }
-
-    const cardsHtml = filtered.map(g => generateCardIdPrintHtml(g, settings)).join('');
-
-    printWindow.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Cetak Card ID - Semua Guru</title>
-        <style>
-          * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-          body { background: #fff; padding: 10px; }
-          .card-id-print-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4mm;
-            padding: 4mm;
-          }
-          .card-id-print-item {
-            width: 54mm;
-            height: 85.6mm;
-            border-radius: 3mm;
-            background: linear-gradient(160deg, #0a1e3c 0%, #153a6b 50%, #1a4a7a 100%);
-            color: white;
-            padding: 4mm;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            page-break-inside: avoid;
-          }
-          .card-id-print-item::before {
-            content: '';
-            position: absolute;
-            top: -30%; right: -30%;
-            width: 35mm; height: 35mm;
-            border-radius: 50%;
-            background: rgba(79, 140, 255, 0.12);
-          }
-          .card-id-print-item::after {
-            content: '';
-            position: absolute;
-            bottom: -20%; left: -20%;
-            width: 30mm; height: 30mm;
-            border-radius: 50%;
-            background: rgba(108, 92, 231, 0.1);
-          }
-          .card-id-print-header {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            position: relative; z-index: 1;
-          }
-          .card-id-print-logo {
-            width: 8mm; height: 8mm; border-radius: 50%;
-            background: linear-gradient(135deg, #4f8cff, #6c5ce7);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 4mm; overflow: hidden; flex-shrink: 0;
-          }
-          .card-id-print-logo img { width: 100%; height: 100%; object-fit: cover; }
-          .card-id-print-lembaga { text-align: right; flex: 1; margin-left: 2mm; }
-          .card-id-print-lembaga .nama {
-            font-size: 2.4mm; font-weight: 700; letter-spacing: 0.3px;
-            text-transform: uppercase; line-height: 1.2;
-          }
-          .card-id-print-lembaga .sub {
-            font-size: 1.8mm; opacity: 0.7; letter-spacing: 0.5px; text-transform: uppercase;
-          }
-          .card-id-print-body {
-            display: flex;
-            flex-direction: column;
-            gap: 3mm;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-            flex: 1;
-            margin-top: 2mm;
-            text-align: center;
-          }
-          .card-id-print-foto {
-            width: 20mm;
-            height: 26mm;
-            border-radius: 2mm;
-            border: 0.5mm solid rgba(255, 255, 255, 0.3);
-            overflow: hidden;
-            flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 8mm; color: rgba(255, 255, 255, 0.5);
-          }
-          .card-id-print-foto img { width: 100%; height: 100%; object-fit: cover; }
-          .card-id-print-info { width: 100%; text-align: center; }
-.card-id-print-info .nama-guru {
-  font-size: 3.2mm; font-weight: 800; line-height: 1.2;
-  margin-bottom: 2mm;
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-          .card-id-print-info .info-row {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 1.2mm;
-          }
-          .card-id-print-info .info-row .label {
-            font-size: 1.6mm; opacity: 0.6; text-transform: uppercase;
-            letter-spacing: 0.5px;
-          }
-          .card-id-print-info .info-row .value {
-            font-size: 2.2mm; font-weight: 600;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            max-width: 100%;
-          }
-          .card-id-print-footer {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            position: relative; z-index: 1; margin-top: 2mm;
-            gap: 2mm;
-          }
-          .card-id-print-nps {
-            font-size: 2.2mm; font-weight: 700; letter-spacing: 1px;
-            background: rgba(79, 140, 255, 0.25);
-            padding: 0.8mm 2.5mm; border-radius: 5mm;
-            border: 0.3mm solid rgba(79, 140, 255, 0.4);
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            max-width: 60%;
-          }
-          .card-id-print-status {
-            font-size: 1.8mm; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.5px; padding: 0.5mm 2mm; border-radius: 5mm;
-            white-space: nowrap;
-          }
-          .card-id-print-status.aktif {
-            background: rgba(34, 197, 94, 0.25);
-            border: 0.3mm solid rgba(34, 197, 94, 0.5);
-          }
-          .card-id-print-status.nonaktif {
-            background: rgba(239, 68, 68, 0.25);
-            border: 0.3mm solid rgba(239, 68, 68, 0.5);
-          }
-          @media print {
-            body { padding: 0; }
-            .no-print-btn { display: none !important; }
-          }
-        </style>
-      </head>
-      <body>
-        <div class="card-id-print-container">
-          ${cardsHtml}
-        </div>
-        <div class="no-print-btn" style="text-align:center;margin-top:20px;">
-          <button onclick="window.print()" style="padding:10px 30px;background:#1a3a6b;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;">Cetak Semua</button>
-          <button onclick="window.close()" style="padding:10px 30px;background:#ef4444;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin-left:10px;">Tutup</button>
-        </div>
-      </body>
-      </html>
-    `);
+    const cardsHtml = filtered.map(g => `<div class="idc-print">${idCardMarkup(g, settings)}</div>`).join('');
+    printWindow.document.write(idCardPrintPage(
+      `<div class="idc-grid">${cardsHtml}</div>`,
+      'grid',
+      'Cetak Card ID - Semua Guru',
+      settings.kartuIdOrientasi === 'portrait'
+    ));
     printWindow.document.close();
   } catch (err) {
     Notif.error('Gagal Mencetak', err.message);
@@ -7128,6 +7032,18 @@ document.getElementById('btnCetakSemuaCardId')?.addEventListener('click', async 
 document.getElementById('searchCardId')?.addEventListener('input', renderCardIdList);
 document.getElementById('filterStatusCardId')?.addEventListener('change', renderCardIdList);
 let _refreshCardIdTimer = null;
+
+document.getElementById('btnSimpanOrientasiKartu')?.addEventListener('click', async function() {
+  if (!_cmIsAdmin) { _cmDenied(); return; }
+  const nilai = document.getElementById('kartuIdOrientasi').value;
+  try {
+    await SETTINGS_DOC.set({ kartuIdOrientasi: nilai }, { merge: true });
+    renderCardIdList();
+    Notif.toastSuccess('Tersimpan', 'Orientasi kartu ID berhasil disimpan');
+  } catch (err) {
+    Notif.error('Gagal Menyimpan', err.message);
+  }
+});
 
 document.getElementById('btnRefreshCardId')?.addEventListener('click', () => {
   if (_refreshCardIdTimer) return;   // ✅ cegah klik ganda
@@ -7153,6 +7069,7 @@ const BERKAS_LABELS = {
 // Tersimpan di settings/appSettings.berkasWajib = { ktp: true, ijazahS1: false, ... }.
 // Berkas yang belum diatur dianggap wajib, sehingga perilaku lama tetap berlaku.
 let _berkasWajibCfg = {};
+let _lembagaNamaCache = '';
 function _berkasWajib(field) {
   return _berkasWajibCfg[field] !== false;
 }
@@ -7425,6 +7342,9 @@ const WA_DEFAULT = {
     '',
     'Ringkasan: {jumlah_lengkap} guru sudah lengkap dan {jumlah_belum} guru belum lengkap, dari total {total} guru.',
     '',
+    'Apabila berkas fisik belum dapat dikirimkan, Bapak/Ibu dapat mengunggah berkas melalui formulir berikut:',
+    '{link_formulir}',
+    '',
     'Mohon Bapak/Ibu berkenan melengkapi berkas yang masih kurang. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.',
     '',
     "Wassalamu'alaikum Warahmatullahi Wabarakatuh.",
@@ -7439,6 +7359,9 @@ const WA_DEFAULT = {
     'Berdasarkan pemeriksaan kelengkapan berkas, berikut berkas Bapak/Ibu yang masih belum lengkap:',
     '',
     '{berkas_kurang}',
+    '',
+    'Apabila berkas fisik belum dapat dikirimkan, Bapak/Ibu dapat mengunggah berkas melalui formulir berikut:',
+    '{link_formulir}',
     '',
     'Mohon Bapak/Ibu berkenan melengkapinya sesegera mungkin. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.',
     '',
@@ -7460,18 +7383,37 @@ function muatCfgWaBerkas() {
       _waCfg = {
         mode: WA_REKAP_MODE_OPSI[d.waBerkasRekapMode] ? d.waBerkasRekapMode : WA_DEFAULT.mode,
         rekap: teks(d.waBerkasRekapTemplate, WA_DEFAULT.rekap),
-        pengingat: teks(d.waBerkasPengingatTemplate, WA_DEFAULT.pengingat)
+        pengingat: teks(d.waBerkasPengingatTemplate, WA_DEFAULT.pengingat),
+        linkFormulir: typeof d.waLinkFormulir === 'string' ? d.waLinkFormulir.trim() : ''
       };
       _berkasWajibCfg = (d.berkasWajib && typeof d.berkasWajib === 'object') ? d.berkasWajib : {};
+      _lembagaNamaCache = d.lembagaNama || '';
       return _waCfg;
     }).catch(err => {
       console.warn('Gagal memuat pesan WA berkas:', err);
       _waCfg = { ...WA_DEFAULT };
       _berkasWajibCfg = {};
+      _lembagaNamaCache = '';
       return _waCfg;
     });
   }
   return _waCfgPromise;
+}
+
+// Alamat formulir input data guru: isian Pengaturan (waLinkFormulir) atau alamat aplikasi ini + ?daftar
+function _waLinkFormulir() {
+  const manual = _waCfg && _waCfg.linkFormulir;
+  if (manual) return manual;
+  return location.href.split('#')[0].split('?')[0] + '?daftar';
+}
+
+// Pastikan pesan memuat {link_formulir}. Template lama yang belum memilikinya disisipkan sebelum penutup.
+function _waPastikanLink(tpl) {
+  const s = String(tpl);
+  if (s.includes('{link_formulir}')) return s;
+  const blok = 'Apabila berkas fisik belum dapat dikirimkan, Bapak/Ibu dapat mengunggah berkas melalui formulir berikut:\n{link_formulir}\n';
+  const i = s.search(/Wassalamu/i);
+  return i > 0 ? s.slice(0, i) + blok + '\n' + s.slice(i) : s + '\n\n' + blok;
 }
 
 // Ganti {placeholder} dengan nilai; placeholder yang tidak dikenal dibiarkan apa adanya
@@ -7508,8 +7450,9 @@ function _waRekapTeks(mode, tpl) {
   }
 
   const tanggal = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-  return _waIsi(tpl, {
+  return _waIsi(_waPastikanLink(tpl), {
     tanggal,
+    link_formulir: _waLinkFormulir(),
     daftar: bagian.join('\n'),
     jumlah_lengkap: lengkap.length,
     jumlah_belum: belum.length,
@@ -7520,9 +7463,10 @@ function _waRekapTeks(mode, tpl) {
 // Pengingat untuk satu guru: pesan khusus guru bila ada, jika tidak pakai template global
 function _waPengingatTeks(g, tplGlobal) {
   const kurang = _waBerkasKurang(g);
-  const tpl = (g.waBerkasPesan && String(g.waBerkasPesan).trim()) ? g.waBerkasPesan : tplGlobal;
+  const tpl = _waPastikanLink((g.waBerkasPesan && String(g.waBerkasPesan).trim()) ? g.waBerkasPesan : tplGlobal);
   return _waIsi(tpl, {
     nama: g.namaPtk || '',
+    link_formulir: _waLinkFormulir(),
     berkas_kurang: kurang.map(k => '• ' + k).join('\n'),
     jumlah_kurang: kurang.length
   });
@@ -7852,7 +7796,8 @@ async function loadPesanWaBerkasForm() {
   document.getElementById('waRekapMode').value = cfg.mode;
   document.getElementById('waRekapTemplate').value = cfg.rekap;
   document.getElementById('waPengingatTemplate').value = cfg.pengingat;
-  ['waRekapMode', 'waRekapTemplate', 'waPengingatTemplate', 'btnSimpanPesanWa', 'btnResetPesanWa'].forEach(id => {
+  document.getElementById('waLinkFormulir').value = cfg.linkFormulir || '';
+  ['waRekapMode', 'waRekapTemplate', 'waPengingatTemplate', 'waLinkFormulir', 'btnSimpanPesanWa', 'btnResetPesanWa'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !_cmIsAdmin;
   });
@@ -7864,13 +7809,15 @@ async function simpanPesanWaBerkas() {
   const mode = document.getElementById('waRekapMode').value;
   const rekap = document.getElementById('waRekapTemplate').value.trim() || WA_DEFAULT.rekap;
   const pengingat = document.getElementById('waPengingatTemplate').value.trim() || WA_DEFAULT.pengingat;
+  const linkFormulir = document.getElementById('waLinkFormulir').value.trim();
   try {
     await SETTINGS_DOC.set({
       waBerkasRekapMode: mode,
       waBerkasRekapTemplate: rekap,
-      waBerkasPengingatTemplate: pengingat
+      waBerkasPengingatTemplate: pengingat,
+      waLinkFormulir: linkFormulir
     }, { merge: true });
-    _waCfg = { mode, rekap, pengingat };
+    _waCfg = { mode, rekap, pengingat, linkFormulir };
     updatePreviewRekapWa();
     renderCeklisManual();
     Notif.toastSuccess('Tersimpan', 'Pesan WA berkas berhasil disimpan');
@@ -8615,6 +8562,7 @@ document.getElementById('btnSimpanDataLembaga').addEventListener('click', async 
       lembagaNspp: document.getElementById('lembagaNspp').value,
       lembagaAlamat: document.getElementById('lembagaAlamat').value
     }, { merge: true });
+    _lembagaNamaCache = document.getElementById('lembagaNama').value;
     Notif.toastSuccess('Tersimpan', 'Data Lembaga berhasil disimpan');
   } catch (error) {
     Notif.error('Gagal Menyimpan', error.message);
@@ -8683,6 +8631,55 @@ async function muatPendaftaran() {
   }
 }
 
+// Kabar hasil pendaftaran ke guru lewat WhatsApp (dibuka admin dengan satu klik)
+function _pdKabarWaUrl(x) {
+  let wa = String(x.noHp || '').replace(/\D/g, '');
+  if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+  else if (wa && !wa.startsWith('62')) wa = '62' + wa;
+  if (wa.length <= 8) return null;
+  const lembaga = _lembagaNamaCache || 'lembaga kami';
+  const salam = `Assalamu'alaikum ${x.namaPtk || 'Bapak/Ibu'},`;
+  const kode = `Kode pendaftaran: ${x.id}`;
+  const teks = x.status === 'Disetujui'
+    ? `${salam}\n\nPendaftaran data guru Anda di ${lembaga} telah *DISETUJUI*. Anda sekarang tercatat sebagai guru aktif.\n\n${kode}\n\nTerima kasih.`
+    : `${salam}\n\nMohon maaf, pendaftaran data guru Anda di ${lembaga} belum dapat kami setujui.\n\nAlasan: ${x.alasanTolak || '-'}\n\n${kode}\n\nSilakan perbaiki data atau berkas, lalu kirim ulang melalui formulir pendaftaran, atau hubungi admin ${lembaga}. Terima kasih.`;
+  return `https://wa.me/${wa}?text=${encodeURIComponent(teks)}`;
+}
+
+function _pdKabarBtn(x) {
+  if (x.status === 'Menunggu') return '';
+  const url = _pdKabarWaUrl(x);
+  if (!url) return '';
+  const jenis = x.status === 'Disetujui' ? 'persetujuan' : 'penolakan';
+  return `<a href="${url}" target="_blank" rel="noopener" onclick="window.setStatusKabarWa('${x.id}', true)" class="btn btn-sm btn-success me-1" title="Kirim kabar ${jenis} ke guru via WhatsApp"><i class="bi bi-whatsapp"></i></a>`;
+}
+
+// Status kirim WA: Belum / Terkirim. Admin bisa mengubahnya lewat badge.
+function _pdKabarBadge(x) {
+  if (x.status === 'Menunggu' || !_pdKabarWaUrl(x)) return '';
+  return x.kabarWaStatus === 'Terkirim'
+    ? `<span role="button" class="badge bg-success-subtle text-success mt-1" style="cursor:pointer" title="Klik untuk mengubah" onclick="window.setStatusKabarWa('${x.id}', false)"><i class="bi bi-check2-all me-1"></i>WA sudah dikirim</span>`
+    : `<span role="button" class="badge bg-secondary-subtle text-secondary mt-1" style="cursor:pointer" title="Klik jika sudah mengirim lewat WhatsApp" onclick="window.setStatusKabarWa('${x.id}', true)"><i class="bi bi-hourglass-split me-1"></i>WA belum dikirim</span>`;
+}
+
+window.setStatusKabarWa = async function(id, sudah) {
+  const x = _pdData.find(d => d.id === id);
+  if (!x) return;
+  const sebelumnya = x.kabarWaStatus;
+  x.kabarWaStatus = sudah ? 'Terkirim' : 'Belum';
+  renderPendaftaran();
+  try {
+    await db.collection(PD_COL).doc(id).update({
+      kabarWaStatus: x.kabarWaStatus,
+      kabarWaPada: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  } catch (err) {
+    x.kabarWaStatus = sebelumnya;
+    renderPendaftaran();
+    Notif.error('Gagal Menyimpan Status', err.message);
+  }
+};
+
 function renderPendaftaran() {
   const tbody = document.getElementById('tbodyPendaftaran');
   const summary = document.getElementById('pendaftaranSummary');
@@ -8691,15 +8688,34 @@ function renderPendaftaran() {
   const cari = document.getElementById('searchPendaftaran').value.toLowerCase().trim();
   const hitung = s => _pdData.filter(x => x.status === s).length;
 
-  summary.innerHTML = `
-    <span class="badge bg-secondary">Total: ${_pdData.length}</span>
-    <span class="badge bg-warning text-dark">Menunggu: ${hitung('Menunggu')}</span>
-    <span class="badge bg-success">Disetujui: ${hitung('Disetujui')}</span>
-    <span class="badge bg-danger">Ditolak: ${hitung('Ditolak')}</span>`;
+  const meta = {
+    semua: { ikon: 'bi-collection', warna: 'biru', label: 'Total', angka: _pdData.length },
+    Menunggu: { ikon: 'bi-hourglass-split', warna: 'kuning', label: 'Menunggu', angka: hitung('Menunggu') },
+    Disetujui: { ikon: 'bi-check-circle-fill', warna: 'hijau', label: 'Disetujui', angka: hitung('Disetujui') },
+    Ditolak: { ikon: 'bi-x-circle-fill', warna: 'merah', label: 'Ditolak', angka: hitung('Ditolak') }
+  };
+  if (!summary.querySelector('.cm-stat')) {
+    summary.innerHTML = Object.keys(meta).map(key => `
+      <button type="button" class="cm-stat cm-stat-${meta[key].warna}" data-pd-filter="${key}">
+        <span class="cm-stat-ikon"><i class="bi ${meta[key].ikon}"></i></span>
+        <span class="cm-stat-isi">
+          <span class="cm-stat-angka"></span>
+          <span class="cm-stat-label">${meta[key].label}</span>
+        </span>
+      </button>`).join('');
+  }
+  summary.querySelectorAll('.cm-stat').forEach(el => {
+    const key = el.dataset.pdFilter;
+    const aktif = filter === key;
+    el.classList.toggle('is-active', aktif);
+    el.setAttribute('aria-pressed', String(aktif));
+    el.title = (aktif && key !== 'semua') ? 'Klik lagi untuk menampilkan semua' : `Klik untuk menyaring: ${meta[key].label}`;
+    el.querySelector('.cm-stat-angka').textContent = meta[key].angka;
+  });
 
   const list = _pdData.filter(x => {
     if (filter !== 'semua' && x.status !== filter) return false;
-    if (cari && !((x.namaPtk || '').toLowerCase().includes(cari) || (x.nik || '').includes(cari))) return false;
+    if (cari && !((x.namaPtk || '').toLowerCase().includes(cari) || (x.nik || '').includes(cari) || (x.id || '').toLowerCase().includes(cari))) return false;
     return true;
   });
 
@@ -8710,12 +8726,12 @@ function renderPendaftaran() {
 
   tbody.innerHTML = list.map(x => `
     <tr>
-      <td class="fw-semibold">${_cmEsc(x.namaPtk || '-')}</td>
+      <td class="fw-semibold">${_cmEsc(x.namaPtk || '-')}<div class="small text-muted font-monospace fw-normal">${x.id}</div></td>
       <td>${_cmEsc(x.nik || '-')}</td>
       <td>${_cmEsc(x.noHp || '-')}</td>
       <td class="small">${_pdTanggal(x.dikirimPada)}</td>
-      <td>${_pdStatusBadge(x.status)}</td>
-      <td class="text-end"><button class="btn btn-sm btn-outline-primary" onclick="window.bukaDetailPendaftaran('${x.id}')"><i class="bi bi-eye"></i> Lihat</button></td>
+      <td>${_pdStatusBadge(x.status)}${_pdKabarBadge(x)}</td>
+      <td class="text-end">${_pdKabarBtn(x)}<button class="btn btn-sm btn-outline-primary" onclick="window.bukaDetailPendaftaran('${x.id}')"><i class="bi bi-eye"></i> Lihat</button></td>
     </tr>`).join('');
 }
 
@@ -8750,6 +8766,12 @@ function pdDetailHtml(x, berkas) {
 
   return `
     <div class="row g-3">
+      <div class="col-12">
+        <div class="border rounded-3 p-2 bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>Kode pendaftaran: <code class="fw-bold user-select-all">${x.id}</code></span>
+          <span class="small text-muted">Sebutkan kode ini jika guru menanyakan status pendaftarannya</span>
+        </div>
+      </div>
       <div class="col-lg-6">
         <h6 class="fw-bold">Data Pendaftar</h6>
         <table class="table table-sm">${baris}</table>
@@ -8959,6 +8981,14 @@ document.getElementById('btnResetPesanWa')?.addEventListener('click', resetPesan
 document.getElementById('btnRekapWaCeklis')?.addEventListener('click', kirimRekapWaCeklis);
 document.querySelector('[data-section="pendaftaran"]')?.addEventListener('click', muatPendaftaran);
 document.getElementById('filterPendaftaran')?.addEventListener('change', renderPendaftaran);
+document.getElementById('pendaftaranSummary')?.addEventListener('click', e => {
+  const kartu = e.target.closest('[data-pd-filter]');
+  if (!kartu) return;
+  const sel = document.getElementById('filterPendaftaran');
+  const pilih = kartu.dataset.pdFilter;
+  sel.value = (sel.value === pilih && pilih !== 'semua') ? 'semua' : pilih;
+  renderPendaftaran();
+});
 document.getElementById('searchPendaftaran')?.addEventListener('input', renderPendaftaran);
 document.getElementById('btnRefreshPendaftaran')?.addEventListener('click', muatPendaftaran);
 document.getElementById('btnBukaPesanWaSetting')?.addEventListener('click', () => navigateTo('pesanWaBerkas'));
@@ -9253,6 +9283,11 @@ function dfValidasi() {
   dfInvalid('nik', !nikValid);
   if (!nikValid) ok = false;
 
+  const hp = dfVal('noHp').replace(/\D/g, '');
+  const hpValid = /^(08|628)\d{8,12}$/.test(hp);
+  dfInvalid('noHp', !hpValid);
+  if (!hpValid) ok = false;
+
   const setuju = dfEl('setuju').checked;
   dfInvalid('setuju', !setuju);
   if (!setuju) ok = false;
@@ -9265,6 +9300,7 @@ dfEl('nik').addEventListener('input', e => {
   dfInvalid('nik', false);
 });
 dfEl('namaPtk').addEventListener('input', () => dfInvalid('namaPtk', false));
+dfEl('noHp').addEventListener('input', () => dfInvalid('noHp', false));
 dfEl('setuju').addEventListener('change', () => dfInvalid('setuju', false));
 
 // ---------- Kirim ----------
@@ -9321,6 +9357,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
 
     await batch.commit();
 
+    dfEl('kodeBox').innerHTML = `<div class="small text-muted">Kode pendaftaran Anda</div><div class="fw-bold font-monospace user-select-all" style="font-size:1.05rem;word-break:break-all;">${ref.id}</div><div class="small text-muted mt-2">Sebutkan kode ini jika menanyakan status pendaftaran kepada admin. Hasil pemeriksaan akan dikabarkan melalui WhatsApp ke nomor ${String(data.noHp || '-').replace(/[<>&"]/g, '')}.</div>`;
     dfEl('areaForm').classList.add('d-none');
     dfEl('areaSukses').classList.remove('d-none');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9374,7 +9411,7 @@ dfMuatStatusBerkas().then(dfRenderBerkas);
         <input type="hidden" id="pwgGuruId" />
         <label class="form-label">Isi pesan untuk guru ini</label>
         <textarea class="form-control" id="pwgTeks" rows="9"></textarea>
-        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>.</div>
+        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>, <code>{link_formulir}</code>. Link formulir disisipkan otomatis saat dikirim.</div>
         <div class="small text-muted mt-2" id="pwgInfo"></div>
       </div>
       <div class="modal-footer">
