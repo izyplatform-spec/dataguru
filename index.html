@@ -7355,7 +7355,7 @@ const WA_DEFAULT = {
   pengingat: [
     "Assalamu'alaikum Warahmatullahi Wabarakatuh.",
     '',
-    'Yth. Bapak/Ibu *{nama}*,',
+    'Yth. *{nama}*,',
     '',
     'Berdasarkan pemeriksaan kelengkapan berkas, berikut berkas Bapak/Ibu yang masih belum lengkap:',
     '',
@@ -7469,9 +7469,16 @@ function _waRekapTeks(mode, tpl) {
 }
 
 // Pengingat untuk satu guru: pesan khusus guru bila ada, jika tidak pakai template global
+// Pesan per guru selalu diawali salam lengkap
+function _waPastikanSalam(tpl) {
+  const s = String(tpl);
+  if (/assalamu.?alaikum\s+warahmatullahi/i.test(s)) return s;
+  return "Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n" + s;
+}
+
 function _waPengingatTeks(g, tplGlobal) {
   const kurang = _waBerkasKurang(g);
-  const tpl = _waPastikanLink((g.waBerkasPesan && String(g.waBerkasPesan).trim()) ? g.waBerkasPesan : tplGlobal);
+  const tpl = _waPastikanSalam(_waPastikanLink((g.waBerkasPesan && String(g.waBerkasPesan).trim()) ? g.waBerkasPesan : tplGlobal));
   return _waIsi(tpl, {
     nama: _waSebutan(g) + (g.namaPtk || ''),
     link_formulir: _waLinkFormulir(),
