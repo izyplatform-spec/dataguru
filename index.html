@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Database Guru · EMIS Style</title>
+  <title>Database Guru · Izy</title>
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY4Y2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZjNWNlNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz4KICA8cGF0aCBkPSJNMzIgMTUgTDU3IDI3IEwzMiAzOSBMNyAyNyBaIiBmaWxsPSIjZmZmIi8+CiAgPHBhdGggZD0iTTE4IDM0IFY0MyBDMTggNDcgMjUgNTAgMzIgNTAgQzM5IDUwIDQ2IDQ3IDQ2IDQzIFYzNCBMMzIgNDEgWiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkyIi8+CiAgPHBhdGggZD0iTTU0IDI5IFY0MyIgc3Ryb2tlPSIjZTNjMjdhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjU0IiBjeT0iNDYiIHI9IjMuMiIgZmlsbD0iI2M4YTI0YSIvPgo8L3N2Zz4K" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
@@ -1824,7 +1824,7 @@
   html.mode-daftar body { background: radial-gradient(1200px 600px at 10% -10%, #dbeafe 0%, transparent 60%), #f1f5fb; min-height: 100vh; }
   #daftarRoot { display: none; }
   html.mode-daftar #daftarRoot { display: block; }
-  html.mode-daftar body > *:not(#daftarRoot):not(script) { display: none !important; }
+  html.mode-daftar body > *:not(#daftarRoot):not(script):not(.modal):not(.modal-backdrop) { display: none !important; }
 
   #daftarRoot .df-page { padding: 2.25rem 1rem 3rem; }
   #daftarRoot .df-wrap { max-width: 820px; margin: 0 auto; }
@@ -1870,6 +1870,10 @@
   #daftarRoot .df-berkas.opsional:not(.ada) { background: #f1f5f9; border-color: #cbd5e1; }
   #daftarRoot .df-berkas.opsional:not(.ada) .form-label { color: #64748b; }
   #daftarRoot .df-berkas.kurang { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .12); }
+  #daftarRoot .df-tabs { display: flex; gap: .4rem; background: #eef2f7; padding: .35rem; border-radius: 14px; }
+  #daftarRoot .df-tab { flex: 1; border: 0; background: transparent; padding: .6rem .9rem; border-radius: 10px; font-weight: 600; color: #64748b; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+  #daftarRoot .df-tab:hover { color: #0f172a; }
+  #daftarRoot .df-tab.active { background: #ffffff; color: #0a1e3c; box-shadow: 0 2px 8px rgba(15, 23, 42, .1); }
   #daftarRoot .df-pilih { display: flex; gap: .5rem; flex-wrap: wrap; }
   #daftarRoot .df-btn-pilih { border-radius: 10px; font-weight: 600; padding: .45rem .8rem; cursor: pointer; }
   #daftarRoot .df-thumb { max-height: 96px; max-width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, .06); }
@@ -1911,18 +1915,24 @@
         <div class="df-brand-ikon"><i class="bi bi-mortarboard-fill"></i></div>
         <div>
           <div class="df-brand-nama">Data Guru</div>
-          <div class="df-brand-sub">Pendaftaran data guru</div>
+          <div class="df-brand-sub">Formulir data guru</div>
         </div>
       </header>
 
       <section class="df-hero">
-        <h1>Formulir Pendaftaran Data Guru</h1>
+        <h1>Formulir Data Guru</h1>
         <p>Lengkapi data berikut dan lampirkan berkas yang diminta. Data Anda akan diperiksa admin sebelum disimpan.</p>
         <div class="df-progress-info"><span>Kelengkapan isian</span><strong id="df-persen">0%</strong></div>
         <div class="df-progress-bar"><div id="df-progressFill"></div></div>
       </section>
 
-      <div id="df-areaForm" class="mt-4">
+      <div class="df-tabs mt-4" role="tablist">
+        <button type="button" class="df-tab" data-df-jenis="tambah" role="tab" aria-selected="false"><i class="bi bi-person-plus me-1"></i>Formulir Tambah Data</button>
+        <button type="button" class="df-tab" data-df-jenis="update" role="tab" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>Formulir Update Data</button>
+      </div>
+      <div id="df-jenisInfo" class="alert alert-light border small mt-3 mb-0">Pilih jenis formulir di atas terlebih dahulu, lalu lengkapi data.</div>
+
+      <div id="df-areaForm" class="mt-4 d-none">
         <div id="df-alert" class="alert alert-danger d-none" role="alert"></div>
 
         <form id="df-formPendaftaran" novalidate>
@@ -1957,6 +1967,7 @@
                 <div class="col-md-4">
                   <label class="form-label df-wajib" for="df-nik">NIK</label>
                   <input class="form-control" id="df-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" />
+                  <div id="df-nikInfo" class="form-text"></div>
                   <div class="invalid-feedback">NIK harus 16 digit angka.</div>
                 </div>
                 <div class="col-md-4">
@@ -8641,6 +8652,7 @@ async function muatPendaftaran() {
     const snap = await db.collection(PD_COL).orderBy('dikirimPada', 'desc').get();
     _pdData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     await _pdMuatNikGuru();
+    _nikIndexSinkron();
     renderPendaftaran();
   } catch (err) {
     tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">Gagal memuat: ${_cmEsc(err.message)}</td></tr>`;
@@ -8698,6 +8710,37 @@ window.setStatusKabarWa = async function(id, sudah) {
 
 // ----- NIK ganda pada pendaftaran: deteksi, tanda, dan pembaruan data guru -----
 let _pdGuruNikMap = {};   // NIK guru yang sudah ada -> { id, nama }
+
+// Indeks NIK untuk formulir publik: nik_index/{sha256(NIK)} = { aktif: true }. Hanya hash, tanpa data guru.
+async function _nikHashAdmin(teks) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function _nikIndexSinkron() {
+  try {
+    const hashes = {};
+    for (const nik of Object.keys(_pdGuruNikMap)) {
+      hashes[await _nikHashAdmin(nik.replace(/\D/g, ''))] = true;
+    }
+    const ada = await db.collection('nik_index').get();
+    const adaIds = new Set(ada.docs.map(d => d.id));
+    const ops = [];
+    Object.keys(hashes).forEach(h => {
+      if (!adaIds.has(h)) ops.push(['set', db.collection('nik_index').doc(h), { aktif: true }]);
+    });
+    ada.docs.forEach(d => {
+      if (!hashes[d.id]) ops.push(['delete', d.ref]);
+    });
+    for (let i = 0; i < ops.length; i += 400) {
+      const batch = db.batch();
+      ops.slice(i, i + 400).forEach(o => (o[0] === 'set' ? batch.set(o[1], o[2]) : batch.delete(o[1])));
+      await batch.commit();
+    }
+  } catch (err) {
+    console.warn('Indeks NIK belum sinkron:', err);
+  }
+}
 
 async function _pdMuatNikGuru() {
   try {
@@ -8895,6 +8938,12 @@ async function _pdTerapkanPembaruan(x, guruLama, pilihan) {
   }
 }
 
+function _pdJenisBadge(x) {
+  return x.jenis === 'update'
+    ? '<span class="badge bg-info-subtle text-info-emphasis mt-1"><i class="bi bi-arrow-repeat me-1"></i>Update Data</span>'
+    : '';
+}
+
 function renderPendaftaran() {
   const tbody = document.getElementById('tbodyPendaftaran');
   const summary = document.getElementById('pendaftaranSummary');
@@ -8945,7 +8994,7 @@ function renderPendaftaran() {
       <td>${_cmEsc(x.nik || '-')}</td>
       <td>${_cmEsc(x.noHp || '-')}</td>
       <td class="small">${_pdTanggal(x.dikirimPada)}</td>
-      <td>${_pdStatusBadge(x.status)}${_pdKabarBadge(x)}${_pdDupBadge(x)}</td>
+      <td>${_pdStatusBadge(x.status)}${_pdJenisBadge(x)}${_pdKabarBadge(x)}${_pdDupBadge(x)}</td>
       <td class="text-end">${_pdKabarBtn(x)}<button class="btn btn-sm btn-outline-primary" onclick="window.bukaDetailPendaftaran('${x.id}')"><i class="bi bi-eye"></i> Lihat</button></td>
     </tr>`).join('');
 }
@@ -9140,18 +9189,22 @@ async function _pdSetujuiInti(id) {
   const x = _pdData.find(d => d.id === id);
   if (!x || x.status !== 'Menunggu') return;
 
-  // NIK sudah ada di data guru: tawarkan pembaruan, bukan membuat guru baru
+  // Pendaftaran Update Data, atau NIK yang sudah ada di data guru: tawarkan pembaruan, bukan membuat guru baru
   const nikCek = String(x.nik || '').trim();
-  if (nikCek) {
+  if (x.jenis === 'update' || nikCek) {
     try {
-      const cek = await db.collection(GURU_COLLECTION).where('nik', '==', nikCek).limit(1).get();
-      if (!cek.empty) {
+      const cek = nikCek ? await db.collection(GURU_COLLECTION).where('nik', '==', nikCek).limit(1).get() : null;
+      if (cek && !cek.empty) {
         const guruLama = { id: cek.docs[0].id, ...cek.docs[0].data() };
         _pdSetLoader(false);
         const pilihan = await _pdPilihPembaruan(x, guruLama);
         if (!pilihan) return;
         _pdSetLoader(true);
         await _pdTerapkanPembaruan(x, guruLama, pilihan);
+        return;
+      }
+      if (x.jenis === 'update') {
+        Notif.error('NIK Tidak Ditemukan', 'Pendaftaran Update Data hanya bisa disetujui jika NIK sudah terdaftar sebagai guru. Periksa NIK-nya, atau minta guru mengisi Formulir Tambah Data.');
         return;
       }
     } catch (err) {
@@ -9383,6 +9436,69 @@ const dfBerkasData = {}; // key -> { dataUrl, tipe, nama }
 
 // ---------- Util ----------
 const dfEl = id => document.getElementById('df-' + id);
+
+// Jenis formulir: tambah (guru baru) atau update (guru yang sudah terdaftar)
+let DF_JENIS = null;
+let DF_NIK_DIPERINGATKAN = '';
+const DF_JENIS_INFO = {
+  tambah: 'Gunakan formulir ini untuk mendaftarkan guru baru yang belum tercatat.',
+  update: 'Gunakan formulir ini untuk memperbarui data guru yang sudah terdaftar. NIK harus sama dengan NIK yang sudah tercatat, karena data dicocokkan dengan NIK tersebut.'
+};
+function dfPilihJenis(jenis) {
+  DF_JENIS = jenis;
+  document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => {
+    const aktif = b.dataset.dfJenis === jenis;
+    b.classList.toggle('active', aktif);
+    b.setAttribute('aria-selected', String(aktif));
+  });
+  dfEl('jenisInfo').textContent = DF_JENIS_INFO[jenis];
+  dfEl('areaForm').classList.remove('d-none');
+  dfCekNikIndex();
+}
+
+// Hash SHA-256 dari NIK (digit saja). Indeks nik_index hanya menyimpan hash, bukan NIK.
+async function dfSha256(teks) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Cek NIK di indeks. Jika indeks tidak bisa dibaca, pengecekan dilewati dan admin tetap memeriksa saat persetujuan.
+async function dfCekNikIndex() {
+  const info = dfEl('nikInfo');
+  if (!info || !DF_JENIS) return;
+  info.className = 'form-text';
+  info.textContent = '';
+  const nik = dfVal('nik').replace(/\D/g, '');
+  if (nik.length !== 16) return;
+  try {
+    const hash = await dfSha256(nik);
+    const snap = await dfDb.collection('nik_index').doc(hash).get();
+    const kunci = DF_JENIS + '|' + nik;
+    const perlu = DF_JENIS === 'update' ? !snap.exists : snap.exists;
+    if (perlu && DF_NIK_DIPERINGATKAN !== kunci) {
+      DF_NIK_DIPERINGATKAN = kunci;
+      if (DF_JENIS === 'update') {
+        dfTampilModal('NIK belum terdaftar', 'NIK ini belum ditemukan di data guru. Jika Anda guru baru, gunakan tab <strong>Formulir Tambah Data</strong>.', 'bi-person-x', 'warning');
+      } else {
+        dfTampilModal('NIK sudah terdaftar', 'NIK ini sudah tercatat sebagai data guru. Jika ingin memperbarui data guru tersebut, gunakan tab <strong>Formulir Update Data</strong>.', 'bi-person-check', 'warning');
+      }
+    }
+    if (DF_JENIS === 'update') {
+      if (snap.exists) {
+        info.className = 'form-text text-success';
+        info.textContent = 'NIK ditemukan. Data akan diperbarui pada guru ini.';
+      } else {
+        info.className = 'form-text text-warning';
+        info.textContent = 'NIK ini belum ditemukan di data guru. Jika Anda guru baru, gunakan tab Formulir Tambah Data.';
+      }
+    } else if (snap.exists) {
+      info.className = 'form-text text-warning';
+      info.textContent = 'NIK ini sudah terdaftar. Jika ingin memperbarui data, gunakan tab Formulir Update Data.';
+    }
+  } catch (err) {
+    info.textContent = '';
+  }
+}
 const dfVal = id => (dfEl(id)?.value || '').trim();
 function dfInvalid(id, bad) { dfEl(id)?.classList.toggle('is-invalid', bad); }
 
@@ -9598,6 +9714,37 @@ dfEl('daftarBerkas').addEventListener('click', e => {
 });
 
 // ---------- Validasi ----------
+// Peringatan dalam bentuk modal (dipakai bersama untuk NIK dan berkas)
+function dfTampilModal(judul, isiHtml, ikon, warna) {
+  let el = document.getElementById('dfModalPeringatan');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'dfModalPeringatan';
+    el.className = 'modal fade';
+    el.tabIndex = -1;
+    el.innerHTML = '<div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4 shadow">'
+      + '<div class="modal-body p-4 text-center">'
+      + '<div class="df-modal-ikon mb-3"></div>'
+      + '<h5 class="fw-bold mb-2 df-modal-judul"></h5>'
+      + '<div class="small text-muted df-modal-isi"></div>'
+      + '</div>'
+      + '<div class="modal-footer border-0 justify-content-center pt-0">'
+      + '<button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Mengerti</button>'
+      + '</div></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener('hidden.bs.modal', () => {
+      document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
+      document.body.classList.remove('modal-open');
+      document.body.style.removeProperty('overflow');
+      document.body.style.removeProperty('padding-right');
+    });
+  }
+  el.querySelector('.df-modal-ikon').innerHTML = '<i class="bi ' + ikon + ' text-' + warna + '" style="font-size:2.6rem;"></i>';
+  el.querySelector('.df-modal-judul').textContent = judul;
+  el.querySelector('.df-modal-isi').innerHTML = isiHtml;
+  bootstrap.Modal.getOrCreateInstance(el).show();
+}
+
 function dfValidasi() {
   let ok = true;
 
@@ -9633,6 +9780,38 @@ dfEl('setuju').addEventListener('change', () => dfInvalid('setuju', false));
 // ---------- Kirim ----------
 dfEl('formPendaftaran').addEventListener('submit', async e => {
   e.preventDefault();
+  if (!DF_JENIS) {
+    dfTampilModal('Pilih jenis formulir', 'Pilih salah satu tab di atas terlebih dahulu: <strong>Formulir Tambah Data</strong> untuk guru baru, atau <strong>Formulir Update Data</strong> untuk memperbarui data guru yang sudah terdaftar.', 'bi-hand-index', 'primary');
+    return;
+  }
+  const nikKirim = dfVal('nik').replace(/\D/g, '');
+  if (nikKirim.length !== 16) {
+    dfTampilModal(
+      nikKirim.length === 0 ? 'NIK belum diisi' : 'NIK belum lengkap',
+      nikKirim.length === 0
+        ? 'Isi NIK 16 digit angka sesuai KTP sebelum mengirim formulir.'
+        : 'NIK harus 16 digit angka. Saat ini baru ' + nikKirim.length + ' digit.',
+      'bi-credit-card-2-front', 'danger');
+    dfEl('nik').focus();
+    return;
+  }
+  const namaKirim = dfVal('namaPtk');
+  if (!namaKirim) {
+    dfTampilModal('Nama belum diisi', 'Isi nama lengkap sesuai NIK (KTP) sebelum mengirim formulir.', 'bi-person-exclamation', 'danger');
+    dfEl('namaPtk').focus();
+    return;
+  }
+  const hpKirim = dfVal('noHp').replace(/\D/g, '');
+  if (!hpKirim) {
+    dfTampilModal('No. HP belum diisi', 'Isi nomor HP/WhatsApp yang aktif. Hasil pendaftaran akan dikabarkan ke nomor ini.', 'bi-phone', 'danger');
+    dfEl('noHp').focus();
+    return;
+  }
+  if (!/^(08|628)\d{8,12}$/.test(hpKirim)) {
+    dfTampilModal('No. HP tidak valid', 'Gunakan nomor Indonesia yang diawali <strong>08</strong> atau <strong>+62</strong>, dengan 10 sampai 14 digit. Contoh: 081234567890.', 'bi-phone-vibrate', 'danger');
+    dfEl('noHp').focus();
+    return;
+  }
   dfSembunyikanAlert();
 
   if (!dfValidasi()) {
@@ -9645,7 +9824,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
   const kurang = dfBerkasWajibKurang();
   if (kurang.length) {
     kurang.forEach(k => document.getElementById('df-box_' + k)?.classList.add('kurang'));
-    dfTampilAlert('Berkas wajib belum dilampirkan: ' + kurang.map(k => DF_BERKAS.find(b => b.key === k).label).join(', ') + '.');
+    dfTampilModal('Berkas wajib belum lengkap', 'Berkas berikut wajib dilampirkan sebelum mengirim formulir:<ul class="text-start mt-2 mb-0">' + kurang.map(k => '<li>' + DF_BERKAS.find(b => b.key === k).label + '</li>').join('') + '</ul>', 'bi-folder-x', 'danger');
     return;
   }
 
@@ -9664,6 +9843,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
     batch.set(ref, {
       ...data,
       status: 'Menunggu',
+      jenis: DF_JENIS,
       berkasDilampirkan: daftarBerkas,
       sumber: 'form-publik',
       dikirimPada: firebase.firestore.FieldValue.serverTimestamp()
@@ -9714,13 +9894,15 @@ dfEl('formPendaftaran').addEventListener('change', dfHitungProgres);
 dfEl('daftarBerkas').addEventListener('click', () => setTimeout(dfHitungProgres, 0));
 dfHitungProgres();
 
+document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => b.addEventListener('click', () => dfPilihJenis(b.dataset.dfJenis)));
+dfEl('nik').addEventListener('blur', dfCekNikIndex);
 dfMuatStatusBerkas().then(dfRenderBerkas);
 
 </script>
 <script>
   // Jalankan kode sesuai mode: formulir (?daftar) atau aplikasi admin
   (function () {
-    if (window.MODE_DAFTAR) document.title = 'Formulir Pendaftaran Data Guru';
+    if (window.MODE_DAFTAR) document.title = 'Formulir Data Guru';
     const sumber = document.getElementById(window.MODE_DAFTAR ? 'kodeDaftar' : 'kodeAdmin');
     const s = document.createElement('script');
     s.textContent = sumber.textContent;
