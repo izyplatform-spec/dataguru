@@ -1834,9 +1834,11 @@
     body:not(.role-admin) .admin-only { display: none !important; }
   </style>
 <script>
-  // Mode formulir pendaftaran: dibuka dengan ?daftar (tanpa login)
-  window.MODE_DAFTAR = new URLSearchParams(location.search).has('daftar');
+  // Formulir guru (?daftar) memuat tab "Cek Data Saya". Link lama ?data tetap jalan dan langsung membuka tab itu.
+  const _qsGuru = new URLSearchParams(location.search);
+  window.MODE_DAFTAR = _qsGuru.has('daftar') || _qsGuru.has('data');
   if (window.MODE_DAFTAR) document.documentElement.classList.add('mode-daftar');
+  window.BUKA_CEK = _qsGuru.has('data') || location.hash === '#cek';
 </script>
 <style>
   /* ===== Formulir pendaftaran (?daftar): tampilan modern, hanya berlaku di #daftarRoot ===== */
@@ -1924,6 +1926,25 @@
     #daftarRoot *, #daftarRoot *::before, #daftarRoot *::after { animation: none !important; transition: none !important; }
   }
 </style>
+<style>
+  /* ===== Tab Cek Data Saya di formulir guru ===== */
+  #daftarRoot #dsPanel .ds-wrap { max-width: 760px; margin: 0 auto; padding: 2.25rem 1rem 3rem; }
+  #daftarRoot #dsPanel .ds-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.1rem; }
+  #daftarRoot #dsPanel .ds-ikon { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; box-shadow: 0 8px 18px rgba(29, 78, 216, .28); }
+  #daftarRoot #dsPanel .ds-nama { font-weight: 800; color: #0f172a; line-height: 1.1; }
+  #daftarRoot #dsPanel .ds-sub { font-size: .8rem; color: #64748b; }
+  #daftarRoot #dsPanel .ds-card { border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, .05); margin-bottom: 1.1rem; }
+  #daftarRoot #dsPanel .ds-hero { color: #fff; border: 0; background: linear-gradient(135deg, #0b1f44 0%, #1e4fa3 55%, #2563eb 100%); box-shadow: 0 16px 36px rgba(11, 31, 68, .28); }
+  #daftarRoot #dsPanel .ds-bar { height: 9px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+  #daftarRoot #dsPanel .ds-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7dd3fc, #fff); transition: width .5s ease; }
+  #daftarRoot #dsPanel .ds-grup { font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: #64748b; margin: 0 0 .5rem; }
+  #daftarRoot #dsPanel .ds-baris { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px dashed #e2e8f0; font-size: .92rem; }
+  #daftarRoot #dsPanel .ds-baris:last-child { border-bottom: 0; }
+  #daftarRoot #dsPanel .ds-label { color: #64748b; flex: 0 0 42%; }
+  #daftarRoot #dsPanel .ds-nilai { text-align: right; font-weight: 600; color: #0f172a; word-break: break-word; }
+  #daftarRoot #dsPanel .ds-kosong { background: #fee2e2; color: #b91c1c; border-radius: 99px; padding: .1rem .6rem; font-size: .78rem; font-weight: 600; }
+  #daftarRoot #dsPanel .ds-ada { background: #dcfce7; color: #15803d; border-radius: 99px; padding: .1rem .6rem; font-size: .78rem; font-weight: 600; }
+</style>
 </head>
 <body>
 <div id="daftarRoot">
@@ -1948,8 +1969,29 @@
       <div class="df-tabs mt-4" role="tablist">
         <button type="button" class="df-tab" data-df-jenis="tambah" role="tab" aria-selected="false"><i class="bi bi-person-plus me-1"></i>Formulir Tambah Data</button>
         <button type="button" class="df-tab" data-df-jenis="update" role="tab" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>Formulir Update Data</button>
+        <button type="button" class="df-tab" data-df-jenis="cek" role="tab" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>Cek Data Saya</button>
       </div>
       <div id="df-jenisInfo" class="alert alert-light border small mt-3 mb-0">Pilih jenis formulir di atas terlebih dahulu, lalu lengkapi data.</div>
+
+      <div id="dsPanel" class="mt-4 d-none">
+        <section class="card ds-card" id="ds-formCari">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold mb-1">Cek Data Saya</h2>
+            <p class="text-muted small mb-3">Masukkan NIK dan tanggal lahir Anda untuk melihat data yang tercatat dan kolom yang masih perlu dilengkapi.</p>
+            <div id="ds-alert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <div class="mb-3">
+              <label class="form-label" for="ds-nik">NIK</label>
+              <input class="form-control" id="ds-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" autocomplete="off" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="ds-tgl">Tanggal lahir</label>
+              <input class="form-control" id="ds-tgl" type="date" autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-primary w-100" id="ds-btnCari"><i class="bi bi-search me-1"></i>Lihat Data Saya</button>
+          </div>
+        </section>
+        <div id="ds-hasil" class="d-none"></div>
+      </div>
 
       <div id="df-areaForm" class="mt-4 d-none">
         <div id="df-alert" class="alert alert-danger d-none" role="alert"></div>
@@ -3042,11 +3084,14 @@
           <option value="Aktif">Aktif</option>
           <option value="Tidak Aktif">Tidak Aktif</option>
         </select>
+        <button class="btn btn-outline-primary btn-sm" id="btnGsSalin" title="Salin link halaman Data Saya untuk dibagikan ke guru"><i class="bi bi-link-45deg"></i> Link Data Saya</button>
+        <button class="btn btn-outline-secondary btn-sm admin-only" id="btnGsSinkron" title="Sinkronkan ulang data yang dilihat guru di halaman Data Saya"><i class="bi bi-cloud-arrow-up"></i> Sinkron</button>
         <button class="btn btn-outline-secondary btn-sm" id="btnKdRefresh" title="Muat ulang"><i class="bi bi-arrow-clockwise"></i></button>
       </div>
     </div>
     <div class="card-body">
       <div class="row g-3" id="kdRingkas"></div>
+      <div class="small text-muted mt-3" id="kdGsInfo"></div>
     </div>
   </div>
 
@@ -3462,6 +3507,7 @@
   </div>
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -3469,8 +3515,8 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
-<script type="text/plain" id="kodeAdmin">
-// ================== FIRESTORE CONFIG ==================
+<script>
+// ================== FIRESTORE CONFIG (satu sumber untuk mode admin & pendaftaran) ==================
 const firebaseConfig = {
   apiKey: "AIzaSyBMfYAs-MW8E9yuIJejrG8w7YN2u-gCjyU",
   authDomain: "data-guru-e8a5f.firebaseapp.com",
@@ -3480,8 +3526,10 @@ const firebaseConfig = {
   appId: "1:517182144654:web:c14f30b2531f97a925c9df",
   measurementId: "G-Q2G3CF8PEK"
 };
-
 firebase.initializeApp(firebaseConfig);
+</script>
+
+<script type="text/plain" id="kodeAdmin">
 const db = firebase.firestore();
 const auth = firebase.auth();
 
@@ -4234,7 +4282,7 @@ function renderDokumenNonaktif() {
     return `
       <div class="dok-chip">
         <i class="bi ${icon}" style="color:${color};font-size:1.1rem;"></i>
-        <span class="nama" title="${d.nama}">${d.nama}</span>
+        <span class="nama" title="${_cmEsc(d.nama)}">${_cmEsc(d.nama)}</span>
         <button type="button" class="btn btn-sm btn-outline-primary p-0 px-1"
                 onclick="window.lihatDokumenNonaktif(${i})" title="Lihat">
           <i class="bi bi-eye" style="font-size:0.85rem;"></i>
@@ -6103,6 +6151,7 @@ function loadAll() {
     
     allGuruData = list;
     populateFilterDropdowns(list);
+    guruSayaSinkron(list);
     
     const aktif = list.filter(g => g.statusKeaktifan !== 'Tidak Aktif');
     const nonaktif = list.filter(g => g.statusKeaktifan === 'Tidak Aktif');
@@ -6176,7 +6225,7 @@ function renderTable(data, tbodyId, startIndex = 0) {
   }
   tbody.innerHTML = data.map((g, i) => {
     const fotoHtml = g.fotoGuru ? 
-      `<img src="${g.fotoGuru}" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0;" />` :
+      `<img src="${_safeDataUrl(g.fotoGuru)}" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0;" />` :
       `<span class="profile-avatar">${(g.namaPtk||'G')[0]}</span>`;
     
     const jmlDok = Array.isArray(g.dokumenNonaktif) ? g.dokumenNonaktif.length : 0;
@@ -6217,7 +6266,7 @@ function renderNonaktif(data, startIndex = 0) {
   }
   tbody.innerHTML = data.map((g, i) => {
     const fotoHtml = g.fotoGuru ?
-      `<img src="${g.fotoGuru}" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0;" />` :
+      `<img src="${_safeDataUrl(g.fotoGuru)}" style="width:36px;height:36px;border-radius:10px;object-fit:cover;flex-shrink:0;" />` :
       `<span class="profile-avatar">${(g.namaPtk||'G')[0]}</span>`;
 
     const jmlDok = Array.isArray(g.dokumenNonaktif) ? g.dokumenNonaktif.length : 0;
@@ -6513,7 +6562,7 @@ window.cetakBiodataGuru = async function(id) {
     const v = (val) => (val && val.trim() !== '') ? val : '-';
     
     const fotoHtml = g.fotoGuru ? 
-      `<img src="${g.fotoGuru}" class="foto-biodata" />` :
+      `<img src="${_safeDataUrl(g.fotoGuru)}" class="foto-biodata" />` :
       `<div class="foto-biodata-placeholder">Belum ada foto</div>`;
     
     const logoHtml = settings.logo ? 
@@ -7352,7 +7401,7 @@ function renderCeklisBerkas(guruList, berkasMap) {
         <td>${i + 1}</td>
         <td>
           <div class="d-flex align-items-center gap-2">
-            ${g.fotoGuru ? `<img src="${g.fotoGuru}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />` : `<span class="profile-avatar" style="width:32px;height:32px;font-size:0.75rem;">${(g.namaPtk||'G')[0]}</span>`}
+            ${g.fotoGuru ? `<img src="${_safeDataUrl(g.fotoGuru)}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" />` : `<span class="profile-avatar" style="width:32px;height:32px;font-size:0.75rem;">${(g.namaPtk||'G')[0]}</span>`}
             <span>${g.namaPtk || '-'}</span>
           </div>
         </td>
@@ -7385,29 +7434,28 @@ window.uploadBerkasUntuk = function(guruId) {
 let _ceklisManualData = [];
 
 // ---- Pembatasan Admin ----
-// Isi email admin di sini, atau (lebih fleksibel) di Firestore: settings/appSettings -> field "adminEmails" (array).
-// Jika daftar gabungan KOSONG, semua pengguna yang login dianggap admin (agar tidak terkunci).
-const ADMIN_EMAILS = [
-  'izy@gmail.com',
-];
+// Peran admin: email yang tercantum di daftar adminEmails() pada firestore.rules.
+// Ini hanya untuk menampilkan/menyembunyikan UI. Keamanan sebenarnya ditegakkan oleh Firestore Security Rules (firestore.rules).
 let _cmIsAdmin = false;
 
 let _isAdmin = false;
 
-// Peran admin ditentukan dari daftar email (ADMIN_EMAILS + adminEmails di pengaturan).
-// Fail-closed: jika daftar kosong atau gagal dibaca, TIDAK ada yang dianggap admin.
+// Fail-closed: jika tidak login, dokumen tidak ada, atau gagal dibaca, TIDAK ada yang dianggap admin.
 async function resolveCeklisAdmin() {
-  const email = ((auth.currentUser && auth.currentUser.email) || '').trim().toLowerCase();
-  let list = ADMIN_EMAILS.map(e => String(e).trim().toLowerCase());
-  try {
-    const doc = await db.collection(SETTINGS_COLLECTION).doc(SETTINGS_DOC_ID).get();
-    const extra = doc.exists ? doc.data().adminEmails : null;
-    if (Array.isArray(extra)) list = list.concat(extra.map(e => String(e).trim().toLowerCase()));
-  } catch (err) { console.warn('Gagal membaca adminEmails:', err); }
-  list = list.filter(Boolean);
-  _isAdmin = !!email && list.includes(email);
+  const user = auth.currentUser;
+  let admin = false;
+  // Admin ditentukan oleh daftar email di firestore.rules (satu sumber kebenaran).
+  // Cek dengan membaca koleksi khusus admin: berhasil = admin, ditolak = bukan admin.
+  if (user && user.uid && !user.isAnonymous) {
+    try {
+      await db.collection(GURU_COLLECTION).limit(1).get();
+      admin = true;
+    } catch (err) { console.warn('Bukan admin atau gagal memeriksa peran:', err); }
+  }
+  _isAdmin = admin;
   _cmIsAdmin = _isAdmin;
   applyRoleUI();
+  if (_isAdmin && Array.isArray(allGuruData) && allGuruData.length) guruSayaSinkron(allGuruData);
   return _isAdmin;
 }
 
@@ -7424,6 +7472,12 @@ function _denyAdmin(pesan) {
 
 function _cmDenied() {
   Notif.toastError('Akses Ditolak', 'Hanya Admin yang dapat mengubah ceklis berkas.');
+}
+
+// Hanya izinkan data URL gambar raster atau PDF; menolak SVG dan nilai apa pun yang bisa menyisipkan atribut HTML
+function _safeDataUrl(u) {
+  const s = String(u == null ? '' : u);
+  return /^data:(image\/(png|jpe?g|gif|webp|bmp|heic)|application\/pdf);base64,[A-Za-z0-9+\/=]+$/i.test(s) ? s : '';
 }
 
 function _cmEsc(s) {
@@ -8029,6 +8083,7 @@ function renderKelengkapanData() {
     _kdKolom = pertama ? pertama.key : null;
   }
   renderKdDetail();
+  renderGsInfo();
 }
 
 function renderKdDetail() {
@@ -8065,6 +8120,105 @@ function renderKdDetail() {
       </td>
     </tr>`).join('');
 }
+
+
+// ===== Data Saya (?data): salinan data guru yang aman untuk dilihat guru sendiri =====
+// guru_saya/{sha256('guru-saya|' + NIK + '|' + tanggalLahir)}: hanya nama, status, kolom aman, dan daftar kolom terisi/kosong.
+// Tidak memuat NIK, No. HP, email, foto, atau berkas. Guru hanya bisa membaca satu dokumen bila tahu NIK + tanggal lahir.
+const GS_COL = 'guru_saya';
+const GS_SENSITIF = ['nik', 'noHp', 'email'];
+let _gsSig = null;            // peta idDokumen -> sig terakhir yang tersimpan
+let _gsBusy = false;
+let _gsAntri = null;
+let _gsInfo = null;           // { total, dibuat, tanpaAkses: [nama...] }
+
+async function _gsSha(teks) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function _gsBangun(list) {
+  const docs = new Map();
+  const tanpaAkses = [];
+  for (const g of list) {
+    const nik = String(g.nik || '').replace(/\D/g, '');
+    const tgl = convertExcelDateToISO(g.tanggalLahir);
+    if (nik.length !== 16 || !/^\d{4}-\d{2}-\d{2}$/.test(tgl)) { tanpaAkses.push(g.namaPtk || g.id); continue; }
+    const belumMenikah = (g.statusMenikah || '') === 'Belum Menikah' || _kdKosong(g.statusMenikah);
+    const data = {}, terisi = [], kosong = [];
+    KD_FIELDS.forEach(f => {
+      if (f.key === 'jumlahAnak' && belumMenikah) return;   // tidak berlaku
+      if (_kdKosong(g[f.key])) { kosong.push(f.key); return; }
+      terisi.push(f.key);
+      if (GS_SENSITIF.includes(f.key)) return;
+      data[f.key] = DATE_FIELDS.includes(f.key) ? convertExcelDateToISO(g[f.key]) : String(g[f.key]);
+    });
+    const isi = { nama: g.namaPtk || '', status: g.statusKeaktifan || '', data, terisi, kosong };
+    const sig = await _gsSha(JSON.stringify(isi));
+    docs.set(await _gsSha(`guru-saya|${nik}|${tgl}`), { ...isi, sig, diperbarui: new Date().toISOString() });
+  }
+  return { docs, tanpaAkses };
+}
+
+async function guruSayaSinkron(list, paksa) {
+  if (!_isAdmin || !Array.isArray(list)) return;
+  if (_gsBusy) { _gsAntri = list; return; }
+  _gsBusy = true;
+  try {
+    const { docs, tanpaAkses } = await _gsBangun(list);
+    if (!_gsSig || paksa) {
+      const snap = await db.collection(GS_COL).get();
+      _gsSig = new Map();
+      snap.forEach(d => _gsSig.set(d.id, d.data().sig || ''));
+    }
+    const ops = [];
+    docs.forEach((p, id) => { if (_gsSig.get(id) !== p.sig) ops.push(['set', id, p]); });
+    [..._gsSig.keys()].forEach(id => { if (!docs.has(id)) ops.push(['delete', id]); });
+    for (let i = 0; i < ops.length; i += 400) {
+      const batch = db.batch();
+      ops.slice(i, i + 400).forEach(o => {
+        const ref = db.collection(GS_COL).doc(o[1]);
+        if (o[0] === 'set') batch.set(ref, o[2]); else batch.delete(ref);
+      });
+      await batch.commit();
+    }
+    ops.forEach(o => { if (o[0] === 'set') _gsSig.set(o[1], o[2].sig); else _gsSig.delete(o[1]); });
+    _gsInfo = { total: list.length, dibuat: docs.size, tanpaAkses, diubah: ops.length };
+    renderGsInfo();
+  } catch (err) {
+    console.warn('Sinkron Data Saya gagal:', err);
+    _gsSig = null;
+    _gsInfo = { galat: err.message || String(err) };
+    renderGsInfo();
+  } finally {
+    _gsBusy = false;
+    if (_gsAntri) { const l = _gsAntri; _gsAntri = null; guruSayaSinkron(l); }
+  }
+}
+
+function renderGsInfo() {
+  const el = document.getElementById('kdGsInfo');
+  if (!el) return;
+  if (!_gsInfo) { el.innerHTML = ''; return; }
+  if (_gsInfo.galat) {
+    el.innerHTML = `<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Data Saya belum tersinkron: ${_cmEsc(_gsInfo.galat)}. Pastikan aturan Firestore untuk <code>guru_saya</code> sudah dipasang.</span>`;
+    return;
+  }
+  const n = _gsInfo.tanpaAkses.length;
+  el.innerHTML = `<i class="bi bi-person-vcard me-1 text-primary"></i>Data Saya: <strong>${_gsInfo.dibuat}</strong> dari ${_gsInfo.total} guru bisa mengakses.` +
+    (n ? ` <span class="text-warning-emphasis">${n} guru belum bisa (NIK bukan 16 digit atau tanggal lahir kosong):</span> <span class="text-muted">${_cmEsc(_gsInfo.tanpaAkses.slice(0, 8).join(', '))}${n > 8 ? ', …' : ''}</span>` : '');
+}
+
+document.getElementById('btnGsSalin')?.addEventListener('click', async () => {
+  const url = location.href.split('#')[0].split('?')[0] + '?daftar#cek';
+  try { await navigator.clipboard.writeText(url); Notif.toastSuccess('Link Disalin', url); }
+  catch (e) { window.prompt('Salin link Data Saya:', url); }
+});
+document.getElementById('btnGsSinkron')?.addEventListener('click', async () => {
+  if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menyinkronkan Data Saya.'); return; }
+  await guruSayaSinkron(allGuruData, true);
+  if (_gsInfo && !_gsInfo.galat) Notif.toastSuccess('Data Saya Tersinkron', `${_gsInfo.dibuat} guru, ${_gsInfo.diubah} dokumen diperbarui.`);
+});
 
 // ----- Tombol "Lengkapi": buka form edit guru, langsung ke kolom yang kosong -----
 let _kdFokus = null; // { id, key, refresh }
@@ -9455,15 +9609,15 @@ function pdDetailHtml(x, berkas) {
         return `<div class="col-6 col-md-4"><div class="border rounded-3 p-2 h-100 text-center text-muted small">${BERKAS_LABELS[k]}<br>${_berkasWajib(k) ? 'Tidak dilampirkan' : '<span class="badge bg-secondary-subtle text-secondary mb-1">Opsional</span><br>Tidak dilampirkan'}</div></div>`;
       }
       const isi = b.tipe === 'application/pdf'
-        ? `<a href="${b.data}" download="${k}.pdf" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf me-1"></i>Unduh PDF</a>`
-        : `<img src="${b.data}" class="img-fluid rounded-3 border" style="max-height:150px;" alt="${_cmEsc(BERKAS_LABELS[k])}" />`;
+        ? `<a href="${_safeDataUrl(b.data)}" download="${k}.pdf" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark-pdf me-1"></i>Unduh PDF</a>`
+        : `<img src="${_safeDataUrl(b.data)}" class="img-fluid rounded-3 border" style="max-height:150px;" alt="${_cmEsc(BERKAS_LABELS[k])}" />`;
       return `<div class="col-6 col-md-4"><div class="border rounded-3 p-2 h-100 text-center"><div class="small fw-semibold mb-2">${BERKAS_LABELS[k]}</div>${isi}</div></div>`;
     }).join('');
   }
 
   const fotoPendaftar = berkas.find(z => z.jenisBerkas === 'fotoGuru');
   const fotoHtml = fotoPendaftar
-    ? `<div class="col-12"><div class="border rounded-3 p-2 text-center"><div class="small fw-semibold mb-2">Foto Guru</div><img src="${fotoPendaftar.data}" class="rounded-3 border" style="height:160px;aspect-ratio:3/4;object-fit:cover;" alt="Foto Guru" /></div></div>`
+    ? `<div class="col-12"><div class="border rounded-3 p-2 text-center"><div class="small fw-semibold mb-2">Foto Guru</div><img src="${_safeDataUrl(fotoPendaftar.data)}" class="rounded-3 border" style="height:160px;aspect-ratio:3/4;object-fit:cover;" alt="Foto Guru" /></div></div>`
     : (x.status === 'Disetujui' ? '' : `<div class="col-12"><div class="border rounded-3 p-2 text-center text-muted small">Foto Guru<br>Tidak dilampirkan</div></div>`);
 
   const alasan = x.status === 'Ditolak' && x.alasanTolak
@@ -9840,16 +9994,139 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script type="text/plain" id="kodeDaftar">
 // ===== Mode formulir pendaftaran (URL ?daftar): tanpa login =====
-const firebaseConfig = {
-  apiKey: "AIzaSyBMfYAs-MW8E9yuIJejrG8w7YN2u-gCjyU",
-  authDomain: "data-guru-e8a5f.firebaseapp.com",
-  projectId: "data-guru-e8a5f",
-  storageBucket: "data-guru-e8a5f.firebasestorage.app",
-  messagingSenderId: "517182144654",
-  appId: "1:517182144654:web:c14f30b2531f97a925c9df"
-};
-firebase.initializeApp(firebaseConfig);
 const dfDb = firebase.firestore();
+const dsDb = dfDb; // Data Saya memakai project Firebase yang sama dengan formulir
+
+const DS_FIELDS = [
+  ['namaPtk','Nama PTK','Identitas'], ['nik','NIK','Identitas'], ['nuptk','NUPTK','Identitas'], ['npk','NPK','Identitas'],
+  ['jenisKelamin','Jenis Kelamin','Identitas'], ['tempatLahir','Tempat Lahir','Identitas'], ['tanggalLahir','Tanggal Lahir','Identitas'],
+  ['statusMenikah','Status Menikah','Identitas'], ['jumlahAnak','Jumlah Anak','Identitas'],
+  ['statusKeaktifan','Status Keaktifan','Kepegawaian'], ['statusKepegawaian','Status Kepegawaian','Kepegawaian'],
+  ['tmtPengangkatan','TMT Pengangkatan','Kepegawaian'], ['tugasUtama','Tugas Utama','Kepegawaian'],
+  ['alamat','Alamat','Domisili'], ['desa','Desa/Kelurahan','Domisili'], ['kecamatan','Kecamatan','Domisili'],
+  ['kabKota','Kab/Kota','Domisili'], ['provinsi','Provinsi','Domisili'],
+  ['namaSd','Nama SD/MI','Pendidikan'], ['thnLulusSd','Tahun Lulus SD','Pendidikan'],
+  ['namaSmp','Nama MTs/SMP','Pendidikan'], ['thnLulusSmp','Tahun Lulus SMP','Pendidikan'],
+  ['namaSma','Nama MA/SMA','Pendidikan'], ['thnLulusSma','Tahun Lulus SMA','Pendidikan'],
+  ['namaPt',"Nama PT/Ma'had Aly",'Pendidikan'], ['thnLulusPt','Tahun Lulus PT','Pendidikan'],
+  ['pendidikanTerakhir','Pendidikan Terakhir','Pendidikan'], ['jurusanPendidikan','Jurusan Pendidikan','Pendidikan'],
+  ['gelar','Gelar','Pendidikan'], ['namaPendidikan','Nama Pendidikan','Pendidikan'], ['thnLulusPendidikan','Tahun Lulus Pendidikan','Pendidikan'],
+  ['noHp','No. HP','Kontak'], ['email','Email','Kontak']
+];
+
+const dsEl = id => document.getElementById(id);
+const dsEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function dsSha256(teks) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(teks));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function dsTanggal(v) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ''));
+  if (!m) return String(v || '');
+  const bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return `${parseInt(m[3], 10)} ${bln[parseInt(m[2], 10) - 1]} ${m[1]}`;
+}
+
+let dsGagal = 0, dsKunciSampai = 0;
+
+function dsAlert(pesan) {
+  const el = dsEl('ds-alert');
+  el.textContent = pesan || '';
+  el.classList.toggle('d-none', !pesan);
+}
+
+async function dsCari() {
+  dsAlert('');
+  const sisa = Math.ceil((dsKunciSampai - Date.now()) / 1000);
+  if (sisa > 0) { dsAlert(`Terlalu banyak percobaan. Coba lagi dalam ${sisa} detik.`); return; }
+
+  const nik = dsEl('ds-nik').value.replace(/\D/g, '');
+  const tgl = dsEl('ds-tgl').value;
+  if (nik.length !== 16) { dsAlert('NIK harus 16 digit angka.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl)) { dsAlert('Tanggal lahir wajib diisi.'); return; }
+
+  const btn = dsEl('ds-btnCari');
+  btn.disabled = true;
+  const teksAwal = btn.innerHTML;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Memeriksa...';
+  try {
+    const kunci = await dsSha256(`guru-saya|${nik}|${tgl}`);
+    const snap = await dsDb.collection('guru_saya').doc(kunci).get();
+    if (!snap.exists) {
+      dsGagal++;
+      if (dsGagal >= 5) { dsKunciSampai = Date.now() + 60000; dsGagal = 0; }
+      dsAlert('Data tidak ditemukan. Periksa kembali NIK dan tanggal lahir Anda. Jika masih tidak ditemukan, hubungi admin.');
+      return;
+    }
+    dsGagal = 0;
+    dsTampil(snap.data());
+  } catch (err) {
+    dsAlert('Data tidak dapat dimuat saat ini. Silakan coba lagi nanti.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = teksAwal;
+  }
+}
+
+function dsTampil(d) {
+  const data = d.data || {};
+  const kosong = new Set(d.kosong || []);
+  const terisi = new Set(d.terisi || []);
+  const dipantau = DS_FIELDS.filter(f => kosong.has(f[0]) || terisi.has(f[0]));
+  const nTerisi = dipantau.filter(f => terisi.has(f[0])).length;
+  const pct = dipantau.length ? Math.round(nTerisi / dipantau.length * 100) : 0;
+  const nKosong = dipantau.length - nTerisi;
+  const urlForm = location.href.split('#')[0].split('?')[0] + '?daftar';
+
+  const grup = {};
+  dipantau.forEach(f => { (grup[f[2]] = grup[f[2]] || []).push(f); });
+
+  const sensitif = new Set(['nik', 'noHp', 'email']);
+  const kartuGrup = Object.keys(grup).map(g => `
+    <section class="card ds-card"><div class="card-body p-4">
+      <h2 class="ds-grup">${dsEsc(g)}</h2>
+      ${grup[g].map(([k, label]) => {
+        let nilai;
+        if (kosong.has(k)) nilai = '<span class="ds-kosong">Belum diisi</span>';
+        else if (sensitif.has(k)) nilai = '<span class="ds-ada"><i class="bi bi-check2 me-1"></i>Sudah diisi</span>';
+        else nilai = dsEsc(k === 'tanggalLahir' || k === 'tmtPengangkatan' ? dsTanggal(data[k]) : data[k]);
+        return `<div class="ds-baris"><div class="ds-label">${dsEsc(label)}</div><div class="ds-nilai">${nilai}</div></div>`;
+      }).join('')}
+    </div></section>`).join('');
+
+  dsEl('ds-formCari').classList.add('d-none');
+  const hasil = dsEl('ds-hasil');
+  hasil.classList.remove('d-none');
+  hasil.innerHTML = `
+    <section class="card ds-card ds-hero"><div class="card-body p-4">
+      <div class="small opacity-75">Data atas nama</div>
+      <h1 class="h4 fw-bold mb-3">${dsEsc(d.nama || '-')}</h1>
+      <div class="d-flex justify-content-between small mb-1"><span>Kelengkapan data</span><strong>${pct}%</strong></div>
+      <div class="ds-bar"><div style="width:${pct}%"></div></div>
+      <div class="small mt-2 opacity-90">${nKosong ? `${nKosong} kolom masih perlu dilengkapi.` : 'Semua kolom sudah terisi. Terima kasih!'}</div>
+    </div></section>
+    ${nKosong ? `<a class="btn btn-primary w-100 mb-3" href="${dsEsc(urlForm)}"><i class="bi bi-pencil-square me-1"></i>Lengkapi data lewat Formulir Update Data</a>` : ''}
+    ${kartuGrup}
+    <div class="alert alert-light border small">Data ini hanya dapat dilihat. Untuk memperbaiki atau melengkapi, gunakan <a href="${dsEsc(urlForm)}">Formulir Update Data</a> (pilih tab <strong>Formulir Update Data</strong>); perubahan akan diperiksa admin sebelum disimpan.</div>
+    <button type="button" class="btn btn-outline-secondary w-100" id="ds-btnUlang"><i class="bi bi-arrow-left me-1"></i>Selesai</button>`;
+  dsEl('ds-btnUlang').addEventListener('click', dsReset);
+  window.scrollTo({ top: 0 });
+}
+
+function dsReset() {
+  dsEl('ds-hasil').classList.add('d-none');
+  dsEl('ds-hasil').innerHTML = '';
+  dsEl('ds-nik').value = '';
+  dsEl('ds-tgl').value = '';
+  dsEl('ds-formCari').classList.remove('d-none');
+}
+
+dsEl('ds-btnCari').addEventListener('click', dsCari);
+['ds-nik', 'ds-tgl'].forEach(id => dsEl(id).addEventListener('keydown', e => { if (e.key === 'Enter') dsCari(); }));
+dsEl('ds-nik').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16); });
+
 
 const DF_COL = 'pendaftaran_guru';
 const DF_BERKAS_COL = 'pendaftaran_berkas';
@@ -9889,6 +10166,8 @@ const DF_JENIS_INFO = {
 };
 function dfPilihJenis(jenis) {
   DF_JENIS = jenis;
+  dsEl('dsPanel').classList.add('d-none');
+  dfEl('jenisInfo').classList.remove('d-none');
   document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => {
     const aktif = b.dataset.dfJenis === jenis;
     b.classList.toggle('active', aktif);
@@ -10340,7 +10619,22 @@ dfEl('formPendaftaran').addEventListener('change', dfHitungProgres);
 dfEl('daftarBerkas').addEventListener('click', () => setTimeout(dfHitungProgres, 0));
 dfHitungProgres();
 
-document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => b.addEventListener('click', () => dfPilihJenis(b.dataset.dfJenis)));
+function dsBukaTabCek() {
+  DF_JENIS = null;
+  document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => {
+    const aktif = b.dataset.dfJenis === 'cek';
+    b.classList.toggle('active', aktif);
+    b.setAttribute('aria-selected', String(aktif));
+  });
+  dfEl('areaForm').classList.add('d-none');
+  dfEl('jenisInfo').classList.add('d-none');
+  dsEl('dsPanel').classList.remove('d-none');
+}
+document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.dfJenis === 'cek') return dsBukaTabCek();
+  dfPilihJenis(b.dataset.dfJenis);
+}));
+if (window.BUKA_CEK) dsBukaTabCek();
 dfEl('nik').addEventListener('blur', dfCekNikIndex);
 dfMuatStatusBerkas().then(dfRenderBerkas);
 
