@@ -2060,6 +2060,23 @@
                   <label class="form-label" for="df-email">Email</label>
                   <input type="email" class="form-control" id="df-email" maxlength="120" autocomplete="email" />
                 </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-npk">NPK</label>
+                  <input class="form-control" id="df-npk" maxlength="30" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-statusMenikah">Status Menikah</label>
+                  <select class="form-select" id="df-statusMenikah">
+                    <option value="">Pilih</option>
+                    <option value="Menikah">Menikah</option>
+                    <option value="Belum Menikah">Belum Menikah</option>
+                    <option value="Cerai">Cerai</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-jumlahAnak">Jumlah Anak</label>
+                  <input class="form-control" id="df-jumlahAnak" type="number" min="0" max="30" />
+                </div>
                 <div class="col-12">
                   <label class="form-label" for="df-alamat">Alamat</label>
                   <textarea class="form-control" id="df-alamat" rows="2" maxlength="250"></textarea>
@@ -2091,6 +2108,26 @@
                 <div><h2>Kepegawaian dan Pendidikan</h2><p>Status kepegawaian dan riwayat pendidikan terakhir</p></div>
               </div>
               <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="df-statusKeaktifan">Status Keaktifan</label>
+                  <select class="form-select" id="df-statusKeaktifan">
+                    <option value="">Pilih</option>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Tidak Aktif">Tidak Aktif</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="df-tugasUtama">Tugas Utama</label>
+                  <select class="form-select" id="df-tugasUtama">
+                    <option value="">Pilih</option>
+                    <option value="Guru Mapel">Guru Mapel</option>
+                    <option value="Guru Kelas">Guru Kelas</option>
+                    <option value="Guru BK">Guru BK</option>
+                    <option value="Guru Tahfidz">Guru Tahfidz</option>
+                    <option value="Wali Kelas">Wali Kelas</option>
+                    <option value="Guru Pendamping">Guru Pendamping</option>
+                  </select>
+                </div>
                 <div class="col-md-6">
                   <label class="form-label" for="df-statusKepegawaian">Status Kepegawaian</label>
                   <select class="form-select" id="df-statusKepegawaian">
@@ -2127,6 +2164,46 @@
                 <div class="col-md-4">
                   <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
                   <input class="form-control" id="df-namaPendidikan" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-gelar">Gelar</label>
+                  <input class="form-control" id="df-gelar" maxlength="40" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusPendidikan">Tahun Lulus Pendidikan</label>
+                  <input class="form-control" id="df-thnLulusPendidikan" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" for="df-namaSd">Nama SD/MI</label>
+                  <input class="form-control" id="df-namaSd" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusSd">Tahun Lulus SD</label>
+                  <input class="form-control" id="df-thnLulusSd" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" for="df-namaSmp">Nama MTs/SMP</label>
+                  <input class="form-control" id="df-namaSmp" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusSmp">Tahun Lulus SMP</label>
+                  <input class="form-control" id="df-thnLulusSmp" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" for="df-namaSma">Nama MA/SMA</label>
+                  <input class="form-control" id="df-namaSma" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusSma">Tahun Lulus SMA</label>
+                  <input class="form-control" id="df-thnLulusSma" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" for="df-namaPt">Nama PT/Ma'had Aly</label>
+                  <input class="form-control" id="df-namaPt" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusPt">Tahun Lulus PT</label>
+                  <input class="form-control" id="df-thnLulusPt" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
                 </div>
               </div>
             </div>
@@ -3529,6 +3606,43 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 </script>
 
+<div class="modal fade" id="modalPesanWaGuru" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-whatsapp me-2 text-success"></i>Pesan WA: <span id="pwgNama"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="pwgGuruId" />
+        <label class="form-label">Isi pesan untuk guru ini</label>
+        <textarea class="form-control" id="pwgTeks" rows="9"></textarea>
+        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>, <code>{link_formulir}</code>. Link formulir disisipkan otomatis saat dikirim.</div>
+        <div class="small text-muted mt-2" id="pwgInfo"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary me-auto" id="btnPwgReset"><i class="bi bi-arrow-counterclockwise me-1"></i>Pakai Default Global</button>
+        <button type="button" class="btn btn-primary" id="btnPwgSimpan"><i class="bi bi-save me-1"></i>Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalDetailPendaftaran" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-person-lines-fill me-2"></i>Detail Pendaftaran: <span id="pdNama"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="pdBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger me-auto" id="btnPdHapus"><i class="bi bi-trash"></i> Hapus</button>
+        <button type="button" class="btn btn-outline-danger" id="btnPdTolak"><i class="bi bi-x-circle"></i> Tolak</button>
+        <button type="button" class="btn btn-success" id="btnPdSetujui"><i class="bi bi-check-circle"></i> Setujui</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script type="text/plain" id="kodeAdmin">
 const db = firebase.firestore();
 const auth = firebase.auth();
@@ -4046,7 +4160,7 @@ function navigateTo(key) {
     if (key === 'guruAktif' || key === 'guruTidakAktif') loadFiltered(key);
     if (key === 'ceklisBerkas') loadCeklisBerkas();
     if (key === 'ceklisManual') loadCeklisManual();
-    if (key === 'uploadBerkas') loadCeklisBerkas();
+    if (key === 'uploadBerkas') muatPilihanGuruBerkas();
     if (key === 'cetakCardId') { loadCardIdData(); muatOrientasiKartu(); }
     if (key === 'kelengkapanData') loadKelengkapanData();
   };
@@ -5682,6 +5796,8 @@ document.getElementById('btnSimpanModal').addEventListener('click', () => {
       .then(() => {
         Notif.toastSuccess('Data Diperbarui', 'Data guru berhasil diperbarui');
         modalGuru.hide();
+        const i = allGuruData.findIndex(g => g.id === editingId);
+        if (i > -1) allGuruData[i] = { ...allGuruData[i], ...data };
         editingId = null;
         loadAll();
         loadCeklisBerkas();
@@ -6428,7 +6544,12 @@ window.hapusGuru = async function(id) {
 window.editGuru = function(id) {
   if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat mengubah data guru.'); return; }
   editingId = id;
-  db.collection(GURU_COLLECTION).doc(id).get().then(doc => {
+  // Pakai data yang sudah dimuat agar modal langsung muncul; ambil dari server hanya jika belum ada
+  const cache = allGuruData.find(g => g.id === id);
+  const sumber = cache
+    ? Promise.resolve({ exists: true, data: () => cache })
+    : db.collection(GURU_COLLECTION).doc(id).get();
+  sumber.then(doc => {
     if (!doc.exists) {
       Notif.error('Data Tidak Ditemukan', 'Data guru tidak ditemukan');
       return;
@@ -6497,7 +6618,7 @@ window.editGuru = function(id) {
     }
 
     if (Array.isArray(d.dokumenNonaktif)) {
-      dokumenNonaktifList = d.dokumenNonaktif;
+      dokumenNonaktifList = [...d.dokumenNonaktif];
     } else {
       dokumenNonaktifList = [];
     }
@@ -7417,15 +7538,16 @@ function renderCeklisBerkas(guruList, berkasMap) {
   }).join('');
 }
 
-window.uploadBerkasUntuk = function(guruId) {
+window.uploadBerkasUntuk = async function(guruId) {
   navigateTo('uploadBerkas');
-  setTimeout(() => {
-    const select = document.getElementById('uploadBerkasGuruSelect');
-    if (select) {
-      select.value = guruId;
-      document.getElementById('btnLoadBerkasGuru').click();
-    }
-  }, 300);
+  const select = document.getElementById('uploadBerkasGuruSelect');
+  if (!select || _memuatBerkasGuru) return;
+  // Pakai daftar yang sudah ada; tunggu server hanya jika guru belum ada di pilihan
+  const ada = () => Array.from(select.options).some(o => o.value === guruId);
+  if (!ada()) await muatPilihanGuruBerkas();
+  if (!ada()) return;
+  select.value = guruId;
+  document.getElementById('btnLoadBerkasGuru').click();
 };
 
 
@@ -8486,6 +8608,22 @@ document.getElementById('btnResetCeklisManual')?.addEventListener('click', () =>
 document.getElementById('btnRefreshCeklisManual')?.addEventListener('click', () => loadCeklisManual(true));
 
 // ================== UPLOAD BERKAS ==================
+// Isi pilihan guru tanpa mengunduh seluruh koleksi berkas
+let _memuatBerkasGuru = false;
+let _pilihanGuruPromise = null;
+function muatPilihanGuruBerkas() {
+  // Tampilkan segera dari data yang sudah dimuat; server dipakai untuk menyegarkan di belakang
+  const siap = allGuruData.length ? allGuruData : window._ceklisGuruList;
+  if (siap.length) populateUploadBerkasSelect([...siap]);
+  if (!_pilihanGuruPromise) {
+    _pilihanGuruPromise = db.collection(GURU_COLLECTION).orderBy('namaPtk', 'asc').get()
+      .then(snapshot => populateUploadBerkasSelect(snapshot.docs.map(d => ({ id: d.id, ...d.data() }))))
+      .catch(err => Notif.toastError('Gagal Memuat Daftar Guru', err.message))
+      .finally(() => { _pilihanGuruPromise = null; });
+  }
+  return _pilihanGuruPromise;
+}
+
 function populateUploadBerkasSelect(data) {
   const select = document.getElementById('uploadBerkasGuruSelect');
   if (!select) return;
@@ -8501,31 +8639,33 @@ function populateUploadBerkasSelect(data) {
 }
 
 document.getElementById('btnLoadBerkasGuru')?.addEventListener('click', async function() {
-  const guruId = document.getElementById('uploadBerkasGuruSelect').value;
+  const select = document.getElementById('uploadBerkasGuruSelect');
+  const guruId = select.value;
   if (!guruId) {
     Notif.warning('Pilih Guru', 'Silakan pilih guru terlebih dahulu');
     return;
   }
+  if (_memuatBerkasGuru) return;
+  _memuatBerkasGuru = true;
+  select.disabled = true;
+  const namaGuru = select.options[select.selectedIndex].textContent.trim();
+  const container = document.getElementById('uploadBerkasContainer');
+
+  // Sembunyikan form selama memuat agar tidak bisa disimpan dalam keadaan setengah terisi
+  container.classList.add('d-none');
+  currentBerkasGuruId = null;
 
   try {
-    const doc = await db.collection(GURU_COLLECTION).doc(guruId).get();
-    if (!doc.exists) {
-      Notif.error('Data Tidak Ditemukan', 'Data guru tidak ditemukan');
-      return;
-    }
-    const g = doc.data();
-    currentBerkasGuruId = guruId;
-    berkasTempData = {};
+    const berkasSnapshot = await db.collection(BERKAS_COLLECTION)
+      .where('guruId', '==', guruId).get();
 
+    berkasTempData = {};
     BERKAS_FIELDS.forEach(f => {
-      const container = document.getElementById('previewBerkas' + capitalize(f));
-      if (container) container.innerHTML = '';
+      const preview = document.getElementById('previewBerkas' + capitalize(f));
+      if (preview) preview.innerHTML = '';
       const input = document.getElementById('inputBerkas' + capitalize(f));
       if (input) input.value = '';
     });
-
-    const berkasSnapshot = await db.collection(BERKAS_COLLECTION)
-      .where('guruId', '==', guruId).get();
 
     berkasSnapshot.forEach(doc => {
       const data = doc.data();
@@ -8535,10 +8675,14 @@ document.getElementById('btnLoadBerkasGuru')?.addEventListener('click', async fu
       }
     });
 
-    document.getElementById('uploadBerkasContainer').classList.remove('d-none');
-    Notif.toastInfo('Berkas Dimuat', `Berkas untuk ${g.namaPtk || 'guru'} berhasil dimuat`);
+    currentBerkasGuruId = guruId;
+    container.classList.remove('d-none');
+    Notif.toastInfo('Berkas Dimuat', `Berkas untuk ${namaGuru} berhasil dimuat`);
   } catch (err) {
     Notif.error('Gagal Memuat', err.message);
+  } finally {
+    _memuatBerkasGuru = false;
+    select.disabled = false;
   }
 });
 
@@ -9195,7 +9339,10 @@ let _pdUnsub = null;     // listener badge jumlah Menunggu
 const PD_FIELD_DATA = [
   'namaPtk', 'nik', 'nuptk', 'jenisKelamin', 'tanggalLahir', 'tempatLahir', 'noHp', 'email',
   'alamat', 'desa', 'kecamatan', 'kabKota', 'provinsi',
-  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan'
+  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan',
+  'npk', 'statusMenikah', 'jumlahAnak', 'statusKeaktifan', 'tugasUtama',
+  'namaSd', 'thnLulusSd', 'namaSmp', 'thnLulusSmp', 'namaSma', 'thnLulusSma', 'namaPt', 'thnLulusPt',
+  'gelar', 'thnLulusPendidikan'
 ];
 const PD_LABEL = {
   namaPtk: 'Nama Lengkap', nik: 'NIK', nuptk: 'NUPTK', jenisKelamin: 'Jenis Kelamin',
@@ -9203,7 +9350,11 @@ const PD_LABEL = {
   alamat: 'Alamat', desa: 'Desa/Kelurahan', kecamatan: 'Kecamatan', kabKota: 'Kab/Kota',
   provinsi: 'Provinsi', statusKepegawaian: 'Status Kepegawaian', tmtPengangkatan: 'TMT Pengangkatan',
   pendidikanTerakhir: 'Pendidikan Terakhir', jurusanPendidikan: 'Jurusan',
-  namaPendidikan: 'Perguruan Tinggi/Sekolah'
+  namaPendidikan: 'Perguruan Tinggi/Sekolah',
+  npk: 'NPK', statusMenikah: 'Status Menikah', jumlahAnak: 'Jumlah Anak', statusKeaktifan: 'Status Keaktifan',
+  tugasUtama: 'Tugas Utama', namaSd: 'Nama SD/MI', thnLulusSd: 'Tahun Lulus SD', namaSmp: 'Nama MTs/SMP',
+  thnLulusSmp: 'Tahun Lulus SMP', namaSma: 'Nama MA/SMA', thnLulusSma: 'Tahun Lulus SMA',
+  namaPt: "Nama PT/Ma'had Aly", thnLulusPt: 'Tahun Lulus PT', gelar: 'Gelar', thnLulusPendidikan: 'Tahun Lulus Pendidikan'
 };
 
 function _pdStatusBadge(s) {
@@ -9394,7 +9545,7 @@ async function _pdPilihPembaruan(x, guruLama) {
       <td class="fw-semibold">${_cmEsc(PD_LABEL[k])}</td>
       <td>${_cmEsc(lama || '-')}</td>
       <td>${_cmEsc(baru || '-')}</td>
-      <td class="text-center"><input type="checkbox" class="form-check-input" data-pd-field="${k}" ${beda ? 'checked' : ''} ${kosong ? 'disabled' : ''} /></td>
+      <td class="text-center"><input type="checkbox" class="form-check-input" data-pd-field="${k}" ${beda && k !== 'statusKeaktifan' ? 'checked' : ''} ${kosong ? 'disabled' : ''} /></td>
     </tr>`;
   }).join('');
 
@@ -9407,7 +9558,7 @@ async function _pdPilihPembaruan(x, guruLama) {
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body">
-          <p class="small text-muted">Guru <strong>${_cmEsc(guruLama.namaPtk || '-')}</strong> sudah terdaftar dengan NIK ${_cmEsc(nik)}. Centang data yang ingin diperbarui dari pendaftaran ini. Data yang tidak dicentang, serta status keaktifannya, tidak berubah.</p>
+          <p class="small text-muted">Guru <strong>${_cmEsc(guruLama.namaPtk || '-')}</strong> sudah terdaftar dengan NIK ${_cmEsc(nik)}. Centang data yang ingin diperbarui dari pendaftaran ini. Data yang tidak dicentang tidak berubah. Status Keaktifan tidak dicentang otomatis.</p>
           <div class="table-responsive">
             <table class="table table-sm align-middle">
               <thead><tr><th>Data</th><th>Data lama</th><th>Data baru</th><th class="text-center">Perbarui</th></tr></thead>
@@ -9699,6 +9850,7 @@ async function _pdPindahBerkasSisa(x) {
     });
     if (Object.keys(updateGuru).length) batch.update(guruRef, updateGuru);
     await batch.commit();
+    loadAll();
 
     Notif.toastSuccess('Berkas Dipindahkan', `${sisa.length} berkas sudah masuk ke data guru.`);
     await muatPendaftaran();
@@ -10147,7 +10299,10 @@ const DF_BERKAS = [
 const DF_FIELD = [
   'namaPtk', 'nik', 'nuptk', 'jenisKelamin', 'tanggalLahir', 'tempatLahir', 'noHp', 'email',
   'alamat', 'desa', 'kecamatan', 'kabKota', 'provinsi',
-  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan'
+  'statusKepegawaian', 'tmtPengangkatan', 'pendidikanTerakhir', 'jurusanPendidikan', 'namaPendidikan',
+  'npk', 'statusMenikah', 'jumlahAnak', 'statusKeaktifan', 'tugasUtama',
+  'namaSd', 'thnLulusSd', 'namaSmp', 'thnLulusSmp', 'namaSma', 'thnLulusSma', 'namaPt', 'thnLulusPt',
+  'gelar', 'thnLulusPendidikan'
 ];
 
 const DF_FOTO_KEY = 'fotoGuru';
@@ -10560,6 +10715,7 @@ dfEl('formPendaftaran').addEventListener('submit', async e => {
   try {
     const data = {};
     DF_FIELD.forEach(f => { data[f] = dfVal(f); });
+    if (data.statusMenikah === 'Belum Menikah') data.jumlahAnak = '';
 
     const ref = dfDb.collection(DF_COL).doc();
     const batch = dfDb.batch();
@@ -10729,42 +10885,5 @@ dfMuatStatusBerkas().then(dfRenderBerkas);
     document.body.appendChild(s);
   })();
 </script>
-<div class="modal fade" id="modalPesanWaGuru" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title"><i class="bi bi-whatsapp me-2 text-success"></i>Pesan WA: <span id="pwgNama"></span></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body">
-        <input type="hidden" id="pwgGuruId" />
-        <label class="form-label">Isi pesan untuk guru ini</label>
-        <textarea class="form-control" id="pwgTeks" rows="9"></textarea>
-        <div class="form-text">Placeholder: <code>{nama}</code>, <code>{berkas_kurang}</code>, <code>{jumlah_kurang}</code>, <code>{link_formulir}</code>. Link formulir disisipkan otomatis saat dikirim.</div>
-        <div class="small text-muted mt-2" id="pwgInfo"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary me-auto" id="btnPwgReset"><i class="bi bi-arrow-counterclockwise me-1"></i>Pakai Default Global</button>
-        <button type="button" class="btn btn-primary" id="btnPwgSimpan"><i class="bi bi-save me-1"></i>Simpan</button>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="modal fade" id="modalDetailPendaftaran" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title"><i class="bi bi-person-lines-fill me-2"></i>Detail Pendaftaran: <span id="pdNama"></span></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-      </div>
-      <div class="modal-body" id="pdBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-danger me-auto" id="btnPdHapus"><i class="bi bi-trash"></i> Hapus</button>
-        <button type="button" class="btn btn-outline-danger" id="btnPdTolak"><i class="bi bi-x-circle"></i> Tolak</button>
-        <button type="button" class="btn btn-success" id="btnPdSetujui"><i class="bi bi-check-circle"></i> Setujui</button>
-      </div>
-    </div>
-  </div>
-</div>
 </body>
 </html>
