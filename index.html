@@ -3315,7 +3315,7 @@
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title"><i class="bi bi-person-plus me-2"></i>Input Data Guru</h5>
+        <h5 class="modal-title d-flex align-items-center flex-wrap gap-2"><span><i class="bi bi-person-plus me-2"></i>Input Data Guru</span><span id="badgeNamaGuru" class="badge text-bg-primary fw-normal text-truncate" style="display:none;max-width:320px;font-size:0.85rem;"><i class="bi bi-person-badge me-1"></i><span id="badgeNamaGuruTeks"></span></span></h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
@@ -3354,6 +3354,7 @@
                   <label class="form-label">NPS <small class="text-muted" style="text-transform:none;font-weight:400;">(otomatis)</small></label>
                   <input type="text" class="form-control" id="nps" placeholder="Otomatis terisi" readonly title="NPS terisi otomatis dari Tgl Lahir, TMT, dan Jenis Kelamin" />
                 </div>
+                <div class="col-md-4"><label class="form-label">NPWP</label><input type="text" class="form-control" id="npwp" placeholder="00.000.000.0-000.000" inputmode="numeric" maxlength="20" autocomplete="off" /><div class="invalid-feedback" id="npwpFeedback"></div><div class="form-text angka16-counter" id="npwpCounter">15 digit</div></div>
                 <div class="col-md-3"><label class="form-label">Status Keaktifan</label>
                   <select class="form-select" id="statusKeaktifan">
                     <option value="">-- Pilih --</option>
@@ -3476,6 +3477,18 @@
                 <div class="col-md-4"><label class="form-label">Nama Pendidikan Terakhir</label><input type="text" class="form-control" id="namaPendidikan" /></div>
                 <div class="col-md-4"><label class="form-label">Alamat Pendidikan</label><input type="text" class="form-control" id="alamatPendidikan" /></div>
                 <div class="col-md-4"><label class="form-label">Tahun Lulus Pendidikan</label><input type="text" class="form-control" id="thnLulusPendidikan" /></div>
+                <div class="col-12" id="wrapperS2" style="display:none;">
+                  <div class="border rounded-3 p-3">
+                    <div class="fw-semibold mb-2"><i class="bi bi-mortarboard me-1"></i>Data S2/S3 <small class="text-muted fw-normal">(muncul jika Pendidikan Terakhir S2 atau S3)</small></div>
+                    <div class="row g-3">
+                      <div class="col-md-4"><label class="form-label">Nama PT S2/S3</label><input type="text" class="form-control" id="namaPtS2" /></div>
+                      <div class="col-md-4"><label class="form-label">Alamat PT S2/S3</label><input type="text" class="form-control" id="alamatPtS2" /></div>
+                      <div class="col-md-4"><label class="form-label">Jurusan S2/S3</label><input type="text" class="form-control" id="jurusanS2" /></div>
+                      <div class="col-md-4"><label class="form-label">Gelar S2/S3</label><input type="text" class="form-control" id="gelarS2" placeholder="M.Pd." /></div>
+                      <div class="col-md-4"><label class="form-label">Tahun Lulus S2/S3</label><input type="text" class="form-control" id="thnLulusS2" /></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -4505,8 +4518,19 @@ document.querySelectorAll('#guruTabs .nav-link').forEach(tab => {
   });
 });
 
+// Badge nama guru di header modal (hanya tampil saat mengedit)
+function setBadgeNamaGuru(nama) {
+  const badge = document.getElementById('badgeNamaGuru');
+  const teks = document.getElementById('badgeNamaGuruTeks');
+  if (!badge || !teks) return;
+  const nilai = String(nama || '').trim();
+  teks.textContent = nilai || '-';
+  badge.style.display = nilai ? '' : 'none';
+}
+
 document.getElementById('modalGuru').addEventListener('hidden.bs.modal', function() {
   editingId = null;
+  setBadgeNamaGuru('');
 });
 
 // ================== FOTO GURU ==================
@@ -5647,7 +5671,8 @@ function showUpdateResultModal(result) {
 function collectFormData() {
   const get = (id) => document.getElementById(id)?.value || '';
   return {
-    namaPtk: get('namaPtk'), nik: get('nik'), nuptk: get('nuptk'), npk: get('npk'), nps: get('nps'),
+    namaPtk: get('namaPtk'), nik: get('nik'), nuptk: get('nuptk'), npk: get('npk'), nps: get('nps'), npwp: get('npwp'),
+    ...ambilDataS2(),
     tmtPengangkatan: get('tmtPengangkatan'), noSkTmt: get('noSkTmt'), statusKeaktifan: get('statusKeaktifan'),
     alasanNonaktif: get('alasanNonaktif'), tglNonaktif: get('tglNonaktif'), noSuratNonaktif: get('noSuratNonaktif'),
     statusKepegawaian: get('statusKepegawaian'), masaKerja: get('masaKerja'), alamat: get('alamat'),
@@ -5737,9 +5762,114 @@ function validasiNikNuptk() {
   return false;
 }
 
-document.getElementById('btnSimpanModal').addEventListener('click', () => {
+// ===== Data S2/S3: hanya tampil dan disimpan jika Pendidikan Terakhir S2 atau S3 =====
+const S2_FIELDS = ['namaPtS2', 'alamatPtS2', 'jurusanS2', 'gelarS2', 'thnLulusS2'];
+
+function jenjangS2Aktif(jenjang) {
+  return ['S2', 'S3'].includes(jenjang || '');
+}
+
+function toggleS2(bersihkan = false) {
+  const wrapper = document.getElementById('wrapperS2');
+  if (!wrapper) return;
+  const aktif = jenjangS2Aktif(document.getElementById('pendidikanTerakhir')?.value);
+  wrapper.style.display = aktif ? '' : 'none';
+  if (!aktif && bersihkan) {
+    S2_FIELDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.value = ''; el.classList.remove('empty-field'); }
+    });
+  }
+}
+
+function ambilDataS2() {
+  const aktif = jenjangS2Aktif(document.getElementById('pendidikanTerakhir')?.value);
+  const ambil = id => aktif ? (document.getElementById(id)?.value || '') : '';
+  return {
+    namaPtS2: ambil('namaPtS2'), alamatPtS2: ambil('alamatPtS2'), jurusanS2: ambil('jurusanS2'),
+    gelarS2: ambil('gelarS2'), thnLulusS2: ambil('thnLulusS2')
+  };
+}
+
+// Kolom yang berlaku untuk guru tertentu (dipakai monitoring dan Data Saya)
+function kolomBerlakuGuru(g, key) {
+  if (S2_FIELDS.includes(key)) return jenjangS2Aktif(g.pendidikanTerakhir);
+  if (key === 'gelar') return _kdKosong(g.pendidikanTerakhir) || ['S1', 'S2', 'S3'].includes(g.pendidikanTerakhir);
+  return true;
+}
+
+document.getElementById('pendidikanTerakhir')?.addEventListener('change', () => toggleS2(true));
+document.getElementById('modalGuru').addEventListener('shown.bs.modal', () => toggleS2(false));
+
+// ===== NPWP: 15 digit angka, format 00.000.000.0-000.000 (boleh kosong) =====
+const NPWP_POLA = /^\d{2}\.\d{3}\.\d{3}\.\d-\d{3}\.\d{3}$/;
+
+// Ambil angka saja lalu beri titik dan strip sesuai posisi (maksimal 15 digit)
+function formatNpwp(raw) {
+  const d = String(raw || '').replace(/\D/g, '').slice(0, 15);
+  let out = d.slice(0, 2);
+  if (d.length > 2) out += '.' + d.slice(2, 5);
+  if (d.length > 5) out += '.' + d.slice(5, 8);
+  if (d.length > 8) out += '.' + d.slice(8, 9);
+  if (d.length > 9) out += '-' + d.slice(9, 12);
+  if (d.length > 12) out += '.' + d.slice(12, 15);
+  return out;
+}
+
+function cekNpwp(tampilkanError = true) {
+  const el = document.getElementById('npwp');
+  if (!el) return true;
+  const v = el.value.trim();
+  const jumlah = v.replace(/\D/g, '').length;
+  const ok = v === '' || (jumlah === 15 && NPWP_POLA.test(v));
+  const fb = document.getElementById('npwpFeedback');
+  const cnt = document.getElementById('npwpCounter');
+  if (cnt) {
+    cnt.textContent = v === '' ? '15 digit' : `${jumlah}/15 digit`;
+    cnt.className = 'form-text angka16-counter ' + (v === '' ? '' : (ok ? 'text-success' : 'text-danger'));
+  }
+  const tampil = !ok && tampilkanError;
+  el.classList.toggle('is-invalid', tampil);
+  if (fb) fb.textContent = tampil
+    ? `NPWP harus 15 digit angka dengan format 00.000.000.0-000.000 (saat ini ${jumlah} digit).`
+    : '';
+  return ok;
+}
+
+function validasiNpwp() {
+  const el = document.getElementById('npwp');
+  if (el && el.value.trim() !== '') {
+    const angka = el.value.replace(/\D/g, '');
+    if (angka.length === 15) el.value = formatNpwp(angka);   // rapikan titik dan strip
+  }
+  if (cekNpwp(true)) return true;
+  const tabIdentitas = document.getElementById('tabIdentitas');
+  if (tabIdentitas) new bootstrap.Tab(tabIdentitas).show();
+  document.getElementById('npwp')?.focus();
+  Notif.warning('Format Tidak Valid', 'NPWP harus berisi tepat 15 digit angka dengan format 00.000.000.0-000.000.');
+  return false;
+}
+
+const elNpwp = document.getElementById('npwp');
+if (elNpwp) {
+  elNpwp.addEventListener('input', () => {
+    elNpwp.value = formatNpwp(elNpwp.value);
+    cekNpwp(elNpwp.classList.contains('is-invalid'));
+  });
+  elNpwp.addEventListener('blur', () => cekNpwp(true));
+}
+document.getElementById('modalGuru').addEventListener('hidden.bs.modal', () => {
+  if (!elNpwp) return;
+  elNpwp.classList.remove('is-invalid');
+  const fb = document.getElementById('npwpFeedback'); if (fb) fb.textContent = '';
+  const cnt = document.getElementById('npwpCounter');
+  if (cnt) { cnt.textContent = '15 digit'; cnt.className = 'form-text angka16-counter'; }
+});
+
+document.getElementById('btnSimpanModal').addEventListener('click', async () => {
   if (!_isAdmin) { _denyAdmin('Hanya Admin yang dapat menyimpan data guru.'); return; }
   if (!validasiNikNuptk()) return;
+  if (!validasiNpwp()) return;
   const data = collectFormData();
   if (!data.namaPtk) { 
     Notif.warning('Field Wajib', 'Nama PTK wajib diisi');
@@ -5771,6 +5901,35 @@ document.getElementById('btnSimpanModal').addEventListener('click', () => {
       );
       const tabIdentitas = document.getElementById('tabIdentitas');
       if (tabIdentitas) new bootstrap.Tab(tabIdentitas).show();
+      return;
+    }
+  }
+
+  // Tolak data bila NIK sudah dipakai guru lain (dicek langsung ke Firestore, bukan dari cache)
+  const nikBaru = String(data.nik || '').trim();
+  if (nikBaru) {
+    const idSedangDiedit = editingId;
+    const btnSimpan = document.getElementById('btnSimpanModal');
+    btnSimpan.disabled = true;
+    let guruNikSama = null;
+    try {
+      const snap = await db.collection(GURU_COLLECTION).where('nik', '==', nikBaru).get();
+      guruNikSama = snap.docs.find(d => d.id !== idSedangDiedit) || null;
+    } catch (err) {
+      btnSimpan.disabled = false;
+      Notif.error('Gagal Memeriksa NIK', err.message);
+      return;
+    }
+    btnSimpan.disabled = false;
+    if (guruNikSama) {
+      const namaLama = guruNikSama.data().namaPtk || '-';
+      const tabIdentitas = document.getElementById('tabIdentitas');
+      if (tabIdentitas) new bootstrap.Tab(tabIdentitas).show();
+      const elNik = document.getElementById('nik');
+      const fbNik = document.getElementById('nikFeedback');
+      if (elNik) { elNik.classList.add('is-invalid'); elNik.focus(); }
+      if (fbNik) fbNik.textContent = `NIK ini sudah terdaftar atas nama ${namaLama}.`;
+      Notif.warning('NIK Sudah Terdaftar', `NIK ${nikBaru} sudah tercatat atas nama ${namaLama}. Data guru dengan NIK yang sama tidak dapat disimpan.`);
       return;
     }
   }
@@ -6629,6 +6788,13 @@ window.editGuru = function(id) {
     toggleJumlahAnak();
     updateNPS();
 
+    setBadgeNamaGuru(d.namaPtk);
+    const npwpEl = document.getElementById('npwp');
+    if (npwpEl) { npwpEl.value = formatNpwp(d.npwp || ''); cekNpwp(false); }
+    ['namaPtS2', 'alamatPtS2', 'jurusanS2', 'gelarS2', 'thnLulusS2'].forEach(k => {
+      const el = document.getElementById(k); if (el) el.value = d[k] || '';
+    });
+    toggleS2(false);
     modalGuru.show();
     setTimeout(markEmptyFields, 100);
   });
@@ -6827,6 +6993,11 @@ ${settings.logo ? '<div class="watermark"><img src="' + settings.logo + '" /></d
     <div class="info-item"><span class="label">Nama Pendidikan</span><span class="value">${v(g.namaPendidikan)}</span></div>
     <div class="info-item"><span class="label">Alamat Pendidikan</span><span class="value">${v(g.alamatPendidikan)}</span></div>
     <div class="info-item"><span class="label">Tahun Lulus</span><span class="value">${v(g.thnLulusPendidikan)}</span></div>
+    ${jenjangS2Aktif(g.pendidikanTerakhir) ? `<div class="info-item"><span class="label">Nama PT S2/S3</span><span class="value">${v(g.namaPtS2)}</span></div>
+    <div class="info-item"><span class="label">Alamat PT S2/S3</span><span class="value">${v(g.alamatPtS2)}</span></div>
+    <div class="info-item"><span class="label">Jurusan S2/S3</span><span class="value">${v(g.jurusanS2)}</span></div>
+    <div class="info-item"><span class="label">Gelar S2/S3</span><span class="value">${v(g.gelarS2)}</span></div>
+    <div class="info-item"><span class="label">Tahun Lulus S2/S3</span><span class="value">${v(g.thnLulusS2)}</span></div>` : ''}
   </div>
 
   <div class="section-title">SK & Pengangkatan</div>
@@ -8132,6 +8303,11 @@ const KD_FIELDS = [
   { key: 'gelar', label: 'Gelar', group: 'Pendidikan' },
   { key: 'namaPendidikan', label: 'Nama Pendidikan', group: 'Pendidikan' },
   { key: 'thnLulusPendidikan', label: 'Tahun Lulus Pendidikan', group: 'Pendidikan' },
+  { key: 'namaPtS2', label: 'Nama PT S2/S3', group: 'Pendidikan' },
+  { key: 'alamatPtS2', label: 'Alamat PT S2/S3', group: 'Pendidikan' },
+  { key: 'jurusanS2', label: 'Jurusan S2/S3', group: 'Pendidikan' },
+  { key: 'gelarS2', label: 'Gelar S2/S3', group: 'Pendidikan' },
+  { key: 'thnLulusS2', label: 'Tahun Lulus S2/S3', group: 'Pendidikan' },
   { key: 'noHp', label: 'No. HP', group: 'Kontak' },
   { key: 'email', label: 'Email', group: 'Kontak' }
 ];
@@ -8169,9 +8345,10 @@ function renderKelengkapanData() {
   const data = _kdDataTerfilter();
   const total = data.length;
   const baris = KD_FIELDS.map(f => {
-    const kosong = data.filter(g => _kdKosong(g[f.key])).length;
-    const terisi = total - kosong;
-    const pct = total ? Math.round(terisi / total * 100) : 0;
+    const berlaku = data.filter(g => kolomBerlakuGuru(g, f.key));
+    const kosong = berlaku.filter(g => _kdKosong(g[f.key])).length;
+    const terisi = berlaku.length - kosong;
+    const pct = berlaku.length ? Math.round(terisi / berlaku.length * 100) : 0;
     return { ...f, terisi, kosong, pct };
   }).sort((a, b) => b.kosong - a.kosong);
 
@@ -8270,6 +8447,7 @@ async function _gsBangun(list) {
     const data = {}, terisi = [], kosong = [];
     KD_FIELDS.forEach(f => {
       if (f.key === 'jumlahAnak' && belumMenikah) return;   // tidak berlaku
+      if (!kolomBerlakuGuru(g, f.key)) return;              // tidak berlaku (mis. S2 untuk guru non-S2)
       if (_kdKosong(g[f.key])) { kosong.push(f.key); return; }
       terisi.push(f.key);
       if (GS_SENSITIF.includes(f.key)) return;
