@@ -1891,10 +1891,32 @@
   #daftarRoot .df-berkas.opsional:not(.ada) { background: #f1f5f9; border-color: #cbd5e1; }
   #daftarRoot .df-berkas.opsional:not(.ada) .form-label { color: #64748b; }
   #daftarRoot .df-berkas.kurang { border-color: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .12); }
-  #daftarRoot .df-tabs { display: flex; gap: .4rem; background: #eef2f7; padding: .35rem; border-radius: 14px; }
-  #daftarRoot .df-tab { flex: 1; border: 0; background: transparent; padding: .6rem .9rem; border-radius: 10px; font-weight: 600; color: #64748b; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
-  #daftarRoot .df-tab:hover { color: #0f172a; }
-  #daftarRoot .df-tab.active { background: #ffffff; color: #0a1e3c; box-shadow: 0 2px 8px rgba(15, 23, 42, .1); }
+  /* Tab jenis formulir: kartu bergaya segmented control, ikon + dua baris teks */
+  #daftarRoot .df-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; padding: .45rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; box-shadow: 0 8px 26px rgba(15, 23, 42, .06); }
+  #daftarRoot .df-tab { position: relative; display: flex; align-items: center; gap: .65rem; min-width: 0; border: 1px solid transparent; background: transparent; padding: .65rem .8rem; border-radius: 15px; text-align: left; color: #64748b; cursor: pointer; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+  #daftarRoot .df-tab-ikon { flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: #eef2f7; color: #475569; transition: background-color .25s ease, color .25s ease, transform .25s ease; }
+  #daftarRoot .df-tab-teks { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+  #daftarRoot .df-tab-sub { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; opacity: .7; }
+  #daftarRoot .df-tab-judul { font-size: .92rem; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .25s ease; }
+  #daftarRoot .df-tab:hover { background: #f5f9ff; border-color: #dbeafe; transform: translateY(-1px); }
+  #daftarRoot .df-tab:hover .df-tab-ikon { background: #dbeafe; color: #1d4ed8; }
+  #daftarRoot .df-tab:focus-visible { outline: 0; box-shadow: 0 0 0 4px rgba(59, 130, 246, .28); }
+  #daftarRoot .df-tab:active { transform: translateY(0); }
+  #daftarRoot .df-tab.active { color: #ffffff; background: linear-gradient(135deg, #0b1f44 0%, #1e4fa3 60%, #2563eb 100%); box-shadow: 0 10px 22px rgba(30, 79, 163, .34); border-color: transparent; transform: none; }
+  #daftarRoot .df-tab.active .df-tab-ikon { background: rgba(255, 255, 255, .18); color: #ffffff; }
+  #daftarRoot .df-tab.active .df-tab-judul { color: #ffffff; }
+  #daftarRoot .df-tab.active .df-tab-sub { opacity: .8; }
+  #daftarRoot .df-tab.active::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: #1e4fa3; border-radius: 3px; transform: translateX(-50%) rotate(45deg); z-index: -1; }
+  #daftarRoot .df-tabs { position: relative; z-index: 0; }
+  @media (max-width: 820px) {
+    #daftarRoot .df-tabs { grid-template-columns: repeat(2, 1fr); }
+    #daftarRoot .df-tab.active::after { display: none; }
+  }
+  @media (max-width: 400px) {
+    #daftarRoot .df-tab { padding: .55rem .6rem; gap: .5rem; }
+    #daftarRoot .df-tab-ikon { width: 32px; height: 32px; font-size: 1rem; border-radius: 10px; }
+    #daftarRoot .df-tab-judul { font-size: .82rem; }
+  }
   #daftarRoot .df-pilih { display: flex; gap: .5rem; flex-wrap: wrap; }
   #daftarRoot .df-btn-pilih { border-radius: 10px; font-weight: 600; padding: .45rem .8rem; cursor: pointer; }
   #daftarRoot .df-thumb { max-height: 96px; max-width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, .06); }
@@ -1966,10 +1988,11 @@
         <div class="df-progress-bar"><div id="df-progressFill"></div></div>
       </section>
 
-      <div class="df-tabs mt-4" role="tablist">
-        <button type="button" class="df-tab" data-df-jenis="tambah" role="tab" aria-selected="false"><i class="bi bi-person-plus me-1"></i>Formulir Tambah Data</button>
-        <button type="button" class="df-tab" data-df-jenis="update" role="tab" aria-selected="false"><i class="bi bi-arrow-repeat me-1"></i>Formulir Update Data</button>
-        <button type="button" class="df-tab" data-df-jenis="cek" role="tab" aria-selected="false"><i class="bi bi-person-vcard me-1"></i>Cek Data Saya</button>
+      <div class="df-tabs mt-4" role="tablist" aria-label="Pilih jenis formulir">
+        <button type="button" class="df-tab" data-df-jenis="tambah" role="tab" aria-selected="false" aria-label="Formulir Tambah Data" title="Formulir Tambah Data"><span class="df-tab-ikon"><i class="bi bi-person-plus"></i></span><span class="df-tab-teks"><span class="df-tab-sub">Formulir</span><span class="df-tab-judul">Tambah Data</span></span></button>
+        <button type="button" class="df-tab" data-df-jenis="update" role="tab" aria-selected="false" aria-label="Formulir Update Data" title="Formulir Update Data"><span class="df-tab-ikon"><i class="bi bi-arrow-repeat"></i></span><span class="df-tab-teks"><span class="df-tab-sub">Formulir</span><span class="df-tab-judul">Update Data</span></span></button>
+        <button type="button" class="df-tab" data-df-jenis="cek" role="tab" aria-selected="false" aria-label="Cek Data Saya" title="Cek Data Saya"><span class="df-tab-ikon"><i class="bi bi-person-vcard"></i></span><span class="df-tab-teks"><span class="df-tab-sub">Data Guru</span><span class="df-tab-judul">Cek Data Saya</span></span></button>
+        <button type="button" class="df-tab" data-df-jenis="idcard" role="tab" aria-selected="false" aria-label="Cetak ID Card" title="Cetak ID Card"><span class="df-tab-ikon"><i class="bi bi-credit-card-2-front"></i></span><span class="df-tab-teks"><span class="df-tab-sub">Kartu Guru</span><span class="df-tab-judul">Cetak ID Card</span></span></button>
       </div>
       <div id="df-jenisInfo" class="alert alert-light border small mt-3 mb-0">Pilih jenis formulir di atas terlebih dahulu, lalu lengkapi data.</div>
 
@@ -1991,6 +2014,26 @@
           </div>
         </section>
         <div id="ds-hasil" class="d-none"></div>
+      </div>
+
+      <div id="idPanel" class="mt-4 d-none">
+        <section class="card ds-card" id="id-formCari">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold mb-1">Cetak ID Card</h2>
+            <p class="text-muted small mb-3">Masukkan NIK dan tanggal lahir Anda untuk melihat kartu identitas guru. Kartu hanya tersedia setelah data Anda tercatat.</p>
+            <div id="id-alert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <div class="mb-3">
+              <label class="form-label" for="id-nik">NIK</label>
+              <input class="form-control" id="id-nik" inputmode="numeric" maxlength="16" placeholder="16 digit angka" autocomplete="off" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="id-tgl">Tanggal lahir</label>
+              <input class="form-control" id="id-tgl" type="date" autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-primary w-100" id="id-btnCari"><i class="bi bi-search me-1"></i>Tampilkan Kartu</button>
+          </div>
+        </section>
+        <div id="id-hasil" class="d-none"></div>
       </div>
 
       <div id="df-areaForm" class="mt-4 d-none">
@@ -2143,36 +2186,6 @@
                   <label class="form-label" for="df-tmtPengangkatan">TMT Pengangkatan</label>
                   <input type="date" class="form-control" id="df-tmtPengangkatan" />
                 </div>
-                <div class="col-md-4">
-                  <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
-                  <select class="form-select" id="df-pendidikanTerakhir">
-                    <option value="">Pilih</option>
-                    <option value="SD/MI">SD/MI</option>
-                    <option value="SMP/MTs">SMP/MTs</option>
-                    <option value="SMA/MA">SMA/MA/SMK</option>
-                    <option value="D1">D1</option>
-                    <option value="D3">D3</option>
-                    <option value="S1">S1</option>
-                    <option value="S2">S2</option>
-                    <option value="S3">S3</option>
-                  </select>
-                </div>
-                <div class="col-md-4">
-                  <label class="form-label" for="df-jurusanPendidikan">Jurusan</label>
-                  <input class="form-control" id="df-jurusanPendidikan" maxlength="100" />
-                </div>
-                <div class="col-md-4">
-                  <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
-                  <input class="form-control" id="df-namaPendidikan" maxlength="120" />
-                </div>
-                <div class="col-md-4">
-                  <label class="form-label" for="df-gelar">Gelar</label>
-                  <input class="form-control" id="df-gelar" maxlength="40" />
-                </div>
-                <div class="col-md-4">
-                  <label class="form-label" for="df-thnLulusPendidikan">Tahun Lulus Pendidikan</label>
-                  <input class="form-control" id="df-thnLulusPendidikan" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
-                </div>
                 <div class="col-md-8">
                   <label class="form-label" for="df-namaSd">Nama SD/MI</label>
                   <input class="form-control" id="df-namaSd" maxlength="120" />
@@ -2204,6 +2217,36 @@
                 <div class="col-md-4">
                   <label class="form-label" for="df-thnLulusPt">Tahun Lulus PT</label>
                   <input class="form-control" id="df-thnLulusPt" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-pendidikanTerakhir">Pendidikan Terakhir</label>
+                  <select class="form-select" id="df-pendidikanTerakhir">
+                    <option value="">Pilih</option>
+                    <option value="SD/MI">SD/MI</option>
+                    <option value="SMP/MTs">SMP/MTs</option>
+                    <option value="SMA/MA">SMA/MA/SMK</option>
+                    <option value="D1">D1</option>
+                    <option value="D3">D3</option>
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                    <option value="S3">S3</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-jurusanPendidikan">Jurusan</label>
+                  <input class="form-control" id="df-jurusanPendidikan" maxlength="100" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-namaPendidikan">Nama Perguruan Tinggi/Sekolah</label>
+                  <input class="form-control" id="df-namaPendidikan" maxlength="120" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-gelar">Gelar</label>
+                  <input class="form-control" id="df-gelar" maxlength="40" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" for="df-thnLulusPendidikan">Tahun Lulus Pendidikan</label>
+                  <input class="form-control" id="df-thnLulusPendidikan" inputmode="numeric" maxlength="4" placeholder="Contoh: 2010" />
                 </div>
               </div>
             </div>
@@ -3377,6 +3420,7 @@
           <li class="nav-item"><button class="nav-link" id="tabAlamat" data-bs-toggle="tab" data-bs-target="#paneAlamat" type="button">Alamat & Domisili</button></li>
           <li class="nav-item"><button class="nav-link" id="tabPendidikan" data-bs-toggle="tab" data-bs-target="#panePendidikan" type="button">Pendidikan</button></li>
           <li class="nav-item"><button class="nav-link" id="tabSK" data-bs-toggle="tab" data-bs-target="#paneSK" type="button">SK & Pengangkatan</button></li>
+          <li class="nav-item"><button class="nav-link" id="tabCardId" data-bs-toggle="tab" data-bs-target="#paneCardId" type="button"><i class="bi bi-person-vcard me-1"></i>Cetak ID Card</button></li>
           <li class="nav-item"><button class="nav-link" id="tabTugas" data-bs-toggle="tab" data-bs-target="#paneTugas" type="button">Tugas & Lainnya</button></li>
         </ul>
 
@@ -3545,7 +3589,30 @@
               </div>
             </div>
 
-            <div class="tab-pane fade" id="paneSK" role="tabpanel">
+            <div class="tab-pane fade" id="paneCardId" role="tabpanel">
+                <div class="row g-3 align-items-start">
+                  <div class="col-lg-7">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-semibold small"><i class="bi bi-eye me-1"></i>Pratinjau ID Card</span>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" id="btnRefreshPratinjauCardId"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button>
+                    </div>
+                    <div class="rounded-3 border overflow-hidden" style="background:#f4efe3;">
+                      <iframe id="idCardPreviewFrame" title="Pratinjau ID Card" style="width:100%;height:240px;border:0;"></iframe>
+                    </div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="border rounded-3 p-3">
+                      <div class="small text-muted mb-2">Pratinjau memakai data yang sedang ada di form, termasuk perubahan yang belum disimpan. Foto dan orientasi kartu mengikuti pengaturan Cetak Card ID.</div>
+                      <div class="small mb-3"><span class="text-muted">Orientasi:</span> <span class="fw-semibold" id="idCardOrientasiInfo">-</span></div>
+                      <div class="small mb-3" id="idCardDiagInfo"></div>
+                      <button type="button" class="btn btn-primary w-100" id="btnCetakCardIdTab"><i class="bi bi-printer me-1"></i>Cetak ID Card</button>
+                      <div class="small text-muted mt-2">Popup harus diizinkan agar jendela cetak bisa terbuka.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="paneSK" role="tabpanel">
               <div class="row g-3">
                 <div class="col-md-6"><label class="form-label">TMT Pengangkatan</label><input type="date" class="form-control" id="tmtPengangkatan" /></div>
                 <div class="col-md-6"><label class="form-label">No. SK TMT</label><input type="text" class="form-control" id="noSkTmt" placeholder="Nomor SK" /></div>
@@ -3644,6 +3711,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-outline-primary" id="btnCetakIdModal" style="display:none;"><i class="bi bi-person-vcard me-1"></i>Cetak ID Card</button>
         <button type="button" class="btn btn-primary" id="btnSimpanModal"><i class="bi bi-check2-circle me-1"></i>Simpan Guru</button>
       </div>
     </div>
@@ -3709,6 +3777,201 @@ firebase.initializeApp(firebaseConfig);
     </div>
   </div>
 </div>
+<script>
+// ===== Kartu ID guru: dipakai di mode admin dan formulir publik (?daftar) =====
+function formatTanggalIndonesia(isoDate) {
+  if (!isoDate) return '-';
+  try {
+    const parts = String(isoDate).split('-');
+    if (parts.length !== 3) return isoDate;
+    const d = new Date(Date.UTC(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])));
+    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch (e) {
+    return isoDate;
+  }
+}
+
+const ID_CARD_CSS = `
+.idc { color: #fdfaf3; position: relative; width: 100%; aspect-ratio: 85.6 / 54; container-type: inline-size; overflow: hidden;
+  border-radius: 3.4cqw; color: #fff; font-family: Inter, Arial, Helvetica, sans-serif; text-align: left;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(227,194,122,.22) 0%, rgba(227,194,122,0) 45%),
+    linear-gradient(135deg, #0a1e3c 0%, #14365f 55%, #1d4f7f 100%);
+  box-shadow: 0 10px 28px rgba(10,30,60,.35); }
+.idc::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 100% 100%, rgba(255,255,255,.035) 0 1.2cqw, transparent 1.2cqw 3cqw); }
+.idc-stripe { position: absolute; left: 0; right: 0; top: 0; height: 1.6cqw;
+  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
+.idc-watermark { position: absolute; right: -7cqw; bottom: -9cqw; width: 42cqw; height: 42cqw; color: #e3c27a; opacity: .07; }
+.idc-watermark svg { width: 100%; height: 100%; display: block; }
+.idc-head { position: absolute; top: 5.2cqw; left: 5cqw; right: 21cqw; z-index: 1; display: flex; align-items: center; gap: 2.2cqw; }
+.idc-logo { width: 9cqw; height: 9cqw; flex-shrink: 0; border-radius: 50%; overflow: hidden; color: #0a1e3c;
+  background: linear-gradient(135deg, #e3c27a, #b48a2c); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.idc-logo img { width: 100%; height: 100%; object-fit: cover; }
+.idc-logo svg { width: 58%; height: 58%; display: block; }
+.idc-lembaga { min-width: 0; flex: 1; }
+.idc-lembaga .nama { font-size: 2.7cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-lembaga .sub { font-size: 1.8cqw; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #e3c27a; margin-top: .4cqw; }
+.idc-foto { position: absolute; left: 5cqw; top: 19cqw; width: 24cqw; height: 30cqw; z-index: 1; border-radius: 2.4cqw;
+  overflow: hidden; border: .5cqw solid #e3c27a; background: rgba(255,255,255,.08); color: rgba(255,255,255,.45);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+.idc-foto img { width: 100%; height: 100%; object-fit: cover; }
+.idc-foto svg { width: 52%; height: 52%; display: block; }
+.idc-info { position: absolute; left: 34cqw; right: 19cqw; top: 19cqw; z-index: 1; min-width: 0; }
+.idc-nama { font-size: 4.4cqw; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.idc-row { margin-top: 2.6cqw; min-width: 0; }
+.idc-label { display: block; font-size: 1.7cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e3c27a; }
+.idc-value { display: block; font-size: 2.9cqw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-foot { position: absolute; left: 5cqw; right: 20cqw; bottom: 4.6cqw; z-index: 1; display: flex; justify-content: space-between;
+  align-items: center; gap: 2cqw; padding-top: 2.4cqw; border-top: .3cqw solid rgba(227,194,122,.45); }
+.idc-nps { color: #f7f1e3; min-width: 0; font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace; font-size: 2.8cqw; font-weight: 700;
+  letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idc-status { flex-shrink: 0; font-size: 2cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  padding: .8cqw 2.6cqw; border-radius: 99px; white-space: nowrap; }
+.idc-status.aktif { background: rgba(134,239,172,.10); color: #bfe9cd; border: .25cqw solid rgba(134,239,172,.38); }
+.idc-status.nonaktif { background: rgba(252,165,165,.10); color: #f3c4c4; border: .25cqw solid rgba(252,165,165,.38); }
+.idc-status::before { content: ''; display: inline-block; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: currentColor; margin-right: 1.1cqw; vertical-align: middle; box-shadow: 0 0 0 .5cqw rgba(255,255,255,.08); }
+.idc-chip { position: absolute; top: 5.4cqw; right: 5cqw; width: 12cqw; height: 9cqw; border-radius: 1.8cqw; z-index: 1;
+  background-color: #c9a24e;
+  background-image: linear-gradient(90deg, transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
+    linear-gradient(transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
+    linear-gradient(135deg, #f7e4ad 0%, #d8b15e 45%, #9c7427 100%);
+  box-shadow: inset 0 0 0 .25cqw rgba(90,60,10,.35), 0 2px 6px rgba(0,0,0,.3); }
+.idc-chip::after { content: ''; position: absolute; inset: 1.6cqw 3.4cqw; border: .2cqw solid rgba(90,60,10,.35); border-radius: .8cqw; }
+.idc-stripe-bawah { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1cqw; z-index: 1;
+  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
+.idc-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.11) 45%, rgba(255,255,255,0) 58%); }
+.idc-nama { text-shadow: 0 .3cqw .9cqw rgba(0,0,0,.28); }
+.idc-foto { box-shadow: 0 0 0 .6cqw rgba(227,194,122,.28), 0 3px 10px rgba(0,0,0,.3) !important; }
+.idc-qr { position: absolute; right: 5cqw; bottom: 4.6cqw; width: 14cqw; height: 14cqw; z-index: 1; box-sizing: border-box; padding: 1cqw; background: #f7f1e3; border-radius: 1.6cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.25); }
+.idc-qr svg { width: 100%; height: 100%; display: block; }
+.idc-potret .idc-qr { left: 50%; right: auto; bottom: 24cqw; width: 17cqw; height: 17cqw; transform: translateX(-50%); }
+.idc-potret { aspect-ratio: 54 / 85.6; }
+.idc-potret .idc-watermark { right: -22cqw; bottom: -24cqw; width: 90cqw; height: 90cqw; }
+.idc-potret .idc-head { top: 5cqw; left: 5cqw; right: 5cqw; gap: 3cqw; }
+.idc-potret .idc-logo { width: 14cqw; height: 14cqw; }
+.idc-potret .idc-lembaga .nama { font-size: 3.9cqw; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+.idc-potret .idc-lembaga .sub { font-size: 2.6cqw; }
+.idc-potret .idc-chip { top: 25cqw; left: 5cqw; right: auto; width: 15cqw; height: 11cqw; }
+.idc-potret .idc-foto { left: 50%; top: 25cqw; width: 38cqw; height: 48cqw; margin-left: -19cqw; border-radius: 3.6cqw; }
+.idc-potret .idc-info { left: 5cqw; right: 5cqw; top: 78cqw; text-align: center; }
+.idc-potret .idc-nama { font-size: 6.6cqw; }
+.idc-potret .idc-row { margin-top: 3cqw; }
+.idc-potret .idc-label { font-size: 2.5cqw; }
+.idc-potret .idc-value { font-size: 4.2cqw; white-space: normal; }
+.idc-potret .idc-foot { left: 5cqw; right: 5cqw; bottom: 6cqw; flex-direction: column; justify-content: center; gap: 2.6cqw; padding-top: 3cqw; }
+.idc-potret .idc-nps { font-size: 4.2cqw; text-align: center; max-width: 100%; }
+.idc-potret .idc-status { font-size: 3cqw; padding: 1.2cqw 4.5cqw; }
+.idc-potret .idc-status::before { width: 2cqw; height: 2cqw; }
+`;
+document.head.insertAdjacentHTML('beforeend', '<style id="idCardStyle">' + ID_CARD_CSS + '</style>');
+
+const ID_LOGO_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.2L5 12.4v3.5c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.5l-7 3.8z"/></svg>';
+const ID_PERSON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>';
+
+function idcEsc(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// QR code berisi nama, NUPTK, dan ID dokumen (NIK sengaja tidak dimasukkan).
+// Dibuat sebagai SVG dengan warna navy di atas latar krem. Kosong bila pustaka tidak termuat.
+function idcQrSvg(g) {
+  if (typeof qrcode !== 'function') return '';
+  const isi = ['DATA GURU', 'Nama: ' + (g.namaPtk || '-'), 'NUPTK: ' + (g.nuptk || '-'), 'ID: ' + (g.id || '-')].join('\n');
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(isi);
+    qr.make();
+    const n = qr.getModuleCount();
+    const q = 2;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-q) + ' ' + (-q) + ' ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#0a1e3c"/></svg>';
+  } catch (err) {
+    console.warn('QR kartu ID gagal dibuat:', err);
+    return '';
+  }
+}
+
+function idCardMarkup(g, settings) {
+  const statusClass = (g.statusKeaktifan === 'Tidak Aktif') ? 'nonaktif' : 'aktif';
+  const statusText = g.statusKeaktifan || 'Aktif';
+  const ttl = [g.tempatLahir || '-', g.tanggalLahir ? formatTanggalIndonesia(g.tanggalLahir) : '-'].join(', ');
+  const logo = settings.logo ? `<img src="${idcEsc(settings.logo)}" alt="" />` : ID_LOGO_SVG;
+  const foto = g.fotoGuru ? `<img src="${idcEsc(g.fotoGuru)}" alt="" />` : ID_PERSON_SVG;
+  const qrSvg = idcQrSvg(g);
+  const qrHtml = qrSvg ? `<div class="idc-qr">${qrSvg}</div>` : '';
+  const nuptkRow = g.nuptk
+    ? `<div class="idc-row"><span class="idc-label">NUPTK</span><span class="idc-value">${idcEsc(g.nuptk)}</span></div>`
+    : '';
+  return `
+    <div class="idc${settings.kartuIdOrientasi === 'portrait' ? ' idc-potret' : ''}">
+      <div class="idc-stripe"></div>
+      <div class="idc-watermark">${ID_LOGO_SVG}</div>
+      <div class="idc-chip"></div>
+      <div class="idc-head">
+        <div class="idc-logo">${logo}</div>
+        <div class="idc-lembaga">
+          <div class="nama">${idcEsc(settings.lembagaNama || 'DataGuru')}</div>
+          <div class="sub">Kartu Identitas Guru</div>
+        </div>
+      </div>
+      <div class="idc-foto">${foto}</div>
+      <div class="idc-info">
+        <div class="idc-nama">${idcEsc(g.namaPtk || '-')}</div>
+        <div class="idc-row"><span class="idc-label">Tempat, Tgl Lahir</span><span class="idc-value">${idcEsc(ttl)}</span></div>
+        ${nuptkRow}
+      </div>
+      ${qrHtml}
+      <div class="idc-foot">
+        <div class="idc-nps">${idcEsc(g.nps || 'NPS -')}</div>
+        <div class="idc-status ${statusClass}">${idcEsc(statusText)}</div>
+      </div>
+      <div class="idc-stripe-bawah"></div>
+      <div class="idc-sheen"></div>
+    </div>`;
+}
+
+// Halaman cetak. mode 'single' = satu kartu pada kertas 85,6 x 54 mm; 'grid' = A4, 2 kolom
+function idCardPrintPage(isi, mode, judul, potret) {
+  const lebar = potret ? '54mm' : '85.6mm';
+  const tinggi = potret ? '85.6mm' : '54mm';
+  const pageCss = mode === 'single'
+    ? '@page { size: ' + lebar + ' ' + tinggi + '; margin: 0; } body { background: #f4efe3; padding: 24px; } .idc-print { width: ' + lebar + '; margin: 0 auto; } @media print { body { background: #fff; padding: 0; } .idc-print { margin: 0; } }'
+    : '@page { size: A4; margin: 12mm; } body { background: #fff; padding: 0; } .idc-grid { display: flex; flex-wrap: wrap; gap: 5mm 6mm; width: 180mm; margin: 0 auto; } .idc-print { width: ' + lebar + '; break-inside: avoid; }';
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${idcEsc(judul)}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    ${ID_CARD_CSS}
+    ${pageCss}
+    .no-print-btn { text-align: center; margin-top: 20px; }
+    @media print { .no-print-btn { display: none !important; } }
+  </style>
+</head>
+<body>
+  ${isi}
+  <div class="no-print-btn">
+    <button onclick="window.print()" style="padding:10px 30px;background:#14365f;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;">Cetak</button>
+    <button onclick="window.close()" style="padding:10px 30px;background:#6b7280;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin-left:10px;">Tutup</button>
+  </div>
+</body>
+</html>`;
+}
+
+
+</script>
 <script type="text/plain" id="kodeAdmin">
 const db = firebase.firestore();
 const auth = firebase.auth();
@@ -4584,6 +4847,95 @@ function setBadgeNamaGuru(nama) {
 document.getElementById('modalGuru').addEventListener('hidden.bs.modal', function() {
   editingId = null;
   setBadgeNamaGuru('');
+  document.getElementById('btnCetakIdModal').style.display = 'none';
+});
+
+// ===== Tab Cetak ID Card di form guru =====
+// Selalu ambil pengaturan terbaru (tanpa cache) agar logo/orientasi yang baru diubah langsung terbaca
+async function getSettingsIdCard() {
+  const d = await SETTINGS_DOC.get();
+  return d.exists ? d.data() : {};
+}
+
+// Data kartu diambil dari form (bisa berisi perubahan yang belum disimpan)
+function dataIdCardDariForm() {
+  return { ...collectFormData(), id: editingId || '' };
+}
+
+async function perbaruiPratinjauCardId() {
+  const frame = document.getElementById('idCardPreviewFrame');
+  if (!frame) return;
+  try {
+    const settings = await getSettingsIdCard();
+    const g = dataIdCardDariForm();
+    const potret = settings.kartuIdOrientasi === 'portrait';
+    frame.srcdoc = idCardPrintPage(`<div class="idc-print">${idCardMarkup(g, settings)}</div>`, 'single', `Card ID - ${g.namaPtk || 'Guru'}`, potret);
+    frame.style.height = potret ? '360px' : '240px';
+    const info = document.getElementById('idCardOrientasiInfo');
+    if (info) info.textContent = potret ? 'Potret (portrait)' : 'Landscape';
+
+    // Diagnostik: bedakan "data tidak ada" dari "data ada tetapi gambar gagal dimuat"
+    const ukuran = v => v ? Math.round(String(v).length * 0.75 / 1024) + ' KB' : '';
+    const diag = document.getElementById('idCardDiagInfo');
+    const tulis = (hasilLogo, hasilFoto) => {
+      if (!diag) return;
+      diag.innerHTML =
+        '<div><span class="text-muted">Logo:</span> ' + hasilLogo + '</div>' +
+        '<div><span class="text-muted">Foto:</span> ' + hasilFoto + '</div>';
+    };
+    const status = (ada, ket, adaKosong) => !ada
+      ? '<span class="text-danger fw-semibold">' + adaKosong + '</span>'
+      : ket;
+    tulis(
+      status(settings.logo, 'memeriksa...', 'tidak ada di Pengaturan'),
+      status(g.fotoGuru, 'memeriksa...', 'tidak ada di data guru ini')
+    );
+    frame.onload = () => {
+      try {
+        const doc = frame.contentDocument;
+        const cek = (sel, ada, nama) => {
+          if (!ada) return null;
+          const img = doc.querySelector(sel);
+          if (!img) return '<span class="text-danger fw-semibold">elemen gambar tidak dibuat</span>';
+          return (img.complete && img.naturalWidth > 0)
+            ? '<span class="text-success fw-semibold">tampil (' + ukuran(ada) + ', ' + img.naturalWidth + '×' + img.naturalHeight + ' px)</span>'
+            : '<span class="text-danger fw-semibold">data ada (' + ukuran(ada) + ') tetapi gambar gagal dimuat (format rusak/tidak didukung)</span>';
+        };
+        tulis(
+          cek('.idc-logo img', settings.logo) || status(settings.logo, '', 'tidak ada di Pengaturan'),
+          cek('.idc-foto img', g.fotoGuru) || status(g.fotoGuru, '', 'tidak ada di data guru ini')
+        );
+      } catch (e) { console.warn('Diagnostik ID Card gagal:', e); }
+    };
+  } catch (err) {
+    console.error('Pratinjau ID Card gagal:', err);
+    Notif.error('Pratinjau Gagal', err.message);
+  }
+}
+
+document.getElementById('tabCardId')?.addEventListener('shown.bs.tab', perbaruiPratinjauCardId);
+document.getElementById('btnRefreshPratinjauCardId')?.addEventListener('click', perbaruiPratinjauCardId);
+
+document.getElementById('btnCetakCardIdTab')?.addEventListener('click', async () => {
+  try {
+    const settings = await getSettingsIdCard();
+    const g = dataIdCardDariForm();
+    const pw = window.open('', '_blank', 'width=900,height=700');
+    if (!pw) { Notif.warning('Popup Diblokir', 'Mohon izinkan popup untuk mencetak'); return; }
+    pw.document.write(idCardPrintPage(
+      `<div class="idc-print">${idCardMarkup(g, settings)}</div>`,
+      'single',
+      `Card ID - ${g.namaPtk || 'Guru'}`,
+      settings.kartuIdOrientasi === 'portrait'
+    ));
+    pw.document.close();
+  } catch (err) {
+    Notif.error('Gagal Mencetak', err.message);
+  }
+});
+
+document.getElementById('btnCetakIdModal').addEventListener('click', () => {
+  if (editingId) cetakCardIdGuru(editingId);   // mencetak data yang tersimpan di database
 });
 
 // ================== FOTO GURU ==================
@@ -6608,6 +6960,7 @@ function renderTable(data, tbodyId, startIndex = 0) {
       <td>
         <button type="button" class="btn btn-outline-primary btn-icon btn-sm admin-only" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
         <button type="button" class="btn btn-outline-danger btn-icon btn-sm admin-only" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+        <button type="button" class="btn btn-outline-primary btn-icon btn-sm" onclick="cetakCardIdGuru('${g.id}')" title="Cetak ID Card"><i class="bi bi-person-vcard"></i></button>
         <button type="button" class="btn btn-outline-success btn-icon btn-sm" onclick="cetakBiodataGuru('${g.id}')" title="Cetak Biodata"><i class="bi bi-printer"></i></button>
       </td>
     </tr>
@@ -6650,6 +7003,7 @@ function renderNonaktif(data, startIndex = 0) {
       <td>
         <button type="button" class="btn btn-outline-primary btn-icon btn-sm admin-only" onclick="editGuru('${g.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
         <button type="button" class="btn btn-outline-danger btn-icon btn-sm admin-only" onclick="hapusGuru('${g.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+        <button type="button" class="btn btn-outline-primary btn-icon btn-sm" onclick="cetakCardIdGuru('${g.id}')" title="Cetak ID Card"><i class="bi bi-person-vcard"></i></button>
         <button type="button" class="btn btn-outline-success btn-icon btn-sm" onclick="cetakBiodataGuru('${g.id}')" title="Cetak Biodata"><i class="bi bi-printer"></i></button>
       </td>
     </tr>
@@ -6877,6 +7231,7 @@ window.editGuru = function(id) {
       const el = document.getElementById(k); if (el) el.value = d[k] || '';
     });
     toggleS2(false);
+    document.getElementById('btnCetakIdModal').style.display = '';
     modalGuru.show();
     setTimeout(markEmptyFields, 100);
   });
@@ -7309,17 +7664,6 @@ function loadCardIdData() {
 }
 
 
-function formatTanggalIndonesia(isoDate) {
-  if (!isoDate) return '-';
-  try {
-    const parts = String(isoDate).split('-');
-    if (parts.length !== 3) return isoDate;
-    const d = new Date(Date.UTC(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])));
-    return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-  } catch (e) {
-    return isoDate;
-  }
-}
 
 function renderCardIdList() {
   const container = document.getElementById('cardIdContainer');
@@ -7375,185 +7719,6 @@ function renderCardIdList() {
 
 // ===== Card ID guru: ukuran ID-1 (85,6 x 54 mm) seperti KTP-el, lanskap =====
 // Ukuran memakai satuan cqw (persen lebar kartu), jadi sama di layar maupun saat dicetak.
-const ID_CARD_CSS = `
-.idc { color: #fdfaf3; position: relative; width: 100%; aspect-ratio: 85.6 / 54; container-type: inline-size; overflow: hidden;
-  border-radius: 3.4cqw; color: #fff; font-family: Inter, Arial, Helvetica, sans-serif; text-align: left;
-  background: radial-gradient(120% 90% at 100% 0%, rgba(227,194,122,.22) 0%, rgba(227,194,122,0) 45%),
-    linear-gradient(135deg, #0a1e3c 0%, #14365f 55%, #1d4f7f 100%);
-  box-shadow: 0 10px 28px rgba(10,30,60,.35); }
-.idc::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-radial-gradient(circle at 100% 100%, rgba(255,255,255,.035) 0 1.2cqw, transparent 1.2cqw 3cqw); }
-.idc-stripe { position: absolute; left: 0; right: 0; top: 0; height: 1.6cqw;
-  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
-.idc-watermark { position: absolute; right: -7cqw; bottom: -9cqw; width: 42cqw; height: 42cqw; color: #e3c27a; opacity: .07; }
-.idc-watermark svg { width: 100%; height: 100%; display: block; }
-.idc-head { position: absolute; top: 5.2cqw; left: 5cqw; right: 21cqw; z-index: 1; display: flex; align-items: center; gap: 2.2cqw; }
-.idc-logo { width: 9cqw; height: 9cqw; flex-shrink: 0; border-radius: 50%; overflow: hidden; color: #0a1e3c;
-  background: linear-gradient(135deg, #e3c27a, #b48a2c); display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-.idc-logo img { width: 100%; height: 100%; object-fit: cover; }
-.idc-logo svg { width: 58%; height: 58%; display: block; }
-.idc-lembaga { min-width: 0; flex: 1; }
-.idc-lembaga .nama { font-size: 2.7cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.idc-lembaga .sub { font-size: 1.8cqw; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #e3c27a; margin-top: .4cqw; }
-.idc-foto { position: absolute; left: 5cqw; top: 19cqw; width: 24cqw; height: 30cqw; z-index: 1; border-radius: 2.4cqw;
-  overflow: hidden; border: .5cqw solid #e3c27a; background: rgba(255,255,255,.08); color: rgba(255,255,255,.45);
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
-.idc-foto img { width: 100%; height: 100%; object-fit: cover; }
-.idc-foto svg { width: 52%; height: 52%; display: block; }
-.idc-info { position: absolute; left: 34cqw; right: 19cqw; top: 19cqw; z-index: 1; min-width: 0; }
-.idc-nama { font-size: 4.4cqw; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.idc-row { margin-top: 2.6cqw; min-width: 0; }
-.idc-label { display: block; font-size: 1.7cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e3c27a; }
-.idc-value { display: block; font-size: 2.9cqw; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.idc-foot { position: absolute; left: 5cqw; right: 20cqw; bottom: 4.6cqw; z-index: 1; display: flex; justify-content: space-between;
-  align-items: center; gap: 2cqw; padding-top: 2.4cqw; border-top: .3cqw solid rgba(227,194,122,.45); }
-.idc-nps { color: #f7f1e3; min-width: 0; font-family: 'SFMono-Regular', Consolas, 'Courier New', monospace; font-size: 2.8cqw; font-weight: 700;
-  letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.idc-status { flex-shrink: 0; font-size: 2cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-  padding: .8cqw 2.6cqw; border-radius: 99px; white-space: nowrap; }
-.idc-status.aktif { background: rgba(134,239,172,.10); color: #bfe9cd; border: .25cqw solid rgba(134,239,172,.38); }
-.idc-status.nonaktif { background: rgba(252,165,165,.10); color: #f3c4c4; border: .25cqw solid rgba(252,165,165,.38); }
-.idc-status::before { content: ''; display: inline-block; width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: currentColor; margin-right: 1.1cqw; vertical-align: middle; box-shadow: 0 0 0 .5cqw rgba(255,255,255,.08); }
-.idc-chip { position: absolute; top: 5.4cqw; right: 5cqw; width: 12cqw; height: 9cqw; border-radius: 1.8cqw; z-index: 1;
-  background-color: #c9a24e;
-  background-image: linear-gradient(90deg, transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
-    linear-gradient(transparent 33%, rgba(90,60,10,.5) 33% 35%, transparent 35% 65%, rgba(90,60,10,.5) 65% 67%, transparent 67%),
-    linear-gradient(135deg, #f7e4ad 0%, #d8b15e 45%, #9c7427 100%);
-  box-shadow: inset 0 0 0 .25cqw rgba(90,60,10,.35), 0 2px 6px rgba(0,0,0,.3); }
-.idc-chip::after { content: ''; position: absolute; inset: 1.6cqw 3.4cqw; border: .2cqw solid rgba(90,60,10,.35); border-radius: .8cqw; }
-.idc-stripe-bawah { position: absolute; left: 0; right: 0; bottom: 0; height: 1.1cqw; z-index: 1;
-  background: linear-gradient(90deg, #b48a2c, #e3c27a 50%, #b48a2c); }
-.idc-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.11) 45%, rgba(255,255,255,0) 58%); }
-.idc-nama { text-shadow: 0 .3cqw .9cqw rgba(0,0,0,.28); }
-.idc-foto { box-shadow: 0 0 0 .6cqw rgba(227,194,122,.28), 0 3px 10px rgba(0,0,0,.3) !important; }
-.idc-qr { position: absolute; right: 5cqw; bottom: 4.6cqw; width: 14cqw; height: 14cqw; z-index: 1; box-sizing: border-box; padding: 1cqw; background: #f7f1e3; border-radius: 1.6cqw; box-shadow: 0 .4cqw 1.2cqw rgba(0,0,0,.25); }
-.idc-qr svg { width: 100%; height: 100%; display: block; }
-.idc-potret .idc-qr { left: 50%; right: auto; bottom: 24cqw; width: 17cqw; height: 17cqw; transform: translateX(-50%); }
-.idc-potret { aspect-ratio: 54 / 85.6; }
-.idc-potret .idc-watermark { right: -22cqw; bottom: -24cqw; width: 90cqw; height: 90cqw; }
-.idc-potret .idc-head { top: 5cqw; left: 5cqw; right: 5cqw; gap: 3cqw; }
-.idc-potret .idc-logo { width: 14cqw; height: 14cqw; }
-.idc-potret .idc-lembaga .nama { font-size: 3.9cqw; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
-.idc-potret .idc-lembaga .sub { font-size: 2.6cqw; }
-.idc-potret .idc-chip { top: 25cqw; left: 5cqw; right: auto; width: 15cqw; height: 11cqw; }
-.idc-potret .idc-foto { left: 50%; top: 25cqw; width: 38cqw; height: 48cqw; margin-left: -19cqw; border-radius: 3.6cqw; }
-.idc-potret .idc-info { left: 5cqw; right: 5cqw; top: 78cqw; text-align: center; }
-.idc-potret .idc-nama { font-size: 6.6cqw; }
-.idc-potret .idc-row { margin-top: 3cqw; }
-.idc-potret .idc-label { font-size: 2.5cqw; }
-.idc-potret .idc-value { font-size: 4.2cqw; white-space: normal; }
-.idc-potret .idc-foot { left: 5cqw; right: 5cqw; bottom: 6cqw; flex-direction: column; justify-content: center; gap: 2.6cqw; padding-top: 3cqw; }
-.idc-potret .idc-nps { font-size: 4.2cqw; text-align: center; max-width: 100%; }
-.idc-potret .idc-status { font-size: 3cqw; padding: 1.2cqw 4.5cqw; }
-.idc-potret .idc-status::before { width: 2cqw; height: 2cqw; }
-`;
-document.head.insertAdjacentHTML('beforeend', '<style id="idCardStyle">' + ID_CARD_CSS + '</style>');
-
-const ID_LOGO_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 13.2L5 12.4v3.5c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.5l-7 3.8z"/></svg>';
-const ID_PERSON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>';
-
-function idcEsc(v) {
-  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-// QR code berisi nama, NUPTK, dan ID dokumen (NIK sengaja tidak dimasukkan).
-// Dibuat sebagai SVG dengan warna navy di atas latar krem. Kosong bila pustaka tidak termuat.
-function idcQrSvg(g) {
-  if (typeof qrcode !== 'function') return '';
-  const isi = ['DATA GURU', 'Nama: ' + (g.namaPtk || '-'), 'NUPTK: ' + (g.nuptk || '-'), 'ID: ' + (g.id || '-')].join('\n');
-  try {
-    const qr = qrcode(0, 'M');
-    qr.addData(isi);
-    qr.make();
-    const n = qr.getModuleCount();
-    const q = 2;
-    let d = '';
-    for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (qr.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
-      }
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (-q) + ' ' + (-q) + ' ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges"><path d="' + d + '" fill="#0a1e3c"/></svg>';
-  } catch (err) {
-    console.warn('QR kartu ID gagal dibuat:', err);
-    return '';
-  }
-}
-
-function idCardMarkup(g, settings) {
-  const statusClass = (g.statusKeaktifan === 'Tidak Aktif') ? 'nonaktif' : 'aktif';
-  const statusText = g.statusKeaktifan || 'Aktif';
-  const ttl = [g.tempatLahir || '-', g.tanggalLahir ? formatTanggalIndonesia(g.tanggalLahir) : '-'].join(', ');
-  const logo = settings.logo ? `<img src="${idcEsc(settings.logo)}" alt="" />` : ID_LOGO_SVG;
-  const foto = g.fotoGuru ? `<img src="${idcEsc(g.fotoGuru)}" alt="" />` : ID_PERSON_SVG;
-  const qrSvg = idcQrSvg(g);
-  const qrHtml = qrSvg ? `<div class="idc-qr">${qrSvg}</div>` : '';
-  const nuptkRow = g.nuptk
-    ? `<div class="idc-row"><span class="idc-label">NUPTK</span><span class="idc-value">${idcEsc(g.nuptk)}</span></div>`
-    : '';
-  return `
-    <div class="idc${settings.kartuIdOrientasi === 'portrait' ? ' idc-potret' : ''}">
-      <div class="idc-stripe"></div>
-      <div class="idc-watermark">${ID_LOGO_SVG}</div>
-      <div class="idc-chip"></div>
-      <div class="idc-head">
-        <div class="idc-logo">${logo}</div>
-        <div class="idc-lembaga">
-          <div class="nama">${idcEsc(settings.lembagaNama || 'DataGuru')}</div>
-          <div class="sub">Kartu Identitas Guru</div>
-        </div>
-      </div>
-      <div class="idc-foto">${foto}</div>
-      <div class="idc-info">
-        <div class="idc-nama">${idcEsc(g.namaPtk || '-')}</div>
-        <div class="idc-row"><span class="idc-label">Tempat, Tgl Lahir</span><span class="idc-value">${idcEsc(ttl)}</span></div>
-        ${nuptkRow}
-      </div>
-      ${qrHtml}
-      <div class="idc-foot">
-        <div class="idc-nps">${idcEsc(g.nps || 'NPS -')}</div>
-        <div class="idc-status ${statusClass}">${idcEsc(statusText)}</div>
-      </div>
-      <div class="idc-stripe-bawah"></div>
-      <div class="idc-sheen"></div>
-    </div>`;
-}
-
-// Halaman cetak. mode 'single' = satu kartu pada kertas 85,6 x 54 mm; 'grid' = A4, 2 kolom
-function idCardPrintPage(isi, mode, judul, potret) {
-  const lebar = potret ? '54mm' : '85.6mm';
-  const tinggi = potret ? '85.6mm' : '54mm';
-  const pageCss = mode === 'single'
-    ? '@page { size: ' + lebar + ' ' + tinggi + '; margin: 0; } body { background: #f4efe3; padding: 24px; } .idc-print { width: ' + lebar + '; margin: 0 auto; } @media print { body { background: #fff; padding: 0; } .idc-print { margin: 0; } }'
-    : '@page { size: A4; margin: 12mm; } body { background: #fff; padding: 0; } .idc-grid { display: flex; flex-wrap: wrap; gap: 5mm 6mm; width: 180mm; margin: 0 auto; } .idc-print { width: ' + lebar + '; break-inside: avoid; }';
-  return `<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <title>${idcEsc(judul)}</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body { font-family: Arial, Helvetica, sans-serif; }
-    ${ID_CARD_CSS}
-    ${pageCss}
-    .no-print-btn { text-align: center; margin-top: 20px; }
-    @media print { .no-print-btn { display: none !important; } }
-  </style>
-</head>
-<body>
-  ${isi}
-  <div class="no-print-btn">
-    <button onclick="window.print()" style="padding:10px 30px;background:#14365f;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;">Cetak</button>
-    <button onclick="window.close()" style="padding:10px 30px;background:#6b7280;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin-left:10px;">Tutup</button>
-  </div>
-</body>
-</html>`;
-}
-
 // ===== Orientasi cetak kartu ID (diatur di menu Cetak Card ID) =====
 async function muatOrientasiKartu() {
   const sel = document.getElementById('kartuIdOrientasi');
@@ -8535,7 +8700,7 @@ async function _gsBangun(list) {
       if (GS_SENSITIF.includes(f.key)) return;
       data[f.key] = DATE_FIELDS.includes(f.key) ? convertExcelDateToISO(g[f.key]) : String(g[f.key]);
     });
-    const isi = { nama: g.namaPtk || '', status: g.statusKeaktifan || '', data, terisi, kosong };
+    const isi = { nama: g.namaPtk || '', status: g.statusKeaktifan || '', data, terisi, kosong, foto: (typeof g.fotoGuru === 'string' && g.fotoGuru.startsWith('data:image/')) ? g.fotoGuru : '', nps: g.nps || '' };
     const sig = await _gsSha(JSON.stringify(isi));
     docs.set(await _gsSha(`guru-saya|${nik}|${tgl}`), { ...isi, sig, diperbarui: new Date().toISOString() });
   }
@@ -10584,6 +10749,7 @@ const DF_JENIS_INFO = {
 function dfPilihJenis(jenis) {
   DF_JENIS = jenis;
   dsEl('dsPanel').classList.add('d-none');
+  document.getElementById('idPanel')?.classList.add('d-none');
   dfEl('jenisInfo').classList.remove('d-none');
   document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => {
     const aktif = b.dataset.dfJenis === jenis;
@@ -11047,9 +11213,127 @@ function dsBukaTabCek() {
   dfEl('areaForm').classList.add('d-none');
   dfEl('jenisInfo').classList.add('d-none');
   dsEl('dsPanel').classList.remove('d-none');
+  document.getElementById('idPanel')?.classList.add('d-none');
 }
+
+// ===== Tab Cetak ID Card di formulir guru (?daftar) =====
+// Data kartu diambil dari guru_saya (kolom aman + foto + NPS). NIK tidak tersedia di sini.
+let idGuru = null;
+let idSet = {};   // logo, nama lembaga, dan orientasi kartu dari settings/appSettings (boleh dibaca publik)
+async function idAmbilSettings() {
+  try {
+    const d = await dsDb.collection('settings').doc('appSettings').get();
+    const x = d.exists ? d.data() : {};
+    return { logo: x.logo || '', lembagaNama: x.lembagaNama || '', kartuIdOrientasi: x.kartuIdOrientasi || '' };
+  } catch (err) {
+    console.warn('Pengaturan kartu ID tidak dapat dimuat:', err);
+    return {};
+  }
+}
+function idEl(id) { return document.getElementById(id); }
+function idAlert(pesan) { const el = idEl('id-alert'); el.textContent = pesan; el.classList.remove('d-none'); }
+
+function idBukaTab() {
+  DF_JENIS = null;
+  document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => {
+    const aktif = b.dataset.dfJenis === 'idcard';
+    b.classList.toggle('active', aktif);
+    b.setAttribute('aria-selected', String(aktif));
+  });
+  dfEl('areaForm').classList.add('d-none');
+  dfEl('jenisInfo').classList.add('d-none');
+  dsEl('dsPanel').classList.add('d-none');
+  idEl('idPanel').classList.remove('d-none');
+}
+
+async function idCari() {
+  const nik = idEl('id-nik').value.replace(/\D/g, '');
+  const tgl = idEl('id-tgl').value;
+  idEl('id-alert').classList.add('d-none');
+  if (nik.length !== 16) { idAlert('NIK harus 16 digit angka.'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tgl)) { idAlert('Tanggal lahir wajib diisi.'); return; }
+  if (Date.now() < dsKunciSampai) {
+    const sisa = Math.ceil((dsKunciSampai - Date.now()) / 1000);
+    idAlert(`Terlalu banyak percobaan. Coba lagi dalam ${sisa} detik.`);
+    return;
+  }
+  const btn = idEl('id-btnCari');
+  btn.disabled = true;
+  const teksAwal = btn.innerHTML;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Memeriksa...';
+  try {
+    const kunci = await dsSha256(`guru-saya|${nik}|${tgl}`);
+    const snap = await dsDb.collection('guru_saya').doc(kunci).get();
+    if (!snap.exists) {
+      dsGagal++;
+      if (dsGagal >= 5) { dsKunciSampai = Date.now() + 60000; dsGagal = 0; }
+      idAlert('Data tidak ditemukan. Periksa kembali NIK dan tanggal lahir Anda. Jika masih tidak ditemukan, hubungi admin.');
+      return;
+    }
+    dsGagal = 0;
+    idSet = await idAmbilSettings();
+    idTampil(snap.data());
+  } catch (err) {
+    idAlert('Kartu tidak dapat dimuat saat ini. Silakan coba lagi nanti.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = teksAwal;
+  }
+}
+
+function idTampil(d) {
+  const data = d.data || {};
+  idGuru = { ...data, namaPtk: data.namaPtk || d.nama || '', fotoGuru: d.foto || '', nps: d.nps || '', id: '' };
+  idEl('id-formCari').classList.add('d-none');
+  const hasil = idEl('id-hasil');
+  hasil.classList.remove('d-none');
+  hasil.innerHTML = `
+    <section class="card ds-card"><div class="card-body p-4">
+      <div class="small text-muted mb-1">Pratinjau kartu atas nama</div>
+      <h2 class="h5 fw-bold mb-3">${dsEsc(idGuru.namaPtk || '-')}</h2>
+      <div id="id-kartu" style="max-width:${idSet.kartuIdOrientasi === 'portrait' ? '220px' : '340px'};margin:0 auto;"></div>
+      <button type="button" class="btn btn-primary w-100 mt-3" id="id-btnCetak"><i class="bi bi-printer me-1"></i>Cetak ID Card</button>
+      <button type="button" class="btn btn-link w-100 mt-2 small" id="id-btnUlang">Cek data guru lain</button>
+    </div></section>`;
+  const kartu = idEl('id-kartu');
+  try {
+    kartu.innerHTML = idCardMarkup(idGuru, idSet);
+  } catch (err) {
+    console.error('Pratinjau kartu ID gagal:', err);
+    kartu.innerHTML = '<div class="alert alert-warning small mb-0">Pratinjau kartu belum dapat ditampilkan. Silakan muat ulang halaman lalu coba lagi.</div>';
+  }
+  idEl('id-btnCetak').addEventListener('click', idCetak);
+  idEl('id-btnUlang').addEventListener('click', idReset);
+}
+
+function idCetak() {
+  if (!idGuru) return;
+  const pw = window.open('', '_blank', 'width=900,height=700');
+  if (!pw) { dfTampilModal('Popup Diblokir', 'Mohon izinkan popup untuk mencetak kartu.', 'bi-exclamation-triangle', 'warning'); return; }
+  try {
+    pw.document.write(idCardPrintPage(`<div class="idc-print">${idCardMarkup(idGuru, idSet)}</div>`, 'single', `Card ID - ${idGuru.namaPtk}`, idSet.kartuIdOrientasi === 'portrait'));
+    pw.document.close();
+  } catch (err) {
+    pw.close();
+    console.error('Cetak kartu ID gagal:', err);
+    dfTampilModal('Gagal Mencetak', 'Kartu belum dapat dicetak. Silakan coba lagi.', 'bi-exclamation-triangle', 'warning');
+  }
+}
+
+function idReset() {
+  idGuru = null;
+  idEl('id-hasil').classList.add('d-none');
+  idEl('id-hasil').innerHTML = '';
+  idEl('id-formCari').classList.remove('d-none');
+  idEl('id-nik').value = '';
+  idEl('id-tgl').value = '';
+  idEl('id-alert').classList.add('d-none');
+}
+
+idEl('id-btnCari').addEventListener('click', idCari);
 document.querySelectorAll('#daftarRoot [data-df-jenis]').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.dfJenis === 'cek') return dsBukaTabCek();
+  if (b.dataset.dfJenis === 'idcard') return idBukaTab();
   dfPilihJenis(b.dataset.dfJenis);
 }));
 if (window.BUKA_CEK) dsBukaTabCek();
