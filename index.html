@@ -1598,6 +1598,14 @@
     .stat-card .stat-number { font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .table td, .table th { font-variant-numeric: tabular-nums; }
 
+    /* --- Background halaman login kustom (Pengaturan > Upload Logo) --- */
+    .login-page.has-custom-bg {
+      background-image: linear-gradient(180deg, rgba(10, 30, 60, 0.45) 0%, rgba(10, 30, 60, 0.8) 100%), var(--login-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
     /* --- Latar halaman --- */
     body:not(.dark-mode) { background: var(--page); }
 
@@ -3093,6 +3101,24 @@
     </div>
   </div>
 
+  <div class="card mb-3">
+    <div class="card-header"><i class="bi bi-image me-2"></i>Background Halaman Login</div>
+    <div class="card-body">
+      <div class="alert alert-info" style="border-radius:12px;font-size:0.85rem;">
+        <i class="bi bi-info-circle me-2"></i>
+        Gambar otomatis dikompres ke JPG (maks. sekitar 800 KB) agar aman disimpan di Firestore dan localStorage.
+        Halaman login memakai lapisan gelap agar form tetap terbaca.
+      </div>
+      <div class="upload-wrapper">
+        <div class="file-input-wrapper">
+          <input type="file" class="form-control" id="inputBackgroundLogin" accept="image/*" />
+          <button class="btn btn-primary btn-sm mt-2" id="btnUploadBackgroundLogin"><i class="bi bi-upload me-1"></i>Upload Background</button>
+        </div>
+        <img id="previewBackgroundLogin" class="upload-preview" style="width:160px;height:90px;" alt="Preview Background Login" />
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="card-header">
       <i class="bi bi-file-earmark-spreadsheet me-2"></i>Upload Template Excel (Import & Update)
@@ -4273,6 +4299,7 @@ auth.onAuthStateChanged(function(user) {
       loadAll();
       loadSettings();
       loadCeklisBerkas();
+      lbMuatDariFirestore();
     }
 
     // Login: halaman login memudar, lalu aplikasi muncul perlahan
@@ -9754,6 +9781,188 @@ document.getElementById('btnSimpanDataLembaga').addEventListener('click', async 
     Notif.error('Gagal Menyimpan', error.message);
   }
 });
+
+// ================== BACKGROUND HALAMAN LOGIN ==================
+// Disimpan sebagai string base64 (JPG terkompres) di dokumen terpisah settings/loginBackground
+// dan di localStorage sebagai cache, agar halaman login bisa tampil sebelum user login.
+const LOGIN_BG_DOC = db.collection(SETTINGS_COLLECTION).doc('loginBackground');
+const LOGIN_BG_CACHE_KEY = 'loginBackgroundCache';
+const LOGIN_BG_MAKS_KARAKTER = 800000;        // ±800 KB base64; dokumen Firestore dibatasi 1 MiB
+const LOGIN_BG_MAKS_INPUT = 10 * 1024 * 1024; // ukuran file asli sebelum dikompres
+
+function lbTerapkanKeLogin(dataUrl) {
+  const halamanLogin = document.getElementById('loginPage');
+  if (!halamanLogin) return;
+  if (dataUrl) {
+    halamanLogin.style.setProperty('--login-bg-image', 'url("' + dataUrl + '")');
+    halamanLogin.classList.add('has-custom-bg');
+  } else {
+    halamanLogin.style.removeProperty('--login-bg-image');
+    halamanLogin.classList.remove('has-custom-bg');
+  }
+}
+
+function lbTampilPreview(dataUrl) {
+  const preview = document.getElementById('previewBackgroundLogin');
+  if (!preview) return;
+  if (dataUrl) {
+    preview.src = dataUrl;
+    preview.classList.add('show');
+  } else {
+    preview.removeAttribute('src');
+    preview.classList.remove('show');
+  }
+}
+
+function lbBacaCache() {
+  try { return localStorage.getItem(LOGIN_BG_CACHE_KEY); } catch (err) { return null; }
+}
+
+function lbSimpanCache(dataUrl) {
+  try {
+    if (dataUrl) localStorage.setItem(LOGIN_BG_CACHE_KEY, dataUrl);
+    else localStorage.removeItem(LOGIN_BG_CACHE_KEY);
+  } catch (err) {
+    // Kuota localStorage penuh: background tetap tersimpan di Firestore
+    console.warn('Cache background login gagal disimpan di localStorage:', err);
+  }
+}
+
+function lbKompresGambar(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('File gambar tidak dapat dibaca.')); };
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      // Coba beberapa resolusi dan mutu sampai ukuran string base64 memenuhi batas
+      for (const sisi of [1920, 1600, 1280]) {
+        const skala = Math.min(1, sisi / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.round(img.naturalWidth * skala);
+        const h = Math.round(img.naturalHeight * skala);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0a1e3c'; // latar untuk PNG transparan agar tidak menjadi hitam
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        for (let mutu = 0.85; mutu >= 0.5; mutu -= 0.1) {
+          const hasil = canvas.toDataURL('image/jpeg', mutu);
+          if (hasil.length <= LOGIN_BG_MAKS_KARAKTER) return resolve(hasil);
+        }
+      }
+      reject(new Error('Gambar masih terlalu besar setelah dikompres. Pilih gambar dengan resolusi lebih kecil.'));
+    };
+    img.src = url;
+  });
+}
+
+// Membaca background dari Firestore. Jika aturan Firestore belum mengizinkan baca tanpa login,
+// proses ini gagal diam-diam dan halaman tetap memakai cache localStorage.
+async function lbMuatDariFirestore() {
+  try {
+    const snap = await LOGIN_BG_DOC.get();
+    const dataUrl = snap.exists ? (snap.data().background || null) : null;
+    lbSimpanCache(dataUrl);
+    lbTerapkanKeLogin(dataUrl);
+    lbTampilPreview(dataUrl);
+  } catch (err) {
+    console.warn('Background login tidak dimuat dari Firestore:', err.code || err.message);
+  }
+}
+
+(function lbInisialisasi() {
+  const cache = lbBacaCache();
+  lbTerapkanKeLogin(cache);
+  lbTampilPreview(cache);
+  lbMuatDariFirestore();
+
+  const inputBg = document.getElementById('inputBackgroundLogin');
+  const btnUpload = document.getElementById('btnUploadBackgroundLogin');
+  if (!inputBg || !btnUpload) return;
+
+  // Tombol hapus di samping tombol upload
+  const btnHapus = document.createElement('button');
+  btnHapus.type = 'button';
+  btnHapus.className = 'btn btn-outline-danger btn-sm mt-2 ms-2';
+  btnHapus.innerHTML = '<i class="bi bi-trash me-1"></i>Hapus';
+  btnUpload.insertAdjacentElement('afterend', btnHapus);
+
+  inputBg.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      Notif.warning('Format Salah', 'File harus berupa gambar.');
+      this.value = '';
+      return;
+    }
+    if (file.size > LOGIN_BG_MAKS_INPUT) {
+      Notif.warning('File Terlalu Besar', 'Maksimal 10MB sebelum dikompres.');
+      this.value = '';
+      return;
+    }
+    // Pratinjau sementara dari file asli; hasil kompres tampil setelah diupload
+    const preview = document.getElementById('previewBackgroundLogin');
+    preview.src = URL.createObjectURL(file);
+    preview.classList.add('show');
+  });
+
+  btnUpload.addEventListener('click', async () => {
+    const file = inputBg.files[0];
+    if (!file) {
+      Notif.warning('File Belum Dipilih', 'Pilih gambar background terlebih dahulu!');
+      return;
+    }
+    if (!file.type.startsWith('image/')) {
+      Notif.warning('Format Salah', 'File harus berupa gambar.');
+      return;
+    }
+    if (file.size > LOGIN_BG_MAKS_INPUT) {
+      Notif.warning('File Terlalu Besar', 'Maksimal 10MB sebelum dikompres.');
+      return;
+    }
+    try {
+      const dataUrl = await lbKompresGambar(file);
+      await LOGIN_BG_DOC.set({
+        background: dataUrl,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      lbSimpanCache(dataUrl);
+      lbTerapkanKeLogin(dataUrl);
+      lbTampilPreview(dataUrl);
+      Notif.toastSuccess('Upload Berhasil', 'Background halaman login berhasil diperbarui');
+    } catch (error) {
+      Notif.error('Upload Gagal', 'Gagal upload background login: ' + error.message);
+    }
+  });
+
+  btnHapus.addEventListener('click', async () => {
+    const preview = document.getElementById('previewBackgroundLogin');
+    if (!lbBacaCache() && !preview.classList.contains('show')) {
+      Notif.warning('Belum Ada File', 'Background login belum diupload.');
+      return;
+    }
+    const ok = await Notif.confirm({
+      title: 'Hapus Background Login',
+      message: 'Background halaman login akan dikembalikan ke gradien default.',
+      confirmText: 'Ya, Hapus',
+      confirmVariant: 'danger',
+      type: 'warning'
+    });
+    if (!ok) return;
+    try {
+      await LOGIN_BG_DOC.delete();
+      lbSimpanCache(null);
+      lbTerapkanKeLogin(null);
+      lbTampilPreview(null);
+      inputBg.value = '';
+      Notif.toastSuccess('Terhapus', 'Background halaman login berhasil dihapus');
+    } catch (error) {
+      Notif.error('Gagal Menghapus', error.message);
+    }
+  });
+})();
 
 // ================== PENDAFTARAN MASUK (dari formulir publik) ==================
 const PD_COL = 'pendaftaran_guru';
